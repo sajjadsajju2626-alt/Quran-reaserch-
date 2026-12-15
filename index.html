@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>പ്രമുഖ തഫ്സീർ ഗ്രന്ഥങ്ങളും പണ്ഡിതന്മാരും (13 Classical & Modern Tafsirs)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #065f46;
+            --primary-light: #10b981;
+            --primary-dark: #064e3b;
+            --accent: #d97706;
+            --bg: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans Malayalam', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 2.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .controls {
+            max-width: 1200px;
+            margin: -1.5rem auto 1.5rem;
+            padding: 0 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 280px;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.85rem 1.2rem;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary-light);
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .filter-btn {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 0.6rem 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-main);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+            padding: 0 1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .card-header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ecfdf5;
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+        }
+
+        .arabic-title {
+            font-family: 'Amiri', serif;
+            font-size: 1.4rem;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .tafsir-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .author-name {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .era {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .card-body {
+            font-size: 0.92rem;
+            color: #374151;
+            margin-bottom: 1.2rem;
+            flex-grow: 1;
+        }
+
+        .read-more-btn {
+            background: #f9fafb;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 0.6rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .read-more-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 650px;
+            width: 100%;
+            border-radius: 16px;
+            padding: 2rem;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1.2rem;
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .modal-arabic {
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            color: var(--accent);
+            text-align: right;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-meta {
+            background: #f3f4f6;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        .modal-meta p {
+            margin-bottom: 0.3rem;
+        }
+
+        .modal-desc {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #1f2937;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.4rem; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>പ്രമുഖ തഫ്സീർ ഗ്രന്ഥങ്ങളും പണ്ഡിതന്മാരും</h1>
+    <p>ഇസ്‌ലാമിക ചരിത്രത്തിലെ ഏറ്റവും പ്രശസ്തരായ 13 ഖുർആൻ വ്യാഖ്യാതാക്കളെയും അവരുടെ തഫ്സീറുകളെയും കുറിച്ചുള്ള സമ്പൂർണ്ണ വിവരങ്ങൾ</p>
+</header>
+
+<div class="controls">
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="പണ്ഡിതൻ, തഫ്സീർ, അല്ലെങ്കിൽ പ്രത്യേകത തിരയുക...">
+    </div>
+    <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all">എല്ലാം (13)</button>
+        <button class="filter-btn" data-filter="bil-mathur">തഫ്സീർ ബിൽ-മഅ്സൂർ</button>
+        <button class="filter-btn" data-filter="bil-ray">തഫ്സീർ ബിൽ-റഅ്യ്</button>
+        <button class="filter-btn" data-filter="modern">ആധുനികം / സാഹിത്യം</button>
+        <button class="filter-btn" data-filter="fiqh">കർമ്മശാസ്ത്രം (ഫിഖ്ഹ്)</button>
+    </div>
+</div>
+
+<div class="container">
+    <div class="grid" id="tafsirGrid"></div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content">
+        <button class="close-btn" id="closeModal">&times;</button>
+        <div class="modal-arabic" id="mArabic"></div>
+        <h2 class="modal-title" id="mTitle"></h2>
+        <div class="modal-meta">
+            <p><strong>രചയിതാവ്:</strong> <span id="mAuthor"></span></p>
+            <p><strong>കാലഘട്ടം / വഫാത്ത്:</strong> <span id="mEra"></span></p>
+            <p><strong>രീതിശാസ്ത്രം (Methodology):</strong> <span id="mCategory"></span></p>
+        </div>
+        <div class="modal-desc" id="mDesc"></div>
+    </div>
+</div>
+
+<footer>
+    ഖുർആൻ വ്യാഖ്യാന ശാസ്ത്രത്തിലെ (ഉലൂമുൽ ഖുർആൻ) പ്രമുഖ 13 ഗ്രന്ഥങ്ങളുടെ റഫറൻസ് ഡയറക്ടറി
+</footer>
+
+<script>
+    const tafsirs = [
+        {
+            id: 1,
+            arabic: "جامع البيان عن تأويل آي القرآن",
+            title: "തഫ്സീർ അൽ-ത്വബരി (ജാമിഉൽ ബയാൻ)",
+            author: "ഇമാം മുഹമ്മദ് ഇബ്നു ജരീർ അൽ-ത്വബരി",
+            era: "ഹിജ്റ 224 – 310 (AD 839 – 923)",
+            category: "bil-mathur",
+            categoryLabel: "തഫ്സീർ ബിൽ-മഅ്സൂർ (റിവായത്തുകൾ അടിസ്ഥാനമാക്കിയത്)",
+            summary: "തഫ്സീർ ഗ്രന്ഥങ്ങളുടെ മാതാവ് എന്നറിയപ്പെടുന്നു. സ്വഹാബികളുടെയും താബിഉകളുടെയും വ്യാഖ്യാനങ്ങൾ സനദ് സഹിതം ഇതിൽ ക്രോഡീകരിച്ചിരിക്കുന്നു.",
+            details: "ഇസ്‌ലാമിക ചരിത്രത്തിലെ ഏറ്റവും ആധികാരികവും ബൃഹത്തായതുമായ ആദ്യകാല തഫ്സീറുകളിൽ ഒന്നാണിത്. പ്രവാചകൻ (സ), സ്വഹാബികൾ, താബിഉകൾ എന്നിവരിൽ നിന്ന് നിവേദനം ചെയ്യപ്പെട്ട വ്യാഖ്യാനങ്ങൾ കൃത്യമായ പരമ്പരയോടെ (സനദ്) ഇമാം ത്വബരി ഇതിൽ രേഖപ്പെടുത്തിയിരിക്കുന്നു. ഭാഷാപരമായ വിശകലനങ്ങൾക്കും മുൻഗണന നൽകുന്ന ഈ ഗ്രന്ഥം പിൻകാല പണ്ഡിതന്മാർക്കെല്ലാം പ്രധാന അവലംബമാണ്."
+        },
+        {
+            id: 2,
+            arabic: "تفسير القرآن العظيم",
+            title: "തഫ്സീർ ഇബ്നു കസീർ",
+            author: "ഹാഫിള് ഇമാദുദ്ദീൻ ഇബ്നു കസീർ",
+            era: "ഹിജ്റ 700 – 774 (AD 1300 – 1373)",
+            category: "bil-mathur",
+            categoryLabel: "തഫ്സീർ ബിൽ-മഅ്സൂർ",
+            summary: "ഖുർആനിനെ ഖുർആൻ കൊണ്ടും സ്വഹീഹായ ഹദീസുകൾ കൊണ്ടും വ്യാഖ്യാനിക്കുന്ന ഏറ്റവും പ്രചാരമുള്ള ഗ്രന്ഥം.",
+            details: "ഇന്ന് ലോകത്ത് ഏറ്റവും കൂടുതൽ വായിക്കപ്പെടുന്ന തഫ്സീറുകളിൽ ഒന്നാണിത്. ഖുർആനിലെ ഒരു ആയത്തിനെ മറ്റൊരു ആയത്ത് കൊണ്ടും, തുടർന്ന് സ്വഹീഹായ ഹദീസുകൾ കൊണ്ടും, അതിനുശേഷം സ്വഹാബികളുടെയും സലഫുകളുടെയും വാക്കുകൾ കൊണ്ടും വ്യാഖ്യാനിക്കുന്ന രീതിയാണ് ഇബ്നു കസീർ സ്വീകരിച്ചിരിക്കുന്നത്. അടിസ്ഥാനരഹിതമായ ഇസ്രാഈലിയ്യാത്തുകളെ (മുൻകാല കഥകൾ) അദ്ദേഹം ഇതിൽ ശക്തമായി വിമർശിക്കുകയും ഒഴിവാക്കുകയും ചെയ്യുന്നു."
+        },
+        {
+            id: 3,
+            arabic: "الجامع لأحكام القرآن",
+            title: "തഫ്സീർ അൽ-ഖുർതുബി",
+            author: "ഇമാം അബൂ അബ്ദില്ലാഹ് അൽ-ഖുർതുബി",
+            era: "ഹിജ്റ 610 – 671 (AD 1214 – 1273)",
+            category: "fiqh",
+            categoryLabel: "കർമ്മശാസ്ത്രം (ഫിഖ്ഹ്)",
+            summary: "ഖുർആനിലെ കർമ്മശാസ്ത്ര വിധികളും (അഹ്കാം) നാല് മദ്ഹബുകളുടെ വീക്ഷണങ്ങളും വിശദീകരിക്കുന്ന ബൃഹദ് ഗ്രന്ഥം.",
+            details: "ഖുർആൻ സൂക്തങ്ങളിൽ നിന്ന് നിർദ്ധാരണം ചെയ്തെടുക്കുന്ന ഇസ്‌ലാമിക നിയമങ്ങളെ (ഫിഖ്ഹ്) കുറിച്ച് ആഴത്തിൽ പ്രതിപാദിക്കുന്ന തഫ്സീറാണിത്. ഇമാം ഖുർതുബി മാലികി മദ്ഹബുകാരനായിരുന്നിട്ടും, മറ്റു മദ്ഹബുകളുടെ അഭിപ്രായങ്ങളും തെളിവുകളും നിഷ്പക്ഷമായി ഇതിൽ അവതരിപ്പിക്കുന്നു. കൂടാതെ അറബി വ്യാകരണം, പദോൽപ്പത്തി, ഖിറാഅത്തുകൾ എന്നിവയും ഇതിൽ സമഗ്രമായി ചർച്ച ചെയ്യുന്നു."
+        },
+        {
+            id: 4,
+            arabic: "مفاتيح الغيب (التفسير الكبير)",
+            title: "തഫ്സീർ അൽ-റാസി (മഫാതീഹുൽ ഗൈബ്)",
+            author: "ഇമാം ഫഖ്റുദ്ദീൻ അൽ-റാസി",
+            era: "ഹിജ്റ 544 – 606 (AD 1150 – 1210)",
+            category: "bil-ray",
+            categoryLabel: "തഫ്സീർ ബിൽ-റഅ്യ് (യുക്തിയും ദാർശനികതയും)",
+            summary: "തത്വചിന്ത, ഇൽമുൽ കലാം (വിശ്വാസശാസ്ത്രം), ശാസ്ത്രീയ ചിന്തകൾ, ആയത്തുകൾ തമ്മിലുള്ള ബന്ധം എന്നിവ വിശകലനം ചെയ്യുന്ന കൃതി.",
+            details: "‘അൽ-തഫ്സീറുൽ കബീർ’ (വലിയ തഫ്സീർ) എന്ന പേരിലും ഇത് അറിയപ്പെടുന്നു. ഖുർആനിലെ സൂറത്തുകളും ആയത്തുകളും തമ്മിലുള്ള പരസ്പര ബന്ധം (മുനാസബാത്ത്) സ്ഥാപിക്കുന്നതിൽ ഇമാം റാസി അതുല്യമായ കഴിവ് പ്രകടിപ്പിച്ചിട്ടുണ്ട്. ഗ്രീക്ക് തത്വചിന്തകരെയും വിവിധ അവാന്തര വിഭാഗങ്ങളെയും യുക്തിഭദ്രമായി ഖണ്ഡിക്കുന്നതിനും ശാസ്ത്രീയമായ ഉൾക്കാഴ്ചകൾ നൽകുന്നതിനും ഈ ഗ്രന്ഥം പ്രസിദ്ധമാണ്."
+        },
+        {
+            id: 5,
+            arabic: "الكشاف عن حقائق غوامض التنزيل",
+            title: "തഫ്സീർ അൽ-കശ്ശാഫ്",
+            author: "അബുൽ ഖാസിം മഹ്മൂദ് അൽ-സമഖ്ശരി",
+            era: "ഹിജ്റ 467 – 538 (AD 1075 – 1144)",
+            category: "bil-ray",
+            categoryLabel: "തഫ്സീർ ബിൽ-റഅ്യ് (ഭാഷയും അലങ്കാരശാസ്ത്രവും)",
+            summary: "ഖുർആനിന്റെ സാഹിത്യഭംഗിയും അലങ്കാരശാസ്ത്രവും (ബലാഗ) അനാവരണം ചെയ്യുന്ന അതുല്യമായ ഭാഷാശാസ്ത്ര കൃതി.",
+            details: "ഖുർആനിന്റെ അമാനുഷികത (ഇഅ്ജാസ്) അതിന്റെ ഭാഷാസൗന്ദര്യത്തിലൂടെയും അലങ്കാരശാസ്ത്രത്തിലൂടെയും (ബലാഗ) വ്യക്തമാക്കുന്ന ഏറ്റവും മികച്ച ഗ്രന്ഥമാണിത്. ഗ്രന്ഥകാരനായ സമഖ്ശരി വിശ്വാസപരമായി മുഅ്തസിലി ചിന്താഗതിക്കാരനായിരുന്നെങ്കിലും, അദ്ദേഹത്തിന്റെ ഭാഷാപരമായ വിശകലനങ്ങളുടെ മികവ് കാരണം സുന്നി പണ്ഡിതന്മാർ പോലും ഈ ഗ്രന്ഥത്തെ വ്യാപകമായി ആശ്രയിക്കുന്നു."
+        },
+        {
+            id: 6,
+            arabic: "أنوار التنزيل وأسرار التأويل",
+            title: "തഫ്സീർ അൽ-ബൈളാവി",
+            author: "ഖാളി നാസിറുദ്ദീൻ അൽ-ബൈളാവി",
+            era: "വഫാത്ത്: ഹിജ്റ 685 (AD 1286)",
+            category: "bil-ray",
+            categoryLabel: "തഫ്സീർ ബിൽ-റഅ്യ്",
+            summary: "അൽ-കശ്ശാഫിന്റെ സംഗ്രഹവും സുന്നി വിശ്വാസപ്രമാണങ്ങൾക്കനുസരിച്ചുള്ള തിരുത്തലുകളും അടങ്ങിയ പ്രശസ്ത പാഠപുസ്തകം.",
+            details: "ഇമാം സമഖ്ശരിയുടെ 'കശ്ശാഫി'ലെ ഭാഷാപരമായ മനോഹാരിത നിലനിർത്തിക്കൊണ്ട്, അതിലെ മുഅ്തസിലി ആശയങ്ങളെ ഒഴിവാക്കി സുന്നി (അശ്അരി) വിശ്വാസത്തിനനുസൃതമായി തയ്യാറാക്കിയ സംക്ഷിപ്തവും എന്നാൽ അർത്ഥഗർഭവുമായ തഫ്സീറാണിത്. നൂറ്റാണ്ടുകളോളം ഇസ്‌ലാമിക സർവ്വകലാശാലകളിൽ (അൽ-അസ്ഹർ ഉൾപ്പെടെ) പ്രധാന പാഠപുസ്തകമായി ഇത് പഠിപ്പിക്കപ്പെട്ടിരുന്നു."
+        },
+        {
+            id: 7,
+            arabic: "تفسير الجلالين",
+            title: "തഫ്സീർ അൽ-ജലാലൈൻ",
+            author: "ജലാലുദ്ദീൻ അൽ-മഹല്ലി & ജലാലുദ്ദീൻ അൽ-സുയൂത്വി",
+            era: "ഹിജ്റ 9-ാം നൂറ്റാണ്ട് (AD 15-ാം നൂറ്റാണ്ട്)",
+            category: "bil-mathur",
+            categoryLabel: "തഫ്സീർ ബിൽ-മഅ്സൂർ / സംക്ഷിപ്ത വ്യാഖ്യാനം",
+            summary: "രണ്ട് 'ജലാലുദ്ദീൻ'മാർ ചേർന്ന് രചിച്ച, ഏറ്റവും ലളിതവും സംക്ഷിപ്തവുമായ ഖുർആൻ വ്യാഖ്യാനം.",
+            details: "തുടക്കക്കാർക്കും വിദ്യാർത്ഥികൾക്കും ഏറ്റവും എളുപ്പത്തിൽ മനസ്സിലാക്കാൻ സാധിക്കുന്ന തഫ്സീറാണിത്. ഇമാം ജലാലുദ്ദീൻ അൽ-മഹല്ലി സൂറത്തുൽ കഹ്ഫ് മുതൽ അവസാനം വരെയും സൂറത്തുൽ ഫാത്തിഹയും വ്യാഖ്യാനിച്ച ശേഷം മരണപ്പെട്ടു. തുടർന്ന് അദ്ദേഹത്തിന്റെ ശിഷ്യനായ ഇമാം ജലാലുദ്ദീൻ അൽ-സുയൂത്വി സൂറത്തുൽ ബഖറ മുതൽ ഇസ്റാഅ് വരെയുള്ള ഭാഗം പൂർത്തിയാക്കി. ഖുർആനിന്റെ അതേ വലിപ്പത്തിൽ തന്നെ ഒതുക്കി എഴുതിയ അതിമനോഹര കൃതിയാണിത്."
+        },
+        {
+            id: 8,
+            arabic: "الدر المنثور في التفسير بالمأثور",
+            title: "അൽ-ദുർറുൽ മൻസൂർ",
+            author: "ഇമാം ജലാലുദ്ദീൻ അൽ-സുയൂത്വി",
+            era: "ഹിജ്റ 849 – 911 (AD 1445 – 1505)",
+            category: "bil-mathur",
+            categoryLabel: "തഫ്സീർ ബിൽ-മഅ്സൂർ",
+            summary: "ഹദീസുകളും സ്വഹാബികളുടെ വാക്കുകളും മാത്രം ഉൾപ്പെടുത്തി രചിച്ച സമ്പൂർണ്ണ റിവായത്ത് തഫ്സീർ.",
+            details: "സ്വന്തം അഭിപ്രായങ്ങളോ ഭാഷാ ചർച്ചകളോ ഒന്നും കൂട്ടിച്ചേർക്കാതെ, പ്രവാചകൻ (സ), സ്വഹാബികൾ, താബിഉകൾ എന്നിവരിൽ നിന്ന് ഉദ്ധരിക്കപ്പെട്ട പതിനായിരക്കണക്കിന് നിവേദനങ്ങൾ (റിവായത്തുകൾ) മാത്രം ക്രോഡീകരിച്ച് ഇമാം സുയൂത്വി തയ്യാറാക്കിയ ഗ്രന്ഥമാണിത്. മുൻകാല തഫ്സീറുകളിലെ എല്ലാ നിവേദനങ്ങളും ഒരിടത്ത് ലഭിക്കാൻ ഇത് സഹായിക്കുന്നു."
+        },
+        {
+            id: 9,
+            arabic: "روح المعاني في تفسير القرآن العظيم والسبع المثاني",
+            title: "റൂഹുൽ മആനി",
+            author: "അല്ലാമ ശിഹാബുദ്ദീൻ അൽ-ആലൂസി",
+            era: "ഹിജ്റ 1217 – 1270 (AD 1802 – 1854)",
+            category: "bil-ray",
+            categoryLabel: "തഫ്സീർ ബിൽ-റഅ്യ് (വിജ്ഞാനകോശം)",
+            summary: "മുൻകാല തഫ്സീറുകളുടെ സത്തയും ആത്മീയ (സൂഫി) ഉൾക്കാഴ്ചകളും സമന്വയിപ്പിച്ച വിജ്ഞാനകോശം.",
+            details: "തഫ്സീർ ചരിത്രത്തിലെ ഒരു സമ്പൂർണ്ണ വിജ്ഞാനകോശമായാണ് (Encyclopedia) റൂഹുൽ മആനി കണക്കാക്കപ്പെടുന്നത്. ത്വബരി, റാസി, സമഖ്ശരി, ബൈളാവി, ഇബ്നു കസീർ തുടങ്ങിയ മുൻഗാമികളുടെ അഭിപ്രായങ്ങൾ സംഗ്രഹിക്കുന്നതോടൊപ്പം വ്യാകരണം, കർമ്മശാസ്ത്രം, ആധ്യാത്മിക വ്യാഖ്യാനം (തഫ്സീർ ഇശാരി) എന്നിവയും ഇതിൽ മനോഹരമായി സമന്വയിപ്പിച്ചിരിക്കുന്നു."
+        },
+        {
+            id: 10,
+            arabic: "فتح القدير",
+            title: "തഫ്സീർ ഫത്ഹുൽ ഖദീർ",
+            author: "ഇമാം മുഹമ്മദ് ഇബ്നു അലി അൽ-ശൗകാനി",
+            era: "ഹിജ്റ 1173 – 1250 (AD 1759 – 1834)",
+            category: "bil-mathur",
+            categoryLabel: "തഫ്സീർ ബിൽ-മഅ്സൂർ & ഭാഷാശാസ്ത്രം",
+            summary: "നിവേദനങ്ങളെയും (രിവായത്ത്) ഭാഷാപരമായ വിശകലനങ്ങളെയും (ദിറായത്ത്) തുല്യമായി സമന്വയിപ്പിച്ച കൃതി.",
+            details: "തഫ്സീർ ബിൽ-മഅ്സൂറിന്റെയും തഫ്സീർ ബിൽ-റഅ്യിന്റെയും മികച്ചൊരു സങ്കലനമാണിത്. ഹദീസുകൾക്കും സ്വഹാബികളുടെ വ്യാഖ്യാനങ്ങൾക്കും പ്രാധാന്യം നൽകുന്നതോടൊപ്പം അറബി ഭാഷാ നിയമങ്ങളും കർമ്മശാസ്ത്രപരമായ ഗവേഷണങ്ങളും (ഇജ്തിഹാദ്) ഇമാം ശൗകാനി ഇതിൽ കൃത്യമായി അവതരിപ്പിക്കുന്നു."
+        },
+        {
+            id: 11,
+            arabic: "تيسير الكريم الرحمن في تفسير كلام المنان",
+            title: "തഫ്സീർ അൽ-സഅ്ദി",
+            author: "ശൈഖ് അബ്ദുറഹ്മാൻ നാസിർ അൽ-സഅ്ദി",
+            era: "ഹിജ്റ 1307 – 1376 (AD 1889 – 1956)",
+            category: "modern",
+            categoryLabel: "ആധുനികം / ലളിതമായ വ്യാഖ്യാനം",
+            summary: "സങ്കീർണ്ണമായ വ്യാകരണ ചർച്ചകളില്ലാതെ സാധാരണക്കാർക്കും എളുപ്പത്തിൽ മനസ്സിലാകുന്ന ആധുനിക തഫ്സീർ.",
+            details: "ആധുനിക കാലഘട്ടത്തിൽ ഏറ്റവും കൂടുതൽ പ്രചാരം നേടിയ ലളിതമായ തഫ്സീറാണിത്. കഠിനമായ ഭാഷാ-വ്യാകരണ ചർച്ചകളോ അഭിപ്രായവ്യത്യാസങ്ങളോ വലിച്ചുനീട്ടാതെ, ഓരോ ആയത്തിന്റെയും നേരിട്ടുള്ള ആശയവും അതിൽ നിന്ന് ലഭിക്കുന്ന ജീവിതപാഠങ്ങളും ഹൃദയസ്പർശിയായ ശൈലിയിൽ ശൈഖ് സഅ്ദി ഇതിൽ വിവരിക്കുന്നു."
+        },
+        {
+            id: 12,
+            arabic: "في ظلال القرآن",
+            title: "ഫീ ളിലാലിൽ ഖുർആൻ (ഖുർആനിന്റെ തണലിൽ)",
+            author: "സയ്യിദ് ഖുതുബ്",
+            era: "ഹിജ്റ 1324 – 1386 (AD 1906 – 1966)",
+            category: "modern",
+            categoryLabel: "ആധുനികം / സാഹിത്യ-സാമൂഹിക വ്യാഖ്യാനം",
+            summary: "ഖുർആനിന്റെ സാഹിത്യ സൗന്ദര്യത്തെയും ആധുനിക സാമൂഹിക-വിപ്ലവ മാനങ്ങളെയും ഉയർത്തിക്കാട്ടുന്ന കൃതി.",
+            details: "ഇരുപതാം നൂറ്റാണ്ടിൽ രചിക്കപ്പെട്ട ഏറ്റവും സ്വാധീനമുള്ള ഖുർആൻ വ്യാഖ്യാനങ്ങളിലൊന്നാണിത്. സാഹിത്യ നിരൂപകൻ കൂടിയായിരുന്ന സയ്യിദ് ഖുതുബ്, ഖുർആൻ സൂക്തങ്ങളുടെ കലാപരമായ സൗന്ദര്യവും മനുഷ്യജീവിതത്തെയും സമൂഹത്തെയും മാറ്റിമറിക്കാനുള്ള അതിന്റെ ചലനാത്മകതയും അതിമനോഹരമായ ഗദ്യശൈലിയിൽ ഇതിൽ ആവിഷ്കരിക്കുന്നു."
+        },
+        {
+            id: 13,
+            arabic: "التحرير والتنوير",
+            title: "അൽ-തഹ്‌രീർ വൽ-തൻവീർ",
+            author: "ഇമാം മുഹമ്മദ് അൽ-ത്വാഹിർ ഇബ്നു ആശൂർ",
+            era: "ഹിജ്റ 1296 – 1393 (AD 1879 – 1973)",
+            category: "modern",
+            categoryLabel: "ആധുനികം / മഖാസിദ് & ഭാഷാശാസ്ത്രം",
+            summary: "ഇസ്‌ലാമിക നിയമങ്ങളുടെ ലക്ഷ്യങ്ങളും (മഖാസിദുശ്ശരീഅ) ഖുർആനിന്റെ അലങ്കാരശാസ്ത്രവും സമന്വയിപ്പിച്ച ആധുനിക മാസ്റ്റർപീസ്.",
+            details: "ആധുനിക യുഗത്തിലെ ഏറ്റവും ആഴമേറിയതും പാണ്ഡിത്യപൂർണ്ണവുമായ തഫ്സീറായാണ് ഇബ്നു ആശൂറിന്റെ 'അൽ-തഹ്‌രീർ വൽ-തൻവീർ' അറിയപ്പെടുന്നത്. ഖുർആനിന്റെ ഭാഷാപരമായ സൂക്ഷ്മതകൾ (ബലാഗ), ശരീഅത്തിന്റെ ഉന്നത ലക്ഷ്യങ്ങൾ (മഖാസിദ്), സമകാലിക വിഷയങ്ങളോടുള്ള സമീപനം എന്നിവയെല്ലാം അതിഗംഭീരമായി ഇതിൽ വിശകലനം ചെയ്തിരിക്കുന്നു."
+        }
+    ];
+
+    const grid = document.getElementById('tafsirGrid');
+    const searchInput = document.getElementById('searchInput');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const closeModal = document.getElementById('closeModal');
+
+    let currentFilter = 'all';
+
+    function renderCards() {
+        const query = searchInput.value.toLowerCase().trim();
+        grid.innerHTML = '';
+
+        const filtered = tafsirs.filter(item => {
+            const matchesCategory = currentFilter === 'all' || item.category === currentFilter;
+            const matchesSearch = 
+                item.title.toLowerCase().includes(query) ||
+                item.author.toLowerCase().includes(query) ||
+                item.summary.toLowerCase().includes(query) ||
+                item.details.toLowerCase().includes(query) ||
+                item.arabic.includes(query);
+            return matchesCategory && matchesSearch;
+        });
+
+        if (filtered.length === 0) {
+            grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; padding: 2rem; color: var(--text-muted);">തിരയലിന് അനുയോജ്യമായ ഫലങ്ങളൊന്നും കണ്ടെത്തിയില്ല.</p>`;
+            return;
+        }
+
+        filtered.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <div>
+                    <div class="card-header">
+                        <span class="badge">${item.categoryLabel}</span>
+                        <div class="arabic-title">${item.arabic}</div>
+                        <h3 class="tafsir-name">${item.id}. ${item.title}</h3>
+                        <div class="author-name">${item.author}</div>
+                        <div class="era">${item.era}</div>
+                    </div>
+                    <p class="card-body">${item.summary}</p>
+                </div>
+                <button class="read-more-btn" onclick="openModal(${item.id})">കൂടുതൽ വായിക്കുക</button>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function openModal(id) {
+        const item = tafsirs.find(t => t.id === id);
+        if (!item) return;
+
+        document.getElementById('mArabic').textContent = item.arabic;
+        document.getElementById('mTitle').textContent = `${item.id}. ${item.title}`;
+        document.getElementById('mAuthor').textContent = item.author;
+        document.getElementById('mEra').textContent = item.era;
+        document.getElementById('mCategory').textContent = item.categoryLabel;
+        document.getElementById('mDesc').textContent = item.details;
+
+        modalOverlay.style.display = 'flex';
+    }
+
+    closeModal.addEventListener('click', () => {
+        modalOverlay.style.display = 'none';
+    });
+
+    modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) {
+            modalOverlay.style.display = 'none';
+        }
+    });
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = btn.getAttribute('data-filter');
+            renderCards();
+        });
+    });
+
+    searchInput.addEventListener('input', renderCards);
+
+    // Initial render
+    renderCards();
+</script>
+
+</body>
+</html>
