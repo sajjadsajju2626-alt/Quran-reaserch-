@@ -35,6 +35,8 @@
       --danger-soft: #fef2f2;
       --shadow: 0 2px 10px rgba(6, 95, 70, 0.08);
       --radius: 14px;
+      --ml-font-size: 0.96rem;
+      --ar-font-size: 1.55rem;
     }
 
     body.dark {
@@ -73,7 +75,7 @@
       font-family: 'Noto Sans Malayalam', sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       transition: background-color 0.25s, color 0.25s;
     }
 
@@ -87,7 +89,7 @@
     .app-header {
       background: linear-gradient(135deg, #064e3b 0%, #065f46 65%, #047857 100%);
       color: #ffffff;
-      padding: 0.9rem 1rem 1rem;
+      padding: 0.85rem 1rem 0.95rem;
       position: sticky;
       top: 0;
       z-index: 90;
@@ -95,7 +97,7 @@
     }
 
     .header-top {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -105,7 +107,7 @@
     }
 
     .brand-title h1 {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -114,19 +116,19 @@
 
     .brand-title .ar-main {
       font-family: 'Amiri', serif;
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       color: #fde68a;
     }
 
     .brand-sub {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       opacity: 0.9;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.35rem;
       flex-wrap: wrap;
     }
 
@@ -134,14 +136,14 @@
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.25);
       color: #ffffff;
-      border-radius: 10px;
-      padding: 0.4rem 0.65rem;
-      font-size: 0.78rem;
+      border-radius: 9px;
+      padding: 0.35rem 0.58rem;
+      font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
+      gap: 0.25rem;
       font-family: inherit;
     }
 
@@ -162,8 +164,8 @@
 
     .desktop-nav {
       display: none;
-      max-width: 1100px;
-      margin: 0.8rem auto 0;
+      max-width: 1120px;
+      margin: 0.75rem auto 0;
       gap: 0.5rem;
     }
 
@@ -182,10 +184,10 @@
       background: rgba(255, 255, 255, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: #ecfdf5;
-      padding: 0.55rem 0.8rem;
+      padding: 0.52rem 0.75rem;
       border-radius: 10px;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -230,7 +232,7 @@
     .b-tab.active { color: var(--primary); }
 
     .container {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 1rem;
     }
@@ -262,7 +264,7 @@
       font-size: 0.76rem;
       font-weight: 700;
       color: var(--gold);
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.25rem;
     }
 
     .week-surah-ml {
@@ -399,7 +401,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       font-family: 'Amiri', serif;
-      font-size: 1.55rem;
+      font-size: var(--ar-font-size);
       line-height: 2.1;
       direction: rtl;
       text-align: right;
@@ -470,7 +472,7 @@
       padding: 0.95rem;
       margin-bottom: 0.85rem;
       box-shadow: var(--shadow);
-      transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
+      transition: box-shadow 0.25s, transform 0.25s;
     }
 
     .entry-card.is-counter {
@@ -527,10 +529,6 @@
       gap: 0.4rem;
     }
 
-    .counter-link-box:hover {
-      filter: brightness(0.97);
-    }
-
     .badges-row {
       display: flex;
       flex-wrap: wrap;
@@ -574,7 +572,7 @@
     body.dark .role-faculty { background: #2e1065; color: #ddd6fe; border-color: #6d28d9; }
 
     .entry-body {
-      font-size: 0.96rem;
+      font-size: var(--ml-font-size);
       white-space: pre-wrap;
       margin: 0.4rem 0;
     }
@@ -590,6 +588,60 @@
       margin-top: 0.55rem;
       padding-top: 0.45rem;
       border-top: 1px dashed var(--border-neutral);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-neutral);
+      border-radius: 10px;
+    }
+
+    table.comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 0.88rem;
+    }
+
+    table.comp-table th, table.comp-table td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border-neutral);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.comp-table th {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Q&A Box */
+    .qa-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-neutral);
+      border-radius: 11px;
+      padding: 0.85rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .qa-card.resolved {
+      border-left: 4px solid var(--primary);
+    }
+
+    .qa-card.open-q {
+      border-left: 4px solid var(--gold-border);
+    }
+
+    .qa-answer-box {
+      margin-top: 0.55rem;
+      padding: 0.65rem 0.8rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
     }
 
     .chip {
@@ -697,16 +749,16 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    .print-header { display: none; }
+    /* Full Week PDF Print View */
+    .week-print-section { display: none; }
 
     @media print {
       body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; font-size: 11pt; }
-      .app-header, .bottom-nav, .no-print, .toast, .modal-backdrop { display: none !important; }
+      .app-header, .bottom-nav, .no-print, .toast, .modal-backdrop, .view { display: none !important; }
       .container { max-width: 100% !important; padding: 0 !important; }
-      .view { display: none !important; }
-      #view-revision { display: block !important; }
-      .card, .entry-card { box-shadow: none !important; border: 1px solid #cccccc !important; background: #ffffff !important; color: #000000 !important; break-inside: avoid; }
-      .print-header { display: block !important; text-align: center; border-bottom: 2px solid #065f46; padding-bottom: 8px; margin-bottom: 14px; }
+      .week-print-section { display: block !important; }
+      .print-ayah-block { border: 1px solid #94a3b8; border-radius: 8px; padding: 12px; margin-bottom: 16px; page-break-inside: avoid; }
+      .print-point-item { border-top: 1px dashed #cbd5e1; padding: 8px 0; margin-top: 8px; }
     }
   </style>
 </head>
@@ -720,6 +772,8 @@
         <span class="brand-sub">Tafsir Research Study Circle</span>
       </div>
       <div class="header-actions">
+        <button class="icon-btn" onclick="changeFontSize(-1)" title="Font Smaller">A-</button>
+        <button class="icon-btn" onclick="changeFontSize(1)" title="Font Larger">A+</button>
         <button class="icon-btn" id="passkeyHeaderBtn" onclick="openPasskeyModal()">
           🔑 <span id="passkeyStatusLabel">Passkey Lock</span>
         </button>
@@ -734,7 +788,7 @@
     <nav class="desktop-nav">
       <button class="nav-tab active" data-view="dashboard" onclick="switchView('dashboard')">📊 ഈ ആഴ്ചത്തെ ഭാഗം</button>
       <button class="nav-tab" data-view="discussion" onclick="switchView('discussion')">📖 ആയത്ത് പേജ്</button>
-      <button class="nav-tab" data-view="revision" onclick="switchView('revision')">⭐ പോയിന്റ്സ് & കൗണ്ടർ</button>
+      <button class="nav-tab" data-view="revision" onclick="switchView('revision')">⭐ പോയിന്റ്സ് & PDF</button>
       <button class="nav-tab" data-view="settings" onclick="handleAdminNavClick()">🛡️ മാസ്റ്റർ അഡ്മിൻ</button>
     </nav>
   </header>
@@ -755,9 +809,19 @@
             <span style="font-size: 1.25rem; color: var(--gold);">الآية ١ إلى ٣</span>
           </div>
         </div>
-        <div style="margin-top: 0.85rem;">
+        <div style="margin-top: 0.85rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
           <button class="btn btn-primary btn-sm" onclick="switchView('discussion')">📖 ആയത്ത് പേജിലേക്ക് പോകുക →</button>
+          <button class="btn btn-gold btn-sm" onclick="printWholeWeekPDF()">🖨️ ഈ ആഴ്ചയിലെ മുഴുവൻ ആയത്തുകളും PDF</button>
         </div>
+      </div>
+
+      <!-- History / Archive of Previous Weeks -->
+      <div class="card">
+        <div class="section-heading">
+          <span>🗂️ പഴയ ആഴ്ചകളിലേക്കുള്ള ആർക്കൈവ് (History / Archive)</span>
+          <span style="font-size: 0.76rem; color: var(--text-muted);" id="archiveCountLabel">0 ആഴ്ചകൾ</span>
+        </div>
+        <div id="weekArchiveList"></div>
       </div>
 
       <div class="card">
@@ -881,32 +945,54 @@
         </div>
       </div>
 
-      <!-- Points in this Ayah -->
+      <!-- Mode Switcher for this Ayah: Cards / Comparison Table / Q&A -->
       <div class="card">
         <div class="section-heading">
-          <span>📜 ഈ ആയത്തിലെ പോയിന്റുകൾ (<span id="ayahPointsCount">0</span>)</span>
+          <span>📜 ഈ ആയത്തിലെ ചർച്ച (<span id="ayahPointsCount">0</span>)</span>
           <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
+            <button class="chip active" id="subTabCards" onclick="switchAyahSubTab('cards')">കാർഡുകൾ</button>
+            <button class="chip" id="subTabTable" onclick="switchAyahSubTab('table')">📊 താരതമ്യ പട്ടിക</button>
+            <button class="chip" id="subTabQA" onclick="switchAyahSubTab('qa')">❓ ചോദ്യോത്തരം</button>
+          </div>
+        </div>
+
+        <!-- 1. Cards Mode -->
+        <div id="ayahSubPanelCards">
+          <div style="display: flex; gap: 0.35rem; margin-bottom: 0.75rem; flex-wrap: wrap;">
             <button class="chip active" id="filterAllPoints" onclick="setAyahPointFilter('all')">എല്ലാം</button>
             <button class="chip" id="filterCounterPoints" onclick="setAyahPointFilter('counter')">⚔️ കൗണ്ടർ മാത്രം</button>
           </div>
+          <div id="ayahPointsContainer"></div>
         </div>
-        <div id="ayahPointsContainer"></div>
+
+        <!-- 2. Side-by-Side Tafsir Comparison Table Mode -->
+        <div id="ayahSubPanelTable" style="display: none;">
+          <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.65rem;">
+            ഈ ആയത്തിൽ വിവിധ തഫ്സീറുകളിൽ നിന്നായി രേഖപ്പെടുത്തിയ നിരീക്ഷണങ്ങളുടെ താരതമ്യ പട്ടിക:
+          </p>
+          <div class="table-wrap" id="ayahComparisonTableWrap"></div>
+        </div>
+
+        <!-- 3. Q&A / Doubt Resolution Box Mode -->
+        <div id="ayahSubPanelQA" style="display: none;">
+          <div style="background: var(--surface-alt); border: 1px solid var(--border-neutral); padding: 0.8rem; border-radius: 10px; margin-bottom: 0.85rem;">
+            <label class="field-label">പുതിയ ഗവേഷണ ചോദ്യം / സംശയം ചേർക്കുക</label>
+            <textarea id="qaQuestionInput" dir="auto" style="min-height: 65px; margin-bottom: 0.5rem;" placeholder="ഈ ആയത്തുമായി ബന്ധപ്പെട്ട സംശയമോ ചർച്ച ചെയ്യേണ്ട ചോദ്യമോ എഴുതുക..."></textarea>
+            <button class="btn btn-gold btn-sm" onclick="addAyahQuestion()">❓ ചോദ്യം ചേർക്കുക</button>
+          </div>
+          <div id="ayahQAList"></div>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== 3. REVISION & COUNTER BANK + PDF & WORD EXPORT ==================== -->
+    <!-- ==================== 3. REVISION BANK & FULL-WEEK PDF / WORD ==================== -->
     <section id="view-revision" class="view">
-      <div class="print-header">
-        <h2 style="font-family: 'Amiri', serif; font-size: 18pt; color: #065f46;">تفسير ഗവേഷണ സദസ്സ് — Research Notes</h2>
-        <p id="printSurahInfo" style="font-size: 11pt;"></p>
-      </div>
-
       <div class="card no-print">
         <div class="section-heading">
-          <span>⭐ പോയിന്റ്സ് & കൗണ്ടർ ബാങ്ക്</span>
+          <span>⭐ പോയിന്റ്സ് ബാങ്ക് & ആഴ്ചയിലെ മുഴുവൻ PDF / Word</span>
           <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
+            <button class="btn btn-gold btn-sm" onclick="printWholeWeekPDF()">🖨️ ഈ ആഴ്ചയിലെ എല്ലാ ആയത്തുകളും PDF</button>
             <button class="btn btn-blue btn-sm" onclick="exportToWord()">📝 Export Word (.doc)</button>
-            <button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Export / Print PDF</button>
           </div>
         </div>
 
@@ -968,7 +1054,7 @@
           </div>
         </div>
 
-        <button class="btn btn-primary" onclick="applyMasterWeekPortion()">✅ ഈ ആഴ്ചത്തെ ഭാഗം അപ്ഡേറ്റ് ചെയ്യുക</button>
+        <button class="btn btn-primary" onclick="applyMasterWeekPortion()">✅ പുതിയ ഭാഗം സേവ് ചെയ്യുക (പഴയത് ആർക്കൈവിൽ സൂക്ഷിക്കും)</button>
       </div>
 
       <div class="card">
@@ -990,6 +1076,9 @@
     </section>
 
   </main>
+
+  <!-- Printable Section for ALL Ayahs in Current Week -->
+  <section class="week-print-section" id="weekPrintSection"></section>
 
   <nav class="bottom-nav">
     <button class="b-tab active" data-view="dashboard" onclick="switchView('dashboard')">
@@ -1014,9 +1103,9 @@
         <button class="btn btn-outline btn-sm" onclick="closeAllModals()">✕</button>
       </div>
       <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;">
-        മാസ്റ്റർ അഡ്മിൻ പാനലിൽ പ്രവേശിക്കാൻ രഹസ്യ കോഡ് നൽകുക:
+        മാസ്റ്റർ അഡ്മിൻ പാനലിൽ പ്രവേശിക്കാൻ കോഡ് നൽകുക:
       </p>
-      <input type="password" id="masterAdminCodeInput" placeholder="4-digit code..." onkeydown="if(event.key==='Enter') verifyMasterAdminCode()" />
+      <input type="password" id="masterAdminCodeInput" placeholder="Code..." onkeydown="if(event.key==='Enter') verifyMasterAdminCode()" />
       <div style="margin-top: 0.85rem; display: flex; justify-content: flex-end; gap: 0.5rem;">
         <button class="btn btn-outline" onclick="closeAllModals()">റദ്ദാക്കുക</button>
         <button class="btn btn-primary" onclick="verifyMasterAdminCode()">പ്രവേശിക്കുക</button>
@@ -1212,20 +1301,24 @@
       { id: "p13", name: "أستاذ عبد الرحمٰن بوتمل", role: "faculty", tafsir: "التحرير والتنوير", passkey: "113" }
     ];
 
-    const STORAGE_KEY = "tafsir_study_v5";
+    const STORAGE_KEY = "tafsir_study_v6";
     const FB_CONFIG_KEY = "tafsir_study_circle_fb_config";
 
     let appState = {
       currentWeek: { surahNum: 2, fromAyah: 1, toAyah: 3 },
+      weekHistory: [], // [{ id, surahNum, fromAyah, toAyah, archivedAt }]
       participants: JSON.parse(JSON.stringify(DEFAULT_PARTICIPANTS)),
       prepStatus: {},
       points: [],
-      customAyahTexts: {}
+      questions: [], // [{ id, surahNum, ayahNum, authorId, authorName, question, answer, answeredBy, resolved, createdAt }]
+      customAyahTexts: {},
+      fontScaleStep: 0
     };
 
     let masterAdminUnlocked = false;
     let unlockedUserId = null;
     let ayahPointFilter = "all";
+    let ayahSubTab = "cards";
     let inlineAyahVisible = false;
     let dbRef = null;
     let isRemoteUpdating = false;
@@ -1244,6 +1337,8 @@
           appState.participants.forEach((p, i) => { if (!p.passkey) p.passkey = String(101 + i); });
         } catch (e) { console.error(e); }
       }
+
+      applyFontScale();
 
       window.addEventListener("popstate", () => {
         const openM = document.querySelector(".modal-backdrop.open");
@@ -1270,6 +1365,20 @@
       t.textContent = msg;
       t.classList.add("show");
       setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    // ==================== FONT SIZE CONTROLS (A- / A+) ====================
+    function changeFontSize(delta) {
+      appState.fontScaleStep = Math.max(-2, Math.min(5, (appState.fontScaleStep || 0) + delta));
+      applyFontScale();
+      saveState();
+      showToast(appState.fontScaleStep === 0 ? "സാധാരണ ഫോണ്ട് വലുപ്പം" : `ഫോണ്ട് വലുപ്പം (${appState.fontScaleStep > 0 ? "+" + appState.fontScaleStep : appState.fontScaleStep})`);
+    }
+
+    function applyFontScale() {
+      const step = appState.fontScaleStep || 0;
+      document.documentElement.style.setProperty("--ml-font-size", (0.96 + step * 0.08) + "rem");
+      document.documentElement.style.setProperty("--ar-font-size", (1.55 + step * 0.16) + "rem");
     }
 
     function toggleTheme() {
@@ -1299,16 +1408,13 @@
 
     function populateTafsirDropdownForUser(user) {
       const sel = document.getElementById("formTafsirSelect");
-      if (!user) {
-        sel.innerHTML = "";
-        return;
-      }
+      if (!user) { sel.innerHTML = ""; return; }
       const list = splitTafsirOptions(user.tafsir);
       const items = list.length ? list : [user.tafsir];
       sel.innerHTML = items.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
     }
 
-    // ==================== MASTER ADMIN GATE (5758) ====================
+    // ==================== MASTER ADMIN (5758) & ARCHIVE ====================
     function handleAdminNavClick() {
       if (masterAdminUnlocked) {
         switchView("settings");
@@ -1352,7 +1458,6 @@
       return "role-faculty";
     }
 
-    // ==================== MASTER ADMIN FORM ====================
     function populateMasterSurahs() {
       const sel = document.getElementById("masterSurahSelect");
       sel.innerHTML = SURAHS_114.map(s =>
@@ -1382,11 +1487,36 @@
       const fromA = Math.max(1, Math.min(surah.ayahs, Number(document.getElementById("masterFromAyah").value) || 1));
       const toA = Math.max(fromA, Math.min(surah.ayahs, Number(document.getElementById("masterToAyah").value) || fromA));
 
+      // Archive previous portion if different
+      const prev = appState.currentWeek;
+      if (prev && !(prev.surahNum === surahNum && prev.fromAyah === fromA && prev.toAyah === toA)) {
+        const exists = appState.weekHistory.some(h => h.surahNum === prev.surahNum && h.fromAyah === prev.fromAyah && h.toAyah === prev.toAyah);
+        if (!exists) {
+          appState.weekHistory.unshift({
+            id: "hist_" + Date.now(),
+            surahNum: prev.surahNum,
+            fromAyah: prev.fromAyah,
+            toAyah: prev.toAyah,
+            archivedAt: new Date().toLocaleDateString("ml-IN")
+          });
+        }
+      }
+
       appState.currentWeek = { surahNum, fromAyah: fromA, toAyah: toA };
       saveState();
       populateAyahDropdown(true);
       renderAll();
       showToast(`✓ സൂറത്തുൽ ${surah.ml} (${fromA} - ${toA}) അപ്ഡേറ്റ് ചെയ്തു!`);
+    }
+
+    function restoreArchivedWeek(histId) {
+      const h = appState.weekHistory.find(x => x.id === histId);
+      if (!h) return;
+      appState.currentWeek = { surahNum: h.surahNum, fromAyah: h.fromAyah, toAyah: h.toAyah };
+      saveState();
+      populateAyahDropdown(true);
+      renderAll();
+      showToast("ആർക്കൈവിൽ നിന്ന് ആഴ്ച തിരികെ കൊണ്ടുവന്നു!");
     }
 
     // ==================== DASHBOARD ====================
@@ -1397,7 +1527,27 @@
       document.getElementById("dashSurahMl").textContent = `സൂറത്തുൽ ${surah.ml} (${surah.num})`;
       document.getElementById("dashRangeMl").textContent = `ആയത്ത് ${cw.fromAyah} മുതൽ ${cw.toAyah} വരെ`;
       document.getElementById("dashSurahAr").innerHTML = `سورة ${surah.ar}<br><span style="font-size: 1.25rem; color: var(--gold);">الآية ${cw.fromAyah} إلى ${cw.toAyah}</span>`;
-      document.getElementById("printSurahInfo").textContent = `سورة ${surah.ar} (${surah.ml}) — Ayah ${cw.fromAyah} to ${cw.toAyah}`;
+
+      // Archive List
+      const hist = appState.weekHistory || [];
+      document.getElementById("archiveCountLabel").textContent = `${hist.length} പഴയ ഭാഗങ്ങൾ`;
+      const archBox = document.getElementById("weekArchiveList");
+      if (!hist.length) {
+        archBox.innerHTML = `<p style="font-size: 0.84rem; color: var(--text-muted);">പുതിയ ഭാഗം മാറ്റുമ്പോൾ പഴയ ആഴ്ചകൾ ഇവിടെ ആർക്കൈവ് ആകും.</p>`;
+      } else {
+        archBox.innerHTML = hist.map(h => {
+          const hs = getSurahObj(h.surahNum);
+          return `
+            <div class="prep-item" style="margin-bottom: 0.5rem; cursor: default;">
+              <div>
+                <div class="prep-name">سورة ${hs.ar} (${hs.ml}) — الآية ${h.fromAyah} إلى ${h.toAyah}</div>
+                <div style="font-size: 0.75rem; color: var(--text-muted);">സേവ് ചെയ്ത തീയതി: ${escapeHtml(h.archivedAt)}</div>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="restoreArchivedWeek('${h.id}')">↩️ തുറക്കുക</button>
+            </div>
+          `;
+        }).join("");
+      }
 
       const students = appState.participants.filter(p => p.role === "student");
       let readyCount = 0;
@@ -1594,6 +1744,141 @@
       }
     }
 
+    // ==================== AYAH SUB-TABS: CARDS / TABLE / Q&A ====================
+    function switchAyahSubTab(tab) {
+      ayahSubTab = tab;
+      document.getElementById("subTabCards").classList.toggle("active", tab === "cards");
+      document.getElementById("subTabTable").classList.toggle("active", tab === "table");
+      document.getElementById("subTabQA").classList.toggle("active", tab === "qa");
+
+      document.getElementById("ayahSubPanelCards").style.display = tab === "cards" ? "block" : "none";
+      document.getElementById("ayahSubPanelTable").style.display = tab === "table" ? "block" : "none";
+      document.getElementById("ayahSubPanelQA").style.display = tab === "qa" ? "block" : "none";
+
+      if (tab === "table") renderComparisonTable();
+      if (tab === "qa") renderAyahQA();
+    }
+
+    function renderComparisonTable() {
+      const surah = getSurahObj(appState.currentWeek.surahNum);
+      const ayahNum = document.getElementById("discAyahSelect").value;
+      const list = appState.points.filter(pt => pt.surahNum === surah.num && String(pt.ayahNum) === String(ayahNum));
+      const wrap = document.getElementById("ayahComparisonTableWrap");
+
+      if (!list.length) {
+        wrap.innerHTML = `<p style="padding: 1rem; text-align: center; color: var(--text-muted);">ഈ ആയത്തിൽ താരതമ്യം ചെയ്യാൻ പോയിന്റുകൾ ഇല്ല.</p>`;
+        return;
+      }
+
+      wrap.innerHTML = `
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>പണ്ഡിതൻ</th>
+              <th>തഫ്സീർ</th>
+              <th>വിഭാഗം</th>
+              <th>വിശകലനം / പോയിന്റ്</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${list.map(pt => `
+              <tr>
+                <td class="ar" style="font-size: 1.15rem; font-weight: 700;">${escapeHtml(pt.authorName)}</td>
+                <td class="ar" style="font-size: 1.05rem;">${escapeHtml(pt.selectedTafsir || pt.authorTafsir)}</td>
+                <td>${escapeHtml(pt.category)} ${pt.isCounter ? `<span class="counter-badge">കൗണ്ടർ</span>` : ""}</td>
+                <td dir="auto" style="font-size: var(--ml-font-size);">${escapeHtml(pt.text)}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function addAyahQuestion() {
+      const user = appState.participants.find(p => p.id === unlockedUserId);
+      if (!user) {
+        showToast("ചോദ്യം ചേർക്കാൻ ആദ്യം നിങ്ങളുടെ Passkey നൽകുക!");
+        openPasskeyModal();
+        return;
+      }
+      const qText = document.getElementById("qaQuestionInput").value.trim();
+      if (!qText) { showToast("ചോദ്യം എഴുതുക!"); return; }
+
+      const surah = getSurahObj(appState.currentWeek.surahNum);
+      const ayahNum = document.getElementById("discAyahSelect").value;
+
+      appState.questions.unshift({
+        id: "qa_" + Date.now(),
+        surahNum: surah.num,
+        ayahNum: String(ayahNum),
+        authorId: user.id,
+        authorName: user.name,
+        question: qText,
+        answer: "",
+        answeredBy: "",
+        resolved: false,
+        createdAt: new Date().toLocaleDateString("ml-IN")
+      });
+
+      document.getElementById("qaQuestionInput").value = "";
+      saveState();
+      renderAyahQA();
+      showToast("❓ ചോദ്യം ചേർത്തു!");
+    }
+
+    function saveQAResolution(qaId) {
+      const user = appState.participants.find(p => p.id === unlockedUserId);
+      if (!user) {
+        showToast("മറുപടി / സ്റ്റാറ്റസ് മാറ്റാൻ Passkey നൽകുക!");
+        openPasskeyModal();
+        return;
+      }
+      const ansInput = document.getElementById("qa_ans_" + qaId);
+      const qa = appState.questions.find(x => x.id === qaId);
+      if (!qa || !ansInput) return;
+
+      qa.answer = ansInput.value.trim();
+      qa.answeredBy = user.name;
+      qa.resolved = true;
+      saveState();
+      renderAyahQA();
+      showToast("✓ മറുപടി സേവ് ചെയ്തു!");
+    }
+
+    function renderAyahQA() {
+      const surah = getSurahObj(appState.currentWeek.surahNum);
+      const ayahNum = document.getElementById("discAyahSelect").value;
+      const list = appState.questions.filter(q => q.surahNum === surah.num && String(q.ayahNum) === String(ayahNum));
+      const box = document.getElementById("ayahQAList");
+
+      if (!list.length) {
+        box.innerHTML = `<p style="text-align: center; color: var(--text-muted); font-size: 0.86rem;">ഈ ആയത്തിൽ ചോദ്യങ്ങളൊന്നും ചേർത്തിട്ടില്ല.</p>`;
+        return;
+      }
+
+      box.innerHTML = list.map(q => `
+        <div class="qa-card ${q.resolved ? "resolved" : "open-q"}">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+            <span class="badge" style="font-size: 0.75rem; font-weight: 700; color: ${q.resolved ? "var(--primary)" : "var(--gold)"};">
+              ${q.resolved ? "✓ പരിഹരിച്ചത് (Resolved)" : "⏳ തീർപ്പാക്കാനുള്ളത് (Open)"}
+            </span>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">ചോദിച്ചത്: <strong class="ar">${escapeHtml(q.authorName)}</strong> • ${escapeHtml(q.createdAt)}</span>
+          </div>
+          <div dir="auto" style="font-weight: 700; margin-top: 0.4rem; font-size: var(--ml-font-size);">${escapeHtml(q.question)}</div>
+          ${q.resolved && q.answer ? `
+            <div class="qa-answer-box" dir="auto">
+              <strong>മറുപടി (<span class="ar">${escapeHtml(q.answeredBy)}</span>):</strong><br/>
+              ${escapeHtml(q.answer)}
+            </div>
+          ` : ""}
+          <div style="margin-top: 0.6rem;">
+            <input type="text" id="qa_ans_${q.id}" dir="auto" value="${escapeHtml(q.answer || "")}" placeholder="മറുപടി / നിഗമനം ഇവിടെ എഴുതുക..." style="margin-bottom: 0.4rem;" />
+            <button class="btn btn-primary btn-sm" onclick="saveQAResolution('${q.id}')">✓ മറുപടി സേവ് & Resolve</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
     // ==================== POINTS & COUNTER JUMP ====================
     function toggleCounterTarget() {
       const catVal = document.getElementById("formCategorySelect").value;
@@ -1621,10 +1906,7 @@
         return;
       }
       const text = document.getElementById("formPointText").value.trim();
-      if (!text) {
-        showToast("പോയിന്റ് എഴുതുക!");
-        return;
-      }
+      if (!text) { showToast("പോയിന്റ് എഴുതുക!"); return; }
 
       const surah = getSurahObj(appState.currentWeek.surahNum);
       const ayahNum = document.getElementById("discAyahSelect").value;
@@ -1680,9 +1962,12 @@
       const container = document.getElementById("ayahPointsContainer");
       if (!list.length) {
         container.innerHTML = `<p style="text-align: center; color: var(--text-muted); padding: 1rem; font-size: 0.88rem;">ഈ ആയത്ത് പേജിൽ ഇതുവരെ പോയിന്റുകൾ ചേർത്തിട്ടില്ല.</p>`;
-        return;
+      } else {
+        container.innerHTML = list.map(pt => renderPointCard(pt)).join("");
       }
-      container.innerHTML = list.map(pt => renderPointCard(pt)).join("");
+
+      if (ayahSubTab === "table") renderComparisonTable();
+      if (ayahSubTab === "qa") renderAyahQA();
     }
 
     function jumpToCounterTarget(targetId) {
@@ -1707,9 +1992,8 @@
             onAyahSelected();
           }
         }
-        if (ayahPointFilter === "counter" && !targetPt.isCounter) {
-          setAyahPointFilter("all");
-        }
+        if (ayahSubTab !== "cards") switchAyahSubTab("cards");
+        if (ayahPointFilter === "counter" && !targetPt.isCounter) setAyahPointFilter("all");
       }
 
       setTimeout(() => {
@@ -1737,7 +2021,7 @@
           ? `<strong>${escapeHtml(target.authorName)}</strong>-ന്റെ പോയിന്റിനെതിരെ ("${escapeHtml(target.text.slice(0, 45))}...")`
           : "മുൻ തഫ്സീർ അഭിപ്രായത്തിനെതിരെ";
         counterRefHtml = `
-          <div class="counter-link-box" onclick="jumpToCounterTarget('${escapeHtml(pt.counterTargetId)}')" title="കൗണ്ടർ ചെയ്ത ബോക്സിലേക്ക് പോകാൻ ക്ലിക്ക് ചെയ്യുക">
+          <div class="counter-link-box" onclick="jumpToCounterTarget('${escapeHtml(pt.counterTargetId)}')">
             <span>↩️ കൗണ്ടർ / തിരുത്തൽ: ${targetSummary}</span>
             <span style="white-space: nowrap; font-weight: 700;">ബോക്സിലേക്ക് ↑</span>
           </div>
@@ -1777,7 +2061,50 @@
       });
     }
 
-    // ==================== REVISION BANK & CLEAN WORD (.DOC) EXPORT ====================
+    // ==================== WHOLE WEEK PDF & WORD EXPORT ====================
+    function printWholeWeekPDF() {
+      const cw = appState.currentWeek;
+      const surah = getSurahObj(cw.surahNum);
+      const printSec = document.getElementById("weekPrintSection");
+
+      let blocksHtml = `
+        <div style="text-align:center; border-bottom:2px solid #065f46; padding-bottom:10px; margin-bottom:16px;">
+          <div class="ar" style="font-size:20pt; font-weight:bold; color:#064e3b;">تفسير ഗവേഷണ സദസ്സ്</div>
+          <div style="font-size:12pt; font-weight:bold; margin-top:4px;">
+            സൂറത്തുൽ ${escapeHtml(surah.ml)} (سورة ${escapeHtml(surah.ar)}) — ആയത്ത് ${cw.fromAyah} മുതൽ ${cw.toAyah} വരെ (മുഴുവൻ ചർച്ചകളും)
+          </div>
+        </div>
+      `;
+
+      for (let a = cw.fromAyah; a <= cw.toAyah; a++) {
+        const ayahPts = appState.points.filter(pt => pt.surahNum === surah.num && String(pt.ayahNum) === String(a));
+        const customText = appState.customAyahTexts[`${surah.num}:${a}`] || "";
+
+        blocksHtml += `
+          <div class="print-ayah-block">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #cbd5e1; padding-bottom:6px;">
+              <strong style="font-size:12.5pt; color:#064e3b;">ആയത്ത് ${a} (الآية ${a})</strong>
+              <span style="font-size:9.5pt; color:#475569;">${ayahPts.length} പോയിന്റുകൾ</span>
+            </div>
+            ${customText ? `<div class="ar" style="font-size:14pt; margin:8px 0; padding:6px; background:#f8fafc;">${escapeHtml(customText)}</div>` : ""}
+            ${ayahPts.length ? ayahPts.map(pt => `
+              <div class="print-point-item">
+                <div>
+                  <strong class="ar" style="font-size:12pt;">${escapeHtml(pt.authorName)}</strong>
+                  (${escapeHtml(pt.selectedTafsir || pt.authorTafsir)}) — <em>${escapeHtml(pt.category)}</em>
+                  ${pt.isCounter ? "<strong>[കൗണ്ടർ]</strong>" : ""}
+                </div>
+                <div style="margin-top:4px;">${escapeHtml(pt.text)}</div>
+              </div>
+            `).join("") : `<p style="font-size:9.5pt; color:#64748b; margin-top:6px;">ഈ ആയത്തിൽ പോയിന്റുകൾ രേഖപ്പെടുത്തിയിട്ടില്ല.</p>`}
+          </div>
+        `;
+      }
+
+      printSec.innerHTML = blocksHtml;
+      window.print();
+    }
+
     function populateFilters() {
       const revAuthorSel = document.getElementById("revAuthorFilter");
       revAuthorSel.innerHTML = `<option value="all">എല്ലാവരും (All 13)</option>` +
@@ -1924,12 +2251,16 @@
         localStorage.removeItem(STORAGE_KEY);
         appState = {
           currentWeek: { surahNum: 2, fromAyah: 1, toAyah: 3 },
+          weekHistory: [],
           participants: JSON.parse(JSON.stringify(DEFAULT_PARTICIPANTS)),
           prepStatus: {},
           points: [],
-          customAyahTexts: {}
+          questions: [],
+          customAyahTexts: {},
+          fontScaleStep: 0
         };
         unlockedUserId = null;
+        applyFontScale();
         saveState();
         syncMasterFormFromState();
         populateFilters();
@@ -1985,13 +2316,22 @@
     function connectFirebase(cfg) {
       try {
         if (!firebase.apps.length) firebase.initializeApp(cfg);
-        dbRef = firebase.database().ref("tafsir_study_v5");
+        dbRef = firebase.database().ref("tafsir_study_v6");
         updateSyncUI(true);
         dbRef.on("value", (snap) => {
           const val = snap.val();
           if (val && val.participants && val.currentWeek) {
             isRemoteUpdating = true;
-            appState = { ...appState, ...val, points: val.points || [], prepStatus: val.prepStatus || {}, customAyahTexts: val.customAyahTexts || {} };
+            appState = {
+              ...appState,
+              ...val,
+              weekHistory: val.weekHistory || [],
+              points: val.points || [],
+              questions: val.questions || [],
+              prepStatus: val.prepStatus || {},
+              customAyahTexts: val.customAyahTexts || {}
+            };
+            applyFontScale();
             saveState(true);
             syncMasterFormFromState();
             populateAyahDropdown(false);
