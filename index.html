@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>تفسير ഗവേഷണ സദസ്സ് | Ayah Research Pages & Passkey</title>
+  <title>تفسير ഗവേഷണ സദസ്സ് | Tafsir Research Study Circle</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,7 +81,7 @@
       font-family: 'Amiri', 'Noto Naskh Arabic', serif;
       direction: rtl;
       unicode-bidi: isolate;
-      line-height: 1.85;
+      line-height: 1.9;
     }
 
     .app-header {
@@ -119,7 +119,7 @@
     }
 
     .brand-sub {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       opacity: 0.9;
     }
 
@@ -136,7 +136,7 @@
       color: #ffffff;
       border-radius: 10px;
       padding: 0.4rem 0.65rem;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -252,48 +252,41 @@
       box-shadow: var(--shadow);
     }
 
-    .hero-banner {
+    .week-highlight-card {
       background: linear-gradient(135deg, var(--primary-soft), var(--surface));
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--gold-border);
+      border: 1.5px solid var(--primary);
+      border-left: 6px solid var(--gold-border);
     }
 
-    .session-badge {
-      display: inline-block;
-      background: var(--gold-light);
-      color: var(--gold);
-      border: 1px solid var(--gold-border);
-      padding: 0.2rem 0.65rem;
-      border-radius: 999px;
+    .week-kicker {
       font-size: 0.76rem;
       font-weight: 700;
-      margin-bottom: 0.45rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
     }
 
-    .hero-title {
-      font-size: 1.12rem;
+    .week-surah-ml {
+      font-size: 1.25rem;
       font-weight: 700;
-      margin-bottom: 0.25rem;
+      color: var(--text);
     }
 
-    .passage-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 0.7rem 0.9rem;
-      border-radius: 10px;
-      margin-top: 0.6rem;
-    }
-
-    .passage-ar {
-      font-family: 'Amiri', serif;
-      font-size: 1.45rem;
+    .week-range-ml {
+      font-size: 1.02rem;
       font-weight: 700;
       color: var(--primary);
+      margin-top: 0.15rem;
+    }
+
+    .week-surah-ar {
+      font-family: 'Amiri', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-align: right;
+      direction: rtl;
     }
 
     .section-heading {
@@ -410,7 +403,6 @@
       border-color: var(--primary);
     }
 
-    /* Ayah Dedicated Page Banner */
     .ayah-page-banner {
       background: linear-gradient(135deg, var(--surface), var(--primary-soft));
       border: 2px solid var(--primary);
@@ -429,14 +421,23 @@
 
     .ayah-page-title {
       font-family: 'Amiri', serif;
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       font-weight: 700;
       color: var(--primary);
     }
 
-    .ayah-nav-btns {
-      display: flex;
-      gap: 0.4rem;
+    .ayah-text-box {
+      margin-top: 0.75rem;
+      padding: 0.85rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: 'Amiri', serif;
+      font-size: 1.55rem;
+      line-height: 2.1;
+      direction: rtl;
+      text-align: right;
+      color: var(--text);
     }
 
     .controls-row {
@@ -454,7 +455,7 @@
       margin-bottom: 0.25rem;
     }
 
-    select, input[type="text"], input[type="password"], textarea {
+    select, input[type="text"], input[type="number"], input[type="password"], textarea {
       width: 100%;
       padding: 0.62rem 0.75rem;
       border-radius: 10px;
@@ -475,7 +476,6 @@
       min-height: 85px;
     }
 
-    /* Active Writer Bar */
     .writer-bar {
       display: flex;
       align-items: center;
@@ -489,11 +489,6 @@
       margin-bottom: 0.9rem;
     }
 
-    .writer-info {
-      font-size: 0.88rem;
-      color: var(--text);
-    }
-
     .writer-name-ar {
       font-family: 'Amiri', serif;
       font-size: 1.25rem;
@@ -501,7 +496,6 @@
       color: var(--gold);
     }
 
-    /* Entry / Point Cards */
     .entry-card {
       background: var(--surface);
       border: 1px solid var(--border-neutral);
@@ -530,7 +524,6 @@
       font-family: 'Amiri', serif;
       font-size: 1.3rem;
       font-weight: 700;
-      color: var(--text);
     }
 
     .entry-tafsir {
@@ -606,6 +599,24 @@
       border-top: 1px dashed var(--border-neutral);
     }
 
+    .chip {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-neutral);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
     .btn {
       padding: 0.55rem 0.95rem;
       border-radius: 10px;
@@ -623,7 +634,7 @@
     .btn:active { transform: scale(0.97); }
     .btn-primary { background: var(--primary); color: #ffffff; }
     .btn-gold { background: var(--gold); color: #ffffff; }
-    .btn-counter { background: var(--counter); color: #ffffff; }
+    .btn-blue { background: #1d4ed8; color: #ffffff; }
     .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border-neutral); }
     .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
     .btn-sm { padding: 0.35rem 0.7rem; font-size: 0.78rem; }
@@ -646,7 +657,7 @@
       color: var(--text);
       border: 1px solid var(--border-neutral);
       border-radius: 16px;
-      max-width: 520px;
+      max-width: 560px;
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
@@ -713,7 +724,7 @@
     <div class="header-top">
       <div class="brand-title">
         <h1><span class="ar-main">تفسير ഗവേഷണ സദസ്സ്</span></h1>
-        <span class="brand-sub">Ayah Research Pages • Passkey Protected</span>
+        <span class="brand-sub">Tafsir Research Study Circle</span>
       </div>
       <div class="header-actions">
         <button class="icon-btn" id="passkeyHeaderBtn" onclick="openPasskeyModal()">
@@ -728,32 +739,34 @@
     </div>
 
     <nav class="desktop-nav">
-      <button class="nav-tab active" data-view="dashboard" onclick="switchView('dashboard')">📊 ഈ ആഴ്ച / അവലോകനം</button>
+      <button class="nav-tab active" data-view="dashboard" onclick="switchView('dashboard')">📊 ഈ ആഴ്ചത്തെ ഭാഗം</button>
       <button class="nav-tab" data-view="discussion" onclick="switchView('discussion')">📖 ആയത്ത് പേജ്</button>
       <button class="nav-tab" data-view="revision" onclick="switchView('revision')">⭐ പോയിന്റ്സ് & കൗണ്ടർ</button>
-      <button class="nav-tab" data-view="settings" onclick="switchView('settings')">⚙️ ക്രമീകരണങ്ങൾ & ബാക്കപ്പ്</button>
+      <button class="nav-tab" data-view="settings" onclick="switchView('settings')">🛡️ മാസ്റ്റർ അഡ്മിൻ</button>
     </nav>
   </header>
 
   <main class="container">
 
-    <!-- ==================== 1. DASHBOARD ==================== -->
+    <!-- ==================== 1. DASHBOARD (THIS WEEK'S SURAH & AYAH RANGE) ==================== -->
     <section id="view-dashboard" class="view active">
-      <div class="card hero-banner">
-        <span class="session-badge" id="dashDatesBadge">Dates: 22, 23</span>
-        <h2 class="hero-title" id="dashSessionTitle">2nd Year Inauguration & Research Orientation Class</h2>
-        <div class="passage-box">
+      <div class="card week-highlight-card">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem;">
           <div>
-            <div style="font-size: 0.76rem; color: var(--text-muted); font-weight: 600;">പഠന ഭാഗം</div>
-            <div style="font-size: 0.95rem; font-weight: 700;" id="dashPassageMl">സൂറത്തുൽ ബഖറ : 1 - 3</div>
+            <div class="week-kicker">📖 ഈ ആഴ്ചത്തെ പഠന ഭാഗം (Current Week Portion)</div>
+            <div class="week-surah-ml" id="dashSurahMl">സൂറത്തുൽ ബഖറ (Al-Baqarah)</div>
+            <div class="week-range-ml" id="dashRangeMl">ആയത്ത് 1 മുതൽ 3 വരെ</div>
           </div>
-          <div class="passage-ar" id="dashPassageAr">سورة البقرة : ١ - ٣</div>
+          <div class="week-surah-ar" id="dashSurahAr">
+            سورة البقرة<br>
+            <span style="font-size: 1.25rem; color: var(--gold);">الآية ١ إلى ٣</span>
+          </div>
         </div>
       </div>
 
       <div class="card">
         <div class="section-heading">
-          <span>🗓️ 3-ദിവസത്തെ ചർച്ചാ വിഭജനം</span>
+          <span>🗓️ 3-ദിവസത്തെ ആയത്ത് വിഭജനം</span>
           <span style="font-size: 0.76rem; color: var(--text-muted);">ആയത്ത് പേജിലേക്ക് പോകാൻ ക്ലിക്ക് ചെയ്യുക</span>
         </div>
         <div class="days-grid" id="dashDaysGrid"></div>
@@ -778,15 +791,10 @@
       </div>
     </section>
 
-    <!-- ==================== 2. DEDICATED AYAH PAGE ==================== -->
+    <!-- ==================== 2. DEDICATED AYAH PAGE + VIEW AYAH ==================== -->
     <section id="view-discussion" class="view">
-      <!-- Week, Day & Ayah Selector -->
       <div class="card">
         <div class="controls-row">
-          <div>
-            <label class="field-label">ആഴ്ച / സെഷൻ</label>
-            <select id="discWeekSelect" onchange="onWeekChange()"></select>
-          </div>
           <div>
             <label class="field-label">ദിവസം (Day)</label>
             <select id="discDaySelect" onchange="onDayChange()">
@@ -796,31 +804,42 @@
             </select>
           </div>
           <div>
-            <label class="field-label">ആയത്ത് പേജ് തിരഞ്ഞെടുക്കുക (Ayah)</label>
-            <select id="discAyahSelect" onchange="renderAyahPage()"></select>
+            <label class="field-label">ആയത്ത് നമ്പർ തിരഞ്ഞെടുക്കുക (Ayah)</label>
+            <select id="discAyahSelect" onchange="onAyahSelected()"></select>
+          </div>
+          <div style="display: flex; align-items: flex-end; gap: 0.4rem;">
+            <button class="btn btn-primary" style="width: 100%;" onclick="openViewAyahModal()">👁️ View Ayah</button>
           </div>
         </div>
       </div>
 
-      <!-- Dedicated Ayah Page Header -->
+      <!-- Dedicated Ayah Page Header & Live Ayah Text View -->
       <div class="ayah-page-banner">
         <div class="ayah-page-top">
           <div>
-            <div style="font-size: 0.76rem; font-weight: 700; color: var(--gold);">DEDICATED AYAH RESEARCH PAGE</div>
+            <div style="font-size: 0.74rem; font-weight: 700; color: var(--gold);" id="ayahPageSurahLabel">سورة البقرة</div>
             <div class="ayah-page-title" id="ayahPageHeading">البقرة : ١</div>
           </div>
-          <div class="ayah-nav-btns">
+          <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
             <button class="btn btn-outline btn-sm" onclick="stepAyah(-1)">← മുൻ ആയത്ത്</button>
             <button class="btn btn-outline btn-sm" onclick="stepAyah(1)">അടുത്ത ആയത്ത് →</button>
+            <button class="btn btn-gold btn-sm" onclick="toggleInlineAyahText()">📜 ആയത്ത് കാണുക</button>
+          </div>
+        </div>
+
+        <div class="ayah-text-box" id="inlineAyahTextBox" style="display: none;">
+          <div id="inlineAyahArabicContent">ആയത്ത് ലോഡ് ചെയ്യുന്നു...</div>
+          <div style="margin-top: 0.5rem; display: flex; justify-content: flex-end; gap: 0.4rem;" class="no-print">
+            <button class="btn btn-outline btn-sm" onclick="openEditAyahTextModal()">✏️ ആയത്ത് ടെക്സ്റ്റ് എഡിറ്റ്</button>
           </div>
         </div>
       </div>
 
-      <!-- Passkey / Writer Status Bar -->
+      <!-- Passkey / Writer Bar -->
       <div class="writer-bar" id="writerStatusBar"></div>
 
-      <!-- Add Point / Tafsir Note Form (Only enabled when Passkey is unlocked) -->
-      <div class="card" id="addPointCard" style="border-top: 4px solid var(--primary);">
+      <!-- Add Point / Tafsir Note Form -->
+      <div class="card" style="border-top: 4px solid var(--primary);">
         <div class="section-heading">
           <span>✍️ പുതിയ പോയിന്റ് / തഫ്സീർ വിശകലനം ചേർക്കുക</span>
         </div>
@@ -833,7 +852,7 @@
         <div id="writerFormFields">
           <div class="controls-row">
             <div>
-              <label class="field-label">എഴുതുന്നയാൾ (Locked to your Passkey)</label>
+              <label class="field-label">എഴുതുന്നയാൾ</label>
               <input type="text" id="formAuthorDisplay" readonly style="font-family: 'Amiri', serif; font-size: 1.1rem; font-weight: 700; background: var(--surface-alt);" />
             </div>
             <div>
@@ -856,7 +875,7 @@
               </select>
             </div>
             <div>
-              <label class="field-label">തഫ്സീർ തിരുത്തലാണോ? (Counter / رد Flag)</label>
+              <label class="field-label">തഫ്സീർ തിരുത്തലാണോ? (Counter / رد)</label>
               <select id="formCounterFlag" onchange="toggleCounterTarget()">
                 <option value="no">സാധാരണ പോയിന്റ് (Normal)</option>
                 <option value="yes">⚔️ കൗണ്ടർ / തിരുത്തൽ (Counter Tafsir)</option>
@@ -865,20 +884,20 @@
           </div>
 
           <div id="counterTargetWrap" style="display: none; margin-bottom: 0.75rem; background: var(--counter-soft); border: 1px solid var(--counter-border); padding: 0.7rem; border-radius: 10px;">
-            <label class="field-label" style="color: var(--counter);">ഏത് തഫ്സീറിനെയോ പോയിന്റിനെയോ ആണ് തിരുത്തുന്നത്? (Counter Target)</label>
+            <label class="field-label" style="color: var(--counter);">ഏത് പോയിന്റിനെയോ തഫ്സീറിനെയോ ആണ് തിരുത്തുന്നത്?</label>
             <select id="formCounterTargetSelect"></select>
           </div>
 
           <div style="margin-bottom: 0.75rem;">
-            <label class="field-label">വിശദാംശങ്ങൾ / പോയിന്റ് (അറബിയിലോ മലയാളത്തിലോ എഴുതുക)</label>
-            <textarea id="formPointText" dir="auto" placeholder="ഈ ആയത്തിലെ പ്രധാന പോയിന്റ്, തഫ്സീർ നിരീക്ഷണം, അല്ലെങ്കിൽ മറുപടി/തിരുത്തൽ ഇവിടെ എഴുതുക..."></textarea>
+            <label class="field-label">വിശദാംശങ്ങൾ / പോയിന്റ്</label>
+            <textarea id="formPointText" dir="auto" placeholder="ഈ ആയത്തിലെ പ്രധാന പോയിന്റ്, തഫ്സീർ നിരീക്ഷണം, അല്ലെങ്കിൽ കൗണ്ടർ/തിരുത്തൽ ഇവിടെ എഴുതുക..."></textarea>
           </div>
 
           <button class="btn btn-primary" onclick="submitAyahPoint()">💾 പോയിന്റ് സേവ് ചെയ്യുക</button>
         </div>
       </div>
 
-      <!-- Filter Points in this Ayah Page -->
+      <!-- Points in this Ayah -->
       <div class="card">
         <div class="section-heading">
           <span>📜 ഈ ആയത്തിലെ പോയിന്റുകൾ (<span id="ayahPointsCount">0</span>)</span>
@@ -891,16 +910,20 @@
       </div>
     </section>
 
-    <!-- ==================== 3. REVISION & COUNTER BANK ==================== -->
+    <!-- ==================== 3. REVISION & COUNTER BANK + PDF & WORD EXPORT ==================== -->
     <section id="view-revision" class="view">
       <div class="print-header">
         <h2 style="font-family: 'Amiri', serif; font-size: 18pt; color: #065f46;">تفسير ഗവേഷണ സദസ്സ് — Revision & Counter Points</h2>
+        <p id="printSurahInfo" style="font-size: 11pt;"></p>
       </div>
 
       <div class="card no-print">
         <div class="section-heading">
           <span>⭐ പോയിന്റ്സ് & കൗണ്ടർ ബാങ്ക്</span>
-          <button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Print / PDF</button>
+          <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
+            <button class="btn btn-blue btn-sm" onclick="exportToWord()">📝 Export Word (.doc)</button>
+            <button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Export / Print PDF</button>
+          </div>
         </div>
 
         <div class="controls-row">
@@ -933,47 +956,45 @@
       <div id="revisionBankResults"></div>
     </section>
 
-    <!-- ==================== 4. SETTINGS & BACKUP ==================== -->
+    <!-- ==================== 4. MASTER ADMIN PANEL ==================== -->
     <section id="view-settings" class="view">
-      <div class="card">
+      <div class="card" style="border-top: 4px solid var(--gold-border);">
         <div class="section-heading">
-          <span>📅 പുതിയ ആഴ്ചയിലെ ഖുർആൻ ഭാഗം ചേർക്കുക</span>
+          <span>🛡️ മാസ്റ്റർ അഡ്മിൻ പാനൽ — ഈ ആഴ്ചത്തെ സൂറത്തും ആയത്ത് നമ്പറും</span>
         </div>
+
+        <div style="margin-bottom: 0.75rem;">
+          <label class="field-label">സൂറത്ത് തിരഞ്ഞെടുക്കുക (114 സൂറത്തുകൾ)</label>
+          <select id="masterSurahSelect" onchange="onMasterSurahChange()"></select>
+        </div>
+
         <div class="controls-row">
           <div>
-            <label class="field-label">സെഷൻ / ആഴ്ചയുടെ പേര്</label>
-            <input type="text" id="newWeekTitle" placeholder="ഉദാ: Week 2 - പേജ് 1 മുതൽ 10 വരെ" />
+            <label class="field-label">ആരംഭ ആയത്ത് നമ്പർ (From Ayah)</label>
+            <input type="number" id="masterFromAyah" min="1" value="1" />
           </div>
           <div>
-            <label class="field-label">തീയതികൾ</label>
-            <input type="text" id="newWeekDates" placeholder="ഉദാ: 29, 30, 31" />
+            <label class="field-label">അവസാന ആയത്ത് നമ്പർ (To Ayah)</label>
+            <input type="number" id="masterToAyah" min="1" value="3" />
           </div>
         </div>
-        <div class="controls-row">
-          <div>
-            <label class="field-label">സൂറത്ത് & ആയത്ത് (Arabic)</label>
-            <input type="text" id="newWeekPassageAr" dir="rtl" placeholder="سورة البقرة : ٤ - ٢٩" />
-          </div>
-          <div>
-            <label class="field-label">സൂറത്ത് & ആയത്ത് (Malayalam)</label>
-            <input type="text" id="newWeekPassageMl" placeholder="സൂറത്തുൽ ബഖറ : 4 - 29" />
-          </div>
-        </div>
-        <div class="controls-row">
-          <div>
-            <label class="field-label">Day 1 ആയത്തുകൾ (കോമ ഇട്ട് നൽകുക)</label>
-            <input type="text" id="newWeekDay1" dir="auto" placeholder="البقرة : ٤, البقرة : ٥" />
-          </div>
-          <div>
-            <label class="field-label">Day 2 ആയത്തുകൾ</label>
-            <input type="text" id="newWeekDay2" dir="auto" placeholder="البقرة : ٦, البقرة : ٧" />
-          </div>
-          <div>
-            <label class="field-label">Day 3 ആയത്തുകൾ</label>
-            <input type="text" id="newWeekDay3" dir="auto" placeholder="البقرة : ٨, البقرة : ٩" />
+
+        <div style="margin-bottom: 0.85rem;">
+          <label class="field-label">3 ദിവസത്തേക്കുള്ള ആയത്ത് വിഭജനം (കോമ ഇട്ട് നൽകുക — ഒഴിച്ചിട്ടാൽ ഓട്ടോമാറ്റിക്കായി വിഭജിക്കും)</label>
+          <div class="controls-row">
+            <div>
+              <input type="text" id="masterDay1Input" placeholder="Day 1 (ഉദാ: 1)" />
+            </div>
+            <div>
+              <input type="text" id="masterDay2Input" placeholder="Day 2 (ഉദാ: 2)" />
+            </div>
+            <div>
+              <input type="text" id="masterDay3Input" placeholder="Day 3 (ഉദാ: 3)" />
+            </div>
           </div>
         </div>
-        <button class="btn btn-primary" onclick="addNewWeek()">➕ പുതിയ ആഴ്ച ചേർക്കുക</button>
+
+        <button class="btn btn-primary" onclick="applyMasterWeekPortion()">✅ മാസ്റ്റർ അഡ്മിൻ അപ്ഡേറ്റ് ചെയ്യുക</button>
       </div>
 
       <div class="card">
@@ -985,16 +1006,11 @@
 
       <div class="card">
         <div class="section-heading">
-          <span>☁️ Firebase Realtime Database & JSON Backup</span>
+          <span>☁️ Firebase Realtime Database & Reset</span>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
           <button class="btn btn-primary" onclick="openFirebaseModal()">🔥 Firebase Config</button>
-          <button class="btn btn-gold" onclick="exportBackupJSON()">⬇️ Export JSON</button>
-          <label class="btn btn-outline" style="cursor: pointer;">
-            ⬆️ Import JSON
-            <input type="file" accept=".json" style="display: none;" onchange="importBackupJSON(event)" />
-          </label>
-          <button class="btn btn-danger" onclick="confirmResetAll()">🗑️ Reset Data</button>
+          <button class="btn btn-danger" onclick="confirmResetAll()">🗑️ Reset All Data</button>
         </div>
       </div>
     </section>
@@ -1012,11 +1028,44 @@
       <span class="b-icon">⭐</span><span>പോയിന്റ്സ്</span>
     </button>
     <button class="b-tab" data-view="settings" onclick="switchView('settings')">
-      <span class="b-icon">⚙️</span><span>ക്രമീകരണം</span>
+      <span class="b-icon">🛡️</span><span>അഡ്മിൻ</span>
     </button>
   </nav>
 
-  <!-- Passkey Unlock Modal -->
+  <!-- View Ayah Modal -->
+  <div class="modal-backdrop" id="viewAyahModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalAyahTitle">👁️ View Ayah</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeAllModals()">✕</button>
+      </div>
+      <div class="ayah-text-box" style="display: block; margin-top: 0;" id="modalAyahArabicText">
+        ആയത്ത് ലോഡ് ചെയ്യുന്നു...
+      </div>
+      <div style="margin-top: 0.85rem; display: flex; justify-content: space-between; gap: 0.5rem;">
+        <button class="btn btn-outline btn-sm" onclick="openEditAyahTextModal()">✏️ ടെക്സ്റ്റ് തിരുത്തുക</button>
+        <button class="btn btn-primary btn-sm" onclick="closeAllModals()">അടയ്ക്കുക</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Ayah Text Modal -->
+  <div class="modal-backdrop" id="editAyahTextModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>✏️ ആയത്ത് ടെക്സ്റ്റ് സേവ് ചെയ്യുക</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeAllModals()">✕</button>
+      </div>
+      <label class="field-label" id="editAyahKeyLabel"></label>
+      <textarea id="editAyahTextarea" dir="rtl" style="font-family: 'Amiri', serif; font-size: 1.4rem; min-height: 120px;"></textarea>
+      <div style="margin-top: 0.8rem; display: flex; justify-content: flex-end; gap: 0.5rem;">
+        <button class="btn btn-outline" onclick="closeAllModals()">റദ്ദാക്കുക</button>
+        <button class="btn btn-primary" onclick="saveCustomAyahText()">സേവ് ചെയ്യുക</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Passkey Modal -->
   <div class="modal-backdrop" id="passkeyModal">
     <div class="modal-box">
       <div class="modal-head">
@@ -1024,7 +1073,7 @@
         <button class="btn btn-outline btn-sm" onclick="closeAllModals()">✕</button>
       </div>
       <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 0.75rem;">
-        നിങ്ങളുടെ പേര് തിരഞ്ഞെടുത്ത് Passkey നൽകുക (ഡിഫോൾട്ട് Passkey: <code>101</code> മുതൽ <code>113</code> വരെ; സെറ്റിംഗ്സിൽ മാറ്റാം).
+        നിങ്ങളുടെ പേര് തിരഞ്ഞെടുത്ത് Passkey നൽകുക (ഡിഫോൾട്ട് Passkey: <code>101</code> - <code>113</code>).
       </p>
       <div style="margin-bottom: 0.7rem;">
         <label class="field-label">പണ്ഡിതൻ / അംഗം</label>
@@ -1034,7 +1083,7 @@
         <label class="field-label">Passkey</label>
         <input type="password" id="passkeyCodeInput" placeholder="Passkey നൽകുക..." onkeydown="if(event.key==='Enter') verifyPasskey()" />
       </div>
-      <div style="display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
+      <div style="display: flex; justify-content: space-between; gap: 0.5rem;">
         <button class="btn btn-danger btn-sm" onclick="lockPasskey()">🔒 Lock</button>
         <div style="display: flex; gap: 0.45rem;">
           <button class="btn btn-outline btn-sm" onclick="closeAllModals()">റദ്ദാക്കുക</button>
@@ -1044,7 +1093,7 @@
     </div>
   </div>
 
-  <!-- Edit Participant & Passkey Modal -->
+  <!-- Edit Participant Modal -->
   <div class="modal-backdrop" id="editParticipantModal">
     <div class="modal-box">
       <div class="modal-head">
@@ -1112,6 +1161,48 @@
   <div class="toast" id="toast">സേവ് ചെയ്തു!</div>
 
   <script>
+    // ==================== 114 SURAH LIST ====================
+    const SURAHS_114 = [
+      {num:1,ar:"الفاتحة",ml:"അൽ-ഫാത്തിഹ",ayahs:7},{num:2,ar:"البقرة",ml:"അൽ-ബഖറ",ayahs:286},{num:3,ar:"آل عمران",ml:"ആലു ഇംറാൻ",ayahs:200},
+      {num:4,ar:"النساء",ml:"അൻ-നിസാഅ്",ayahs:176},{num:5,ar:"المائدة",ml:"അൽ-മാഇദ",ayahs:120},{num:6,ar:"الأنعام",ml:"അൽ-അൻആം",ayahs:165},
+      {num:7,ar:"الأعراف",ml:"അൽ-അഅ്റാഫ്",ayahs:206},{num:8,ar:"الأنفال",ml:"അൽ-അൻഫാൽ",ayahs:75},{num:9,ar:"التوبة",ml:"അത്-തൗബ",ayahs:129},
+      {num:10,ar:"يونس",ml:"യൂനുസ്",ayahs:109},{num:11,ar:"هود",ml:"ഹൂദ്",ayahs:123},{num:12,ar:"يوسف",ml:"യൂസുഫ്",ayahs:111},
+      {num:13,ar:"الرعد",ml:"അർ-റഅദ്",ayahs:43},{num:14,ar:"إبراهيم",ml:"ഇബ്റാഹീം",ayahs:52},{num:15,ar:"الحجر",ml:"അൽ-ഹിജ്ർ",ayahs:99},
+      {num:16,ar:"النحل",ml:"അൻ-നഹ്ൽ",ayahs:128},{num:17,ar:"الإسراء",ml:"അൽ-ഇസ്റാഅ്",ayahs:111},{num:18,ar:"الكهف",ml:"അൽ-കഹ്ഫ്",ayahs:110},
+      {num:19,ar:"مريم",ml:"മർയം",ayahs:98},{num:20,ar:"طه",ml:"ത്വാഹാ",ayahs:135},{num:21,ar:"الأنبياء",ml:"അൽ-അൻബിയാഅ്",ayahs:112},
+      {num:22,ar:"الحج",ml:"അൽ-ഹജ്ജ്",ayahs:78},{num:23,ar:"المؤمنون",ml:"അൽ-മുഅ്മിനൂൻ",ayahs:118},{num:24,ar:"النور",ml:"അൻ-നൂർ",ayahs:64},
+      {num:25,ar:"الفرقان",ml:"അൽ-ഫുർഖാൻ",ayahs:77},{num:26,ar:"الشعراء",ml:"അഷ്-ശുഅറാഅ്",ayahs:227},{num:27,ar:"النمل",ml:"അൻ-നമ്ൽ",ayahs:93},
+      {num:28,ar:"القصص",ml:"അൽ-ഖസ്വസ്വ്",ayahs:88},{num:29,ar:"العنكبوت",ml:"അൽ-അൻകബൂത്ത്",ayahs:69},{num:30,ar:"الروم",ml:"അർ-റൂം",ayahs:60},
+      {num:31,ar:"لقمان",ml:"ലുഖ്മാൻ",ayahs:34},{num:32,ar:"السجدة",ml:"അസ്-സജ്ദ",ayahs:30},{num:33,ar:"الأحزاب",ml:"അൽ-അഹ്സാബ്",ayahs:73},
+      {num:34,ar:"سبأ",ml:"സബഅ്",ayahs:54},{num:35,ar:"فاطر",ml:"ഫാത്വിർ",ayahs:45},{num:36,ar:"يس",ml:"യാസീൻ",ayahs:83},
+      {num:37,ar:"الصافات",ml:"അസ്-സ്വാഫ്ഫാത്ത്",ayahs:182},{num:38,ar:"ص",ml:"സ്വാദ്",ayahs:88},{num:39,ar:"الزمر",ml:"അസ്-സുമർ",ayahs:75},
+      {num:40,ar:"غافر",ml:"ഗാഫിർ",ayahs:85},{num:41,ar:"فصلت",ml:"ഫുസ്സിലത്ത്",ayahs:54},{num:42,ar:"الشورى",ml:"അഷ്-ശൂറ",ayahs:53},
+      {num:43,ar:"الزخرف",ml:"അസ്-സുഖ്റുഫ്",ayahs:89},{num:44,ar:"الدخان",ml:"അദ്-ദുഖാൻ",ayahs:59},{num:45,ar:"الجاثية",ml:"അൽ-ജാസിയ",ayahs:37},
+      {num:46,ar:"الأحقاف",ml:"അൽ-അഹ്ഖാഫ്",ayahs:35},{num:47,ar:"محمد",ml:"മുഹമ്മദ്",ayahs:38},{num:48,ar:"الفتح",ml:"അൽ-ഫത്ഹ്",ayahs:29},
+      {num:49,ar:"الحجرات",ml:"അൽ-ഹുജുറാത്ത്",ayahs:18},{num:50,ar:"ق",ml:"ഖാഫ്",ayahs:45},{num:51,ar:"الذاريات",ml:"അദ്-ദാരിയ്യാത്ത്",ayahs:60},
+      {num:52,ar:"الطور",ml:"അത്-തൂർ",ayahs:49},{num:53,ar:"النجم",ml:"അൻ-നജ്മ്",ayahs:62},{num:54,ar:"القمر",ml:"അൽ-ഖമർ",ayahs:55},
+      {num:55,ar:"الرحمن",ml:"അർ-റഹ്മാൻ",ayahs:78},{num:56,ar:"الواقعة",ml:"അൽ-വാഖിഅ",ayahs:96},{num:57,ar:"الحديد",ml:"അൽ-ഹദീദ്",ayahs:29},
+      {num:58,ar:"المجادلة",ml:"അൽ-മുജാദില",ayahs:22},{num:59,ar:"الحشر",ml:"അൽ-ഹഷ്ർ",ayahs:24},{num:60,ar:"الممتحنة",ml:"അൽ-മുംതഹന",ayahs:13},
+      {num:61,ar:"الصف",ml:"അസ്-സ്വഫ്ഫ്",ayahs:14},{num:62,ar:"الجمعة",ml:"അൽ-ജുമുഅ",ayahs:11},{num:63,ar:"المنافقون",ml:"അൽ-മുനാഫിഖൂൻ",ayahs:11},
+      {num:64,ar:"التغابن",ml:"അത്-തഗാബുൻ",ayahs:18},{num:65,ar:"الطلاق",ml:"അത്-ത്വലാഖ്",ayahs:12},{num:66,ar:"التحريم",ml:"അത്-തഹ്റീം",ayahs:12},
+      {num:67,ar:"الملك",ml:"അൽ-മുൽക്ക്",ayahs:30},{num:68,ar:"القلم",ml:"അൽ-ഖലം",ayahs:52},{num:69,ar:"الحاقة",ml:"അൽ-ഹാഖ്ഖ",ayahs:52},
+      {num:70,ar:"المعارج",ml:"അൽ-മആരിജ്",ayahs:44},{num:71,ar:"نوح",ml:"നൂഹ്",ayahs:28},{num:72,ar:"الجن",ml:"അൽ-ജിന്ന്",ayahs:28},
+      {num:73,ar:"المزمل",ml:"അൽ-മുസ്സമ്മിൽ",ayahs:20},{num:74,ar:"المدثر",ml:"അൽ-മുദ്ദസ്സിർ",ayahs:56},{num:75,ar:"القيامة",ml:"അൽ-ഖിയാമ",ayahs:40},
+      {num:76,ar:"الإنسان",ml:"അൽ-ഇൻസാൻ",ayahs:31},{num:77,ar:"المرسلات",ml:"അൽ-മുർസലാത്ത്",ayahs:50},{num:78,ar:"النبأ",ml:"അൻ-നബഅ്",ayahs:40},
+      {num:79,ar:"النازعات",ml:"അൻ-നാസിആത്ത്",ayahs:46},{num:80,ar:"عبس",ml:"അബസ",ayahs:42},{num:81,ar:"التكوير",ml:"അത്-തക്‌വീർ",ayahs:29},
+      {num:82,ar:"الإنفطار",ml:"അൽ-ഇൻഫിത്വാർ",ayahs:19},{num:83,ar:"المطففين",ml:"അൽ-മുത്വഫ്ഫിഫീൻ",ayahs:36},{num:84,ar:"الإنشقاق",ml:"അൽ-ഇൻഷിഖാഖ്",ayahs:25},
+      {num:85,ar:"البروج",ml:"അൽ-ബുറൂജ്",ayahs:22},{num:86,ar:"الطارق",ml:"അത്-ത്വാരിഖ്",ayahs:17},{num:87,ar:"الأعلى",ml:"അൽ-അഅ്ലാ",ayahs:19},
+      {num:88,ar:"الغاشية",ml:"അൽ-ഗാഷിയ",ayahs:26},{num:89,ar:"الفجر",ml:"അൽ-ഫജ്ർ",ayahs:30},{num:90,ar:"البلد",ml:"അൽ-ബലദ്",ayahs:20},
+      {num:91,ar:"الشمس",ml:"അഷ്-ശംസ്",ayahs:15},{num:92,ar:"الليل",ml:"അൽ-ലൈൽ",ayahs:21},{num:93,ar:"الضحى",ml:"അദ്-ദ്വുഹാ",ayahs:11},
+      {num:94,ar:"الشرح",ml:"അഷ്-ശർഹ്",ayahs:8},{num:95,ar:"التين",ml:"അത്-തീൻ",ayahs:8},{num:96,ar:"العلق",ml:"അൽ-അലഖ്",ayahs:19},
+      {num:97,ar:"القدر",ml:"അൽ-ഖദ്ർ",ayahs:5},{num:98,ar:"البينة",ml:"അൽ-ബയ്യിന",ayahs:8},{num:99,ar:"الزلزلة",ml:"അസ്-സൽസല",ayahs:8},
+      {num:100,ar:"العاديات",ml:"അൽ-ആദിയാത്ത്",ayahs:11},{num:101,ar:"القارعة",ml:"അൽ-ഖാരിഅ",ayahs:11},{num:102,ar:"التكاثر",ml:"അത്-തകാസുർ",ayahs:8},
+      {num:103,ar:"العصر",ml:"അൽ-അസ്വ്ർ",ayahs:3},{num:104,ar:"الهمزة",ml:"അൽ-ഹുമസ",ayahs:9},{num:105,ar:"الفيل",ml:"അൽ-ഫീൽ",ayahs:5},
+      {num:106,ar:"قريش",ml:"ഖുറൈശ്",ayahs:4},{num:107,ar:"الماعون",ml:"അൽ-മാഊൻ",ayahs:7},{num:108,ar:"الكوثر",ml:"അൽ-കൗസർ",ayahs:3},
+      {num:109,ar:"الكافرون",ml:"അൽ-കാഫിറൂൻ",ayahs:6},{num:110,ar:"النصر",ml:"അൻ-നസ്വ്ർ",ayahs:3},{num:111,ar:"المسد",ml:"അൽ-മസദ്",ayahs:5},
+      {num:112,ar:"الإخلاص",ml:"അൽ-ഇഖ്ലാസ്വ്",ayahs:4},{num:113,ar:"الفلق",ml:"അൽ-ഫലഖ്",ayahs:5},{num:114,ar:"الناس",ml:"അൻ-നാസ്",ayahs:6}
+    ];
+
     const DEFAULT_PARTICIPANTS = [
       { id: "p1", name: "نواس أزهري", role: "student", tafsir: "في ظلال القرآن, تفسير المنير، أهم أجزاء من تفهيم القرآن", passkey: "101" },
       { id: "p2", name: "محمد شكير", role: "student", tafsir: "تفسير القرآن العظيم", passkey: "102" },
@@ -1128,34 +1219,29 @@
       { id: "p13", name: "أستاذ عبد الرحمٰن بوتمل", role: "faculty", tafsir: "التحرير والتنوير", passkey: "113" }
     ];
 
-    const DEFAULT_WEEKS = [
-      {
-        id: "w1",
-        title: "2nd Year Inauguration & Research Orientation Class",
-        dates: "22, 23",
-        passageAr: "سورة البقرة : ١ - ٣",
-        passageMl: "സൂറത്തുൽ ബഖറ : 1 - 3",
-        days: {
-          "1": { label: "Day 1 • ആയത്ത് 1", ayahs: ["البقرة : ١"] },
-          "2": { label: "Day 2 • ആയത്ത് 2", ayahs: ["البقرة : ٢"] },
-          "3": { label: "Day 3 • ആയത്ത് 3", ayahs: ["البقرة : ٣"] }
-        }
-      }
-    ];
-
-    const STORAGE_KEY = "tafsir_ayah_pages_v2";
+    const STORAGE_KEY = "tafsir_master_admin_v3";
     const FB_CONFIG_KEY = "tafsir_study_circle_fb_config";
 
     let appState = {
-      activeWeekId: "w1",
+      currentWeek: {
+        surahNum: 2,
+        fromAyah: 1,
+        toAyah: 3,
+        days: {
+          "1": ["1"],
+          "2": ["2"],
+          "3": ["3"]
+        }
+      },
       participants: JSON.parse(JSON.stringify(DEFAULT_PARTICIPANTS)),
-      weeks: JSON.parse(JSON.stringify(DEFAULT_WEEKS)),
       prepStatus: {},
-      points: [] // { id, weekId, day, ayah, authorId, authorName, authorRole, authorTafsir, category, isCounter, counterTargetId, text, createdAt }
+      points: [],
+      customAyahTexts: {} // { "2:1": "الم" }
     };
 
     let unlockedUserId = null;
     let ayahPointFilter = "all";
+    let inlineAyahVisible = false;
     let dbRef = null;
     let isRemoteUpdating = false;
 
@@ -1170,19 +1256,18 @@
         try {
           const parsed = JSON.parse(saved);
           appState = { ...appState, ...parsed };
-          // Ensure passkeys exist even on older data
-          appState.participants.forEach((p, idx) => {
-            if (!p.passkey) p.passkey = String(101 + idx);
-          });
+          appState.participants.forEach((p, i) => { if (!p.passkey) p.passkey = String(101 + i); });
         } catch (e) { console.error(e); }
       }
 
       window.addEventListener("popstate", () => {
-        const openModal = document.querySelector(".modal-backdrop.open");
-        if (openModal) openModal.classList.remove("open");
+        const openM = document.querySelector(".modal-backdrop.open");
+        if (openM) openM.classList.remove("open");
       });
 
-      populateSelectors();
+      populateMasterSurahs();
+      populateFilters();
+      onDayChange(false);
       updatePasskeyUI();
       renderAll();
       initFirebaseFromStorage();
@@ -1215,8 +1300,15 @@
         btn.classList.toggle("active", btn.getAttribute("data-view") === viewName);
       });
       if (viewName === "revision") renderRevisionBank();
-      if (viewName === "settings") renderSettingsParticipants();
+      if (viewName === "settings") {
+        syncMasterFormFromState();
+        renderSettingsParticipants();
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getSurahObj(num) {
+      return SURAHS_114.find(s => s.num === Number(num)) || SURAHS_114[1];
     }
 
     function getRoleLabel(role) {
@@ -1231,156 +1323,99 @@
       return "role-faculty";
     }
 
-    // ==================== PASSKEY SYSTEM ====================
-    function openPasskeyModal() {
-      const sel = document.getElementById("passkeyUserSelect");
-      sel.innerHTML = appState.participants.map(p =>
-        `<option value="${p.id}">${p.name} (${getRoleLabel(p.role)})</option>`
+    // ==================== MASTER ADMIN (114 SURAHS & AYAH RANGE) ====================
+    function populateMasterSurahs() {
+      const sel = document.getElementById("masterSurahSelect");
+      sel.innerHTML = SURAHS_114.map(s =>
+        `<option value="${s.num}">${s.num}. ${s.ar} — ${s.ml} (${s.ayahs} ആയത്തുകൾ)</option>`
       ).join("");
-      if (unlockedUserId) sel.value = unlockedUserId;
-      document.getElementById("passkeyCodeInput").value = "";
-      openModal("passkeyModal");
-      setTimeout(() => document.getElementById("passkeyCodeInput").focus(), 100);
+      syncMasterFormFromState();
     }
 
-    function verifyPasskey() {
-      const userId = document.getElementById("passkeyUserSelect").value;
-      const code = document.getElementById("passkeyCodeInput").value.trim();
-      const user = appState.participants.find(p => p.id === userId);
-      if (!user) return;
+    function syncMasterFormFromState() {
+      const cw = appState.currentWeek;
+      document.getElementById("masterSurahSelect").value = String(cw.surahNum);
+      document.getElementById("masterFromAyah").value = cw.fromAyah;
+      document.getElementById("masterToAyah").value = cw.toAyah;
+      document.getElementById("masterDay1Input").value = (cw.days["1"] || []).join(", ");
+      document.getElementById("masterDay2Input").value = (cw.days["2"] || []).join(", ");
+      document.getElementById("masterDay3Input").value = (cw.days["3"] || []).join(", ");
+    }
 
-      if (code === String(user.passkey)) {
-        unlockedUserId = user.id;
-        closeAllModals();
-        updatePasskeyUI();
-        renderAyahPage();
-        showToast(`🔓 ${user.name} അൺലോക്ക് ചെയ്തു!`);
-      } else {
-        showToast("❌ തെറ്റായ Passkey!");
+    function onMasterSurahChange() {
+      const s = getSurahObj(document.getElementById("masterSurahSelect").value);
+      document.getElementById("masterFromAyah").max = s.ayahs;
+      document.getElementById("masterToAyah").max = s.ayahs;
+      document.getElementById("masterFromAyah").value = 1;
+      document.getElementById("masterToAyah").value = Math.min(5, s.ayahs);
+    }
+
+    function applyMasterWeekPortion() {
+      const surahNum = Number(document.getElementById("masterSurahSelect").value);
+      const surah = getSurahObj(surahNum);
+      let fromA = Math.max(1, Math.min(surah.ayahs, Number(document.getElementById("masterFromAyah").value) || 1));
+      let toA = Math.max(fromA, Math.min(surah.ayahs, Number(document.getElementById("masterToAyah").value) || fromA));
+
+      const parseCustom = (str) => str.split(",").map(x => x.trim()).filter(Boolean);
+      let d1 = parseCustom(document.getElementById("masterDay1Input").value);
+      let d2 = parseCustom(document.getElementById("masterDay2Input").value);
+      let d3 = parseCustom(document.getElementById("masterDay3Input").value);
+
+      if (!d1.length && !d2.length && !d3.length) {
+        const allNums = [];
+        for (let i = fromA; i <= toA; i++) allNums.push(String(i));
+        const chunkSize = Math.ceil(allNums.length / 3) || 1;
+        d1 = allNums.slice(0, chunkSize);
+        d2 = allNums.slice(chunkSize, chunkSize * 2);
+        d3 = allNums.slice(chunkSize * 2);
+        if (!d1.length) d1 = [String(fromA)];
       }
-    }
 
-    function lockPasskey() {
-      unlockedUserId = null;
-      closeAllModals();
-      updatePasskeyUI();
-      renderAyahPage();
-      showToast("🔒 Passkey ലോക്ക് ചെയ്തു");
-    }
+      appState.currentWeek = {
+        surahNum,
+        fromAyah: fromA,
+        toAyah: toA,
+        days: { "1": d1, "2": d2, "3": d3 }
+      };
 
-    function updatePasskeyUI() {
-      const btn = document.getElementById("passkeyHeaderBtn");
-      const label = document.getElementById("passkeyStatusLabel");
-      const bar = document.getElementById("writerStatusBar");
-      const lockedNotice = document.getElementById("lockedNotice");
-      const formFields = document.getElementById("writerFormFields");
-
-      const user = appState.participants.find(p => p.id === unlockedUserId);
-
-      if (user) {
-        btn.classList.add("unlocked");
-        label.textContent = user.name;
-        bar.innerHTML = `
-          <div class="writer-info">
-            🔓 സജീവമായി എഴുതുന്നത്: <span class="writer-name-ar">${escapeHtml(user.name)}</span>
-            <span class="role-badge ${getRoleClass(user.role)}" style="margin-left: 0.35rem;">${getRoleLabel(user.role)}</span>
-          </div>
-          <button class="btn btn-outline btn-sm" onclick="openPasskeyModal()">🔄 മാറ്റുക / Lock</button>
-        `;
-        lockedNotice.style.display = "none";
-        formFields.style.display = "block";
-        document.getElementById("formAuthorDisplay").value = user.name;
-        document.getElementById("formTafsirDisplay").value = user.tafsir;
-      } else {
-        btn.classList.remove("unlocked");
-        label.textContent = "Passkey Lock";
-        bar.innerHTML = `
-          <div class="writer-info">
-            🔒 നിലവിൽ <strong>Read-Only</strong> മോഡിലാണ്. പോയിന്റ് ചേർക്കാൻ നിങ്ങളുടെ Passkey നൽകുക.
-          </div>
-          <button class="btn btn-gold btn-sm" onclick="openPasskeyModal()">🔑 Passkey നൽകുക</button>
-        `;
-        lockedNotice.style.display = "block";
-        formFields.style.display = "none";
-      }
-    }
-
-    // ==================== SELECTORS & NAVIGATION ====================
-    function populateSelectors() {
-      const weekSel = document.getElementById("discWeekSelect");
-      weekSel.innerHTML = appState.weeks.map(w =>
-        `<option value="${w.id}">${w.title} (${w.dates})</option>`
-      ).join("");
-      weekSel.value = appState.activeWeekId || appState.weeks[0].id;
-
-      const revAuthorSel = document.getElementById("revAuthorFilter");
-      revAuthorSel.innerHTML = `<option value="all">എല്ലാവരും (All 13)</option>` +
-        appState.participants.map(p => `<option value="${p.id}">${p.name}</option>`).join("");
-
-      onWeekChange(false);
-    }
-
-    function onWeekChange(shouldRender = true) {
-      appState.activeWeekId = document.getElementById("discWeekSelect").value;
       saveState();
-      onDayChange(shouldRender);
-      renderDashboard();
-    }
-
-    function onDayChange(shouldRender = true) {
-      const week = appState.weeks.find(w => w.id === appState.activeWeekId) || appState.weeks[0];
-      const day = document.getElementById("discDaySelect").value;
-      const ayahs = (week.days[day] && week.days[day].ayahs) || ["البقرة : ١"];
-
-      const ayahSel = document.getElementById("discAyahSelect");
-      ayahSel.innerHTML = ayahs.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join("");
-      if (shouldRender) renderAyahPage();
-    }
-
-    function jumpToDay(dayNum) {
-      switchView("discussion");
-      document.getElementById("discDaySelect").value = String(dayNum);
       onDayChange(true);
-    }
-
-    function stepAyah(delta) {
-      const ayahSel = document.getElementById("discAyahSelect");
-      const nextIdx = ayahSel.selectedIndex + delta;
-      if (nextIdx >= 0 && nextIdx < ayahSel.options.length) {
-        ayahSel.selectedIndex = nextIdx;
-        renderAyahPage();
-      } else {
-        showToast("ഈ ദിവസത്തെ ആയത്ത് ലിസ്റ്റിന്റെ അവസാനമാണിത്");
-      }
+      renderAll();
+      showToast(`✓ ${surah.ml} (${fromA} - ${toA}) അപ്ഡേറ്റ് ചെയ്തു!`);
     }
 
     // ==================== DASHBOARD ====================
     function renderDashboard() {
-      const week = appState.weeks.find(w => w.id === appState.activeWeekId) || appState.weeks[0];
-      document.getElementById("dashDatesBadge").textContent = `Dates: ${week.dates}`;
-      document.getElementById("dashSessionTitle").textContent = week.title;
-      document.getElementById("dashPassageAr").textContent = week.passageAr;
-      document.getElementById("dashPassageMl").textContent = week.passageMl;
+      const cw = appState.currentWeek;
+      const surah = getSurahObj(cw.surahNum);
+
+      document.getElementById("dashSurahMl").textContent = `സൂറത്തുൽ ${surah.ml} (${surah.num})`;
+      document.getElementById("dashRangeMl").textContent = `ആയത്ത് ${cw.fromAyah} മുതൽ ${cw.toAyah} വരെ`;
+      document.getElementById("dashSurahAr").innerHTML = `سورة ${surah.ar}<br><span style="font-size: 1.25rem; color: var(--gold);">الآية ${cw.fromAyah} إلى ${cw.toAyah}</span>`;
+      document.getElementById("printSurahInfo").textContent = `سورة ${surah.ar} (${surah.ml}) — Ayah ${cw.fromAyah} to ${cw.toAyah}`;
 
       document.getElementById("dashDaysGrid").innerHTML = ["1", "2", "3"].map(d => {
-        const dayObj = week.days[d] || { label: `Day ${d}`, ayahs: [] };
+        const list = cw.days[d] || [];
+        const labelStr = list.length ? `الآية ${list.join(" ، ")}` : "നിശ്ചയിച്ചിട്ടില്ല";
         return `
           <div class="day-card" onclick="jumpToDay(${d})">
             <div class="day-card-top"><span>DAY ${d}</span><span>തുറക്കുക →</span></div>
-            <div class="day-card-ar">${dayObj.ayahs.join(" ، ")}</div>
-            <div style="font-size: 0.78rem; color: var(--text-muted);">${dayObj.label}</div>
+            <div class="day-card-ar">${labelStr}</div>
+            <div style="font-size: 0.78rem; color: var(--text-muted);">${surah.ml}</div>
           </div>
         `;
       }).join("");
 
       const students = appState.participants.filter(p => p.role === "student");
       let readyCount = 0;
+      const prepKeyPrefix = `${surah.num}_${cw.fromAyah}_${cw.toAyah}_`;
+
       document.getElementById("studentPrepList").innerHTML = students.map(s => {
-        const key = `${week.id}_${s.id}`;
+        const key = prepKeyPrefix + s.id;
         const ready = !!appState.prepStatus[key];
         if (ready) readyCount++;
         return `
-          <div class="prep-item ${ready ? "ready" : ""}" onclick="togglePrep('${week.id}', '${s.id}')">
+          <div class="prep-item ${ready ? "ready" : ""}" onclick="togglePrep('${key}')">
             <div>
               <div class="prep-name">${s.name}</div>
               <div class="prep-tafsir">${s.tafsir}</div>
@@ -1405,64 +1440,225 @@
       `).join("");
     }
 
-    function togglePrep(weekId, pId) {
-      const key = `${weekId}_${pId}`;
+    function togglePrep(key) {
       appState.prepStatus[key] = !appState.prepStatus[key];
       saveState();
       renderDashboard();
     }
 
-    // ==================== DEDICATED AYAH PAGE & COUNTER ====================
+    // ==================== AYAH PAGE & VIEW AYAH ====================
+    function onDayChange(shouldRender = true) {
+      const cw = appState.currentWeek;
+      const day = document.getElementById("discDaySelect").value;
+      let ayahs = cw.days[day] || [];
+      if (!ayahs.length) {
+        ayahs = [String(cw.fromAyah)];
+      }
+      const sel = document.getElementById("discAyahSelect");
+      sel.innerHTML = ayahs.map(a => `<option value="${escapeHtml(a)}">الآية ${escapeHtml(a)}</option>`).join("");
+      if (shouldRender) onAyahSelected();
+    }
+
+    function jumpToDay(dayNum) {
+      switchView("discussion");
+      document.getElementById("discDaySelect").value = String(dayNum);
+      onDayChange(true);
+    }
+
+    function stepAyah(delta) {
+      const sel = document.getElementById("discAyahSelect");
+      const idx = sel.selectedIndex + delta;
+      if (idx >= 0 && idx < sel.options.length) {
+        sel.selectedIndex = idx;
+        onAyahSelected();
+      } else {
+        showToast("ഈ ദിവസത്തെ ആയത്ത് ലിസ്റ്റിന്റെ അവസാനമാണിത്");
+      }
+    }
+
+    function onAyahSelected() {
+      renderAyahPage();
+      if (inlineAyahVisible) {
+        fetchAndDisplayAyahText("inlineAyahArabicContent");
+      }
+    }
+
+    function toggleInlineAyahText() {
+      inlineAyahVisible = !inlineAyahVisible;
+      const box = document.getElementById("inlineAyahTextBox");
+      box.style.display = inlineAyahVisible ? "block" : "none";
+      if (inlineAyahVisible) {
+        fetchAndDisplayAyahText("inlineAyahArabicContent");
+      }
+    }
+
+    function openViewAyahModal() {
+      const surah = getSurahObj(appState.currentWeek.surahNum);
+      const ayahNum = document.getElementById("discAyahSelect").value;
+      document.getElementById("modalAyahTitle").textContent = `👁️ ${surah.ar} — الآية ${ayahNum}`;
+      document.getElementById("modalAyahArabicText").textContent = "ആയത്ത് ലോഡ് ചെയ്യുന്നു...";
+      openModal("viewAyahModal");
+      fetchAndDisplayAyahText("modalAyahArabicText");
+    }
+
+    async function fetchAndDisplayAyahText(targetElementId) {
+      const surahNum = appState.currentWeek.surahNum;
+      const ayahNum = document.getElementById("discAyahSelect").value;
+      const key = `${surahNum}:${ayahNum}`;
+      const el = document.getElementById(targetElementId);
+
+      if (appState.customAyahTexts[key]) {
+        el.textContent = appState.customAyahTexts[key];
+        return;
+      }
+
+      try {
+        const res = await fetch(`https://api.alquran.cloud/v1/ayah/${surahNum}:${ayahNum}/quran-uthmani`);
+        const data = await res.json();
+        if (data && data.data && data.data.text) {
+          el.textContent = data.data.text;
+          appState.customAyahTexts[key] = data.data.text;
+          saveState();
+          return;
+        }
+      } catch (e) {
+        // Offline fallback
+      }
+      el.textContent = "ഓഫ്‌ലൈനിൽ ആയത്ത് ലഭ്യമല്ല. 'ടെക്സ്റ്റ് തിരുത്തുക' ക്ലിക്ക് ചെയ്ത് ആയത്ത് പേസ്റ്റ് ചെയ്യാം.";
+    }
+
+    function openEditAyahTextModal() {
+      const surah = getSurahObj(appState.currentWeek.surahNum);
+      const ayahNum = document.getElementById("discAyahSelect").value;
+      const key = `${surah.num}:${ayahNum}`;
+      document.getElementById("editAyahKeyLabel").textContent = `سورة ${surah.ar} — الآية ${ayahNum}`;
+      document.getElementById("editAyahTextarea").value = appState.customAyahTexts[key] || "";
+      openModal("editAyahTextModal");
+    }
+
+    function saveCustomAyahText() {
+      const surahNum = appState.currentWeek.surahNum;
+      const ayahNum = document.getElementById("discAyahSelect").value;
+      const key = `${surahNum}:${ayahNum}`;
+      appState.customAyahTexts[key] = document.getElementById("editAyahTextarea").value.trim();
+      saveState();
+      closeAllModals();
+      if (inlineAyahVisible) fetchAndDisplayAyahText("inlineAyahArabicContent");
+      showToast("ആയത്ത് ടെക്സ്റ്റ് സേവ് ചെയ്തു!");
+    }
+
+    // ==================== PASSKEY ====================
+    function openPasskeyModal() {
+      const sel = document.getElementById("passkeyUserSelect");
+      sel.innerHTML = appState.participants.map(p =>
+        `<option value="${p.id}">${p.name} (${getRoleLabel(p.role)})</option>`
+      ).join("");
+      if (unlockedUserId) sel.value = unlockedUserId;
+      document.getElementById("passkeyCodeInput").value = "";
+      openModal("passkeyModal");
+      setTimeout(() => document.getElementById("passkeyCodeInput").focus(), 100);
+    }
+
+    function verifyPasskey() {
+      const userId = document.getElementById("passkeyUserSelect").value;
+      const code = document.getElementById("passkeyCodeInput").value.trim();
+      const user = appState.participants.find(p => p.id === userId);
+      if (user && code === String(user.passkey)) {
+        unlockedUserId = user.id;
+        closeAllModals();
+        updatePasskeyUI();
+        renderAyahPage();
+        showToast(`🔓 ${user.name} അൺലോക്ക് ചെയ്തു!`);
+      } else {
+        showToast("❌ തെറ്റായ Passkey!");
+      }
+    }
+
+    function lockPasskey() {
+      unlockedUserId = null;
+      closeAllModals();
+      updatePasskeyUI();
+      renderAyahPage();
+      showToast("🔒 ലോക്ക് ചെയ്തു");
+    }
+
+    function updatePasskeyUI() {
+      const btn = document.getElementById("passkeyHeaderBtn");
+      const label = document.getElementById("passkeyStatusLabel");
+      const bar = document.getElementById("writerStatusBar");
+      const lockedNotice = document.getElementById("lockedNotice");
+      const formFields = document.getElementById("writerFormFields");
+      const user = appState.participants.find(p => p.id === unlockedUserId);
+
+      if (user) {
+        btn.classList.add("unlocked");
+        label.textContent = user.name;
+        bar.innerHTML = `
+          <div>🔓 എഴുതുന്നത്: <span class="writer-name-ar">${escapeHtml(user.name)}</span></div>
+          <button class="btn btn-outline btn-sm" onclick="openPasskeyModal()">🔄 മാറ്റുക / Lock</button>
+        `;
+        lockedNotice.style.display = "none";
+        formFields.style.display = "block";
+        document.getElementById("formAuthorDisplay").value = user.name;
+        document.getElementById("formTafsirDisplay").value = user.tafsir;
+      } else {
+        btn.classList.remove("unlocked");
+        label.textContent = "Passkey Lock";
+        bar.innerHTML = `
+          <div>🔒 പോയിന്റ് ചേർക്കാൻ നിങ്ങളുടെ Passkey നൽകുക.</div>
+          <button class="btn btn-gold btn-sm" onclick="openPasskeyModal()">🔑 Passkey നൽകുക</button>
+        `;
+        lockedNotice.style.display = "block";
+        formFields.style.display = "none";
+      }
+    }
+
+    // ==================== POINTS & COUNTER ====================
     function toggleCounterTarget() {
       const catVal = document.getElementById("formCategorySelect").value;
       const flagVal = document.getElementById("formCounterFlag").value;
-      if (catVal.startsWith("കൗണ്ടർ")) {
-        document.getElementById("formCounterFlag").value = "yes";
-      }
+      if (catVal.startsWith("കൗണ്ടർ")) document.getElementById("formCounterFlag").value = "yes";
       const isCounter = flagVal === "yes" || catVal.startsWith("കൗണ്ടർ");
       document.getElementById("counterTargetWrap").style.display = isCounter ? "block" : "none";
       populateCounterTargets();
     }
 
     function populateCounterTargets() {
-      const weekId = document.getElementById("discWeekSelect").value;
-      const ayah = document.getElementById("discAyahSelect").value;
-      const existing = appState.points.filter(pt => pt.weekId === weekId && pt.ayah === ayah);
+      const surahNum = appState.currentWeek.surahNum;
+      const ayahNum = document.getElementById("discAyahSelect").value;
+      const existing = appState.points.filter(pt => pt.surahNum === surahNum && String(pt.ayahNum) === String(ayahNum));
       const sel = document.getElementById("formCounterTargetSelect");
-      if (!existing.length) {
-        sel.innerHTML = `<option value="">ഈ ആയത്തിലെ പൊതുവായ തഫ്സീർ അഭിപ്രായത്തിനെതിരെ</option>`;
-      } else {
-        sel.innerHTML = `<option value="">പൊതുവായ തഫ്സീർ അഭിപ്രായത്തിനെതിരെ</option>` +
-          existing.map(pt => `<option value="${pt.id}">${escapeHtml(pt.authorName)} — ${escapeHtml(pt.text.slice(0, 45))}...</option>`).join("");
-      }
+      sel.innerHTML = `<option value="">പൊതുവായ തഫ്സീർ അഭിപ്രായത്തിനെതിരെ</option>` +
+        existing.map(pt => `<option value="${pt.id}">${escapeHtml(pt.authorName)} — ${escapeHtml(pt.text.slice(0, 45))}...</option>`).join("");
     }
 
     function submitAyahPoint() {
       const user = appState.participants.find(p => p.id === unlockedUserId);
       if (!user) {
-        showToast("ആദ്യം നിങ്ങളുടെ Passkey നൽകി അൺലോക്ക് ചെയ്യുക!");
+        showToast("ആദ്യം നിങ്ങളുടെ Passkey നൽകുക!");
         openPasskeyModal();
         return;
       }
-
       const text = document.getElementById("formPointText").value.trim();
       if (!text) {
-        showToast("ദയവായി പോയിന്റ് / വിശകലനം എഴുതുക!");
+        showToast("പോയിന്റ് എഴുതുക!");
         return;
       }
 
-      const weekId = document.getElementById("discWeekSelect").value;
+      const surah = getSurahObj(appState.currentWeek.surahNum);
       const day = document.getElementById("discDaySelect").value;
-      const ayah = document.getElementById("discAyahSelect").value;
+      const ayahNum = document.getElementById("discAyahSelect").value;
       const category = document.getElementById("formCategorySelect").value;
       const isCounter = document.getElementById("formCounterFlag").value === "yes" || category.startsWith("കൗണ്ടർ");
       const counterTargetId = isCounter ? document.getElementById("formCounterTargetSelect").value : "";
 
       appState.points.unshift({
         id: "pt_" + Date.now(),
-        weekId,
+        surahNum: surah.num,
+        surahAr: surah.ar,
+        surahMl: surah.ml,
         day,
-        ayah,
+        ayahNum: String(ayahNum),
         authorId: user.id,
         authorName: user.name,
         authorRole: user.role,
@@ -1479,7 +1675,7 @@
       toggleCounterTarget();
       saveState();
       renderAyahPage();
-      showToast(isCounter ? "⚔️ കൗണ്ടർ പോയിന്റ് ചേർത്തു!" : "✓ പോയിന്റ് സേവ് ചെയ്തു!");
+      showToast(isCounter ? "⚔️ കൗണ്ടർ പോയിന്റ് സേവ് ചെയ്തു!" : "✓ പോയിന്റ് സേവ് ചെയ്തു!");
     }
 
     function setAyahPointFilter(mode) {
@@ -1490,29 +1686,25 @@
     }
 
     function renderAyahPage() {
-      const weekId = document.getElementById("discWeekSelect").value;
-      const ayah = document.getElementById("discAyahSelect").value;
-      document.getElementById("ayahPageHeading").textContent = ayah;
+      const surah = getSurahObj(appState.currentWeek.surahNum);
+      const ayahNum = document.getElementById("discAyahSelect").value;
+      document.getElementById("ayahPageSurahLabel").textContent = `سورة ${surah.ar} • ${surah.ml}`;
+      document.getElementById("ayahPageHeading").textContent = `الآية ${ayahNum}`;
       populateCounterTargets();
 
-      let list = appState.points.filter(pt => pt.weekId === weekId && pt.ayah === ayah);
-      if (ayahPointFilter === "counter") {
-        list = list.filter(pt => pt.isCounter);
-      }
+      let list = appState.points.filter(pt => pt.surahNum === surah.num && String(pt.ayahNum) === String(ayahNum));
+      if (ayahPointFilter === "counter") list = list.filter(pt => pt.isCounter);
 
       document.getElementById("ayahPointsCount").textContent = list.length;
       const container = document.getElementById("ayahPointsContainer");
-
       if (!list.length) {
         container.innerHTML = `<p style="text-align: center; color: var(--text-muted); padding: 1rem; font-size: 0.88rem;">ഈ ആയത്ത് പേജിൽ ഇതുവരെ പോയിന്റുകൾ ചേർത്തിട്ടില്ല.</p>`;
         return;
       }
-
       container.innerHTML = list.map(pt => renderPointCard(pt)).join("");
     }
 
     function renderPointCard(pt) {
-      // Refresh author name/tafsir if edited in settings
       const liveAuthor = appState.participants.find(p => p.id === pt.authorId);
       const authorName = liveAuthor ? liveAuthor.name : pt.authorName;
       const authorTafsir = liveAuthor ? liveAuthor.tafsir : pt.authorTafsir;
@@ -1544,7 +1736,7 @@
           ${counterRefHtml}
           <div class="entry-body" dir="auto">${escapeHtml(pt.text)}</div>
           <div class="entry-footer">
-            <span>📖 <strong class="ar">${escapeHtml(pt.ayah)}</strong> • Day ${pt.day} • ${escapeHtml(pt.createdAt)}</span>
+            <span>📖 <strong class="ar">سورة ${escapeHtml(pt.surahAr)} • الآية ${escapeHtml(pt.ayahNum)}</strong> • ${escapeHtml(pt.createdAt)}</span>
             ${canDelete ? `<button class="btn btn-danger btn-sm no-print" onclick="deletePoint('${pt.id}')">🗑️ ഡിലീറ്റ്</button>` : ""}
           </div>
         </div>
@@ -1561,32 +1753,80 @@
       });
     }
 
-    // ==================== REVISION BANK ====================
-    function renderRevisionBank() {
+    // ==================== REVISION BANK + WORD & PDF EXPORT ====================
+    function populateFilters() {
+      const revAuthorSel = document.getElementById("revAuthorFilter");
+      revAuthorSel.innerHTML = `<option value="all">എല്ലാവരും (All 13)</option>` +
+        appState.participants.map(p => `<option value="${p.id}">${p.name}</option>`).join("");
+    }
+
+    function getFilteredRevisionPoints() {
       const q = document.getElementById("revSearchInput").value.toLowerCase().trim();
       const tagFilter = document.getElementById("revTagFilter").value;
       const authorFilter = document.getElementById("revAuthorFilter").value;
 
-      const filtered = appState.points.filter(pt => {
+      return appState.points.filter(pt => {
         if (tagFilter === "COUNTER_ONLY" && !pt.isCounter) return false;
         if (tagFilter !== "all" && tagFilter !== "COUNTER_ONLY" && pt.category !== tagFilter) return false;
         if (authorFilter !== "all" && pt.authorId !== authorFilter) return false;
         if (q) {
-          const hay = `${pt.text} ${pt.ayah} ${pt.authorName} ${pt.category}`.toLowerCase();
+          const hay = `${pt.text} ${pt.surahMl} ${pt.surahAr} ${pt.ayahNum} ${pt.authorName} ${pt.category}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
+    }
 
+    function renderRevisionBank() {
+      const filtered = getFilteredRevisionPoints();
       const box = document.getElementById("revisionBankResults");
       if (!filtered.length) {
-        box.innerHTML = `<div class="card" style="text-align: center; color: var(--text-muted);">ഫിൽട്ടറിന് അനുയോജ്യമായ പോയിന്റുകൾ കണ്ടെത്തിയില്ല.</div>`;
+        box.innerHTML = `<div class="card" style="text-align: center; color: var(--text-muted);">പോയിന്റുകൾ കണ്ടെത്തിയില്ല.</div>`;
         return;
       }
       box.innerHTML = filtered.map(pt => renderPointCard(pt)).join("");
     }
 
-    // ==================== SETTINGS & BACKUP ====================
+    function exportToWord() {
+      const list = getFilteredRevisionPoints();
+      if (!list.length) {
+        showToast("എക്സ്പോർട്ട് ചെയ്യാൻ പോയിന്റുകൾ ഇല്ല!");
+        return;
+      }
+
+      const surah = getSurahObj(appState.currentWeek.surahNum);
+      let rowsHtml = list.map(pt => `
+        <div style="border:1px solid #ccc; padding:10px; margin-bottom:12px; border-radius:6px;">
+          <p><strong>${escapeHtml(pt.authorName)}</strong> (${getRoleLabel(pt.authorRole)}) — <em>${escapeHtml(pt.authorTafsir)}</em></p>
+          <p><strong>സൂറത്ത് & ആയത്ത്:</strong> سورة ${escapeHtml(pt.surahAr)} (${escapeHtml(pt.surahMl)}) — الآية ${escapeHtml(pt.ayahNum)}</p>
+          <p><strong>കാറ്റഗറി:</strong> ${escapeHtml(pt.category)} ${pt.isCounter ? "<strong>[കൗണ്ടർ / COUNTER]</strong>" : ""}</p>
+          <p style="margin-top:6px;">${escapeHtml(pt.text)}</p>
+        </div>
+      `).join("");
+
+      const docContent = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset="utf-8"><title>Tafsir Research Notes</title></head>
+        <body style="font-family: 'Noto Sans Malayalam', Arial, sans-serif;">
+          <h2 style="color:#065f46; text-align:center;">تفسير ഗവേഷണ സദസ്സ് — Research Notes</h2>
+          <p style="text-align:center;">Current Portion: ${escapeHtml(surah.ml)} (${appState.currentWeek.fromAyah} - ${appState.currentWeek.toAyah})</p>
+          <hr/>
+          ${rowsHtml}
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(['\ufeff', docContent], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `tafsir-research-notes.doc`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("📝 Word (.doc) ഫയൽ ഡൗൺലോഡ് ചെയ്തു!");
+    }
+
+    // ==================== SETTINGS PARTICIPANTS & RESET ====================
     function renderSettingsParticipants() {
       document.getElementById("settingsParticipantsList").innerHTML = appState.participants.map(p => `
         <div class="prep-item" style="margin-bottom: 0.55rem; cursor: default;">
@@ -1619,9 +1859,8 @@
       p.role = document.getElementById("editPRole").value;
       p.tafsir = document.getElementById("editPTafsir").value.trim() || p.tafsir;
       p.passkey = document.getElementById("editPPasskey").value.trim() || p.passkey;
-
       saveState();
-      populateSelectors();
+      populateFilters();
       updatePasskeyUI();
       renderAll();
       renderSettingsParticipants();
@@ -1629,88 +1868,21 @@
       showToast("വിവരങ്ങൾ സേവ് ചെയ്തു!");
     }
 
-    function addNewWeek() {
-      const title = document.getElementById("newWeekTitle").value.trim();
-      const dates = document.getElementById("newWeekDates").value.trim() || "Session";
-      const passageAr = document.getElementById("newWeekPassageAr").value.trim();
-      const passageMl = document.getElementById("newWeekPassageMl").value.trim() || passageAr;
-      if (!title || !passageAr) {
-        showToast("സെഷൻ പേരും അറബി ആയത്ത് ഭാഗവും നൽകുക!");
-        return;
-      }
-
-      const splitAyahs = (str) => {
-        const arr = str.split(",").map(s => s.trim()).filter(Boolean);
-        return arr.length ? arr : [passageAr];
-      };
-
-      const nw = {
-        id: "w_" + Date.now(),
-        title,
-        dates,
-        passageAr,
-        passageMl,
-        days: {
-          "1": { label: "Day 1", ayahs: splitAyahs(document.getElementById("newWeekDay1").value) },
-          "2": { label: "Day 2", ayahs: splitAyahs(document.getElementById("newWeekDay2").value) },
-          "3": { label: "Day 3", ayahs: splitAyahs(document.getElementById("newWeekDay3").value) }
-        }
-      };
-
-      appState.weeks.unshift(nw);
-      appState.activeWeekId = nw.id;
-      saveState();
-      populateSelectors();
-      renderAll();
-      ["newWeekTitle", "newWeekDates", "newWeekPassageAr", "newWeekPassageMl", "newWeekDay1", "newWeekDay2", "newWeekDay3"].forEach(id => {
-        document.getElementById(id).value = "";
-      });
-      showToast("പുതിയ ആഴ്ച ചേർത്തു!");
-    }
-
-    function exportBackupJSON() {
-      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `tafsir-ayah-pages-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("JSON ബാക്കപ്പ് ഡൗൺലോഡ് ചെയ്തു!");
-    }
-
-    function importBackupJSON(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const imp = JSON.parse(e.target.result);
-          if (imp.participants && imp.weeks) {
-            appState = imp;
-            saveState();
-            populateSelectors();
-            renderAll();
-            showToast("ബാക്കപ്പ് റീസ്റ്റോർ ചെയ്തു!");
-          }
-        } catch (err) { showToast("ഫയൽ പിശക്!"); }
-      };
-      reader.readAsText(file);
-    }
-
     function confirmResetAll() {
-      openConfirm("എല്ലാ പോയിന്റുകളും മാറ്റി ഡിഫോൾട്ട് ഡാറ്റയിലേക്ക് റീസെറ്റ് ചെയ്യണോ?", () => {
+      openConfirm("എല്ലാ പോയിന്റുകളും മാറ്റി ഡിഫോൾട്ട് അവസ്ഥയിലേക്ക് റീസെറ്റ് ചെയ്യണോ?", () => {
         localStorage.removeItem(STORAGE_KEY);
         appState = {
-          activeWeekId: "w1",
+          currentWeek: { surahNum: 2, fromAyah: 1, toAyah: 3, days: { "1": ["1"], "2": ["2"], "3": ["3"] } },
           participants: JSON.parse(JSON.stringify(DEFAULT_PARTICIPANTS)),
-          weeks: JSON.parse(JSON.stringify(DEFAULT_WEEKS)),
           prepStatus: {},
-          points: []
+          points: [],
+          customAyahTexts: {}
         };
         unlockedUserId = null;
         saveState();
-        populateSelectors();
+        syncMasterFormFromState();
+        populateFilters();
+        onDayChange(false);
         updatePasskeyUI();
         renderAll();
         renderSettingsParticipants();
@@ -1726,9 +1898,9 @@
 
     function parseFirebaseConfigInput(raw) {
       let cleaned = raw.trim();
-      const firstBrace = cleaned.indexOf("{");
-      const lastBrace = cleaned.lastIndexOf("}");
-      if (firstBrace !== -1 && lastBrace !== -1) cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+      const fb = cleaned.indexOf("{");
+      const lb = cleaned.lastIndexOf("}");
+      if (fb !== -1 && lb !== -1) cleaned = cleaned.slice(fb, lb + 1);
       cleaned = cleaned.replace(/(['"])?([a-zA-Z0-9_]+)(['"])?\s*:/g, '"$2":');
       cleaned = cleaned.replace(/'/g, '"').replace(/,\s*}/g, "}");
       return JSON.parse(cleaned);
@@ -1762,20 +1934,16 @@
     function connectFirebase(cfg) {
       try {
         if (!firebase.apps.length) firebase.initializeApp(cfg);
-        dbRef = firebase.database().ref("tafsir_ayah_pages_v2");
+        dbRef = firebase.database().ref("tafsir_master_admin_v3");
         updateSyncUI(true);
         dbRef.on("value", (snap) => {
           const val = snap.val();
-          if (val && val.participants && val.weeks) {
+          if (val && val.participants && val.currentWeek) {
             isRemoteUpdating = true;
-            appState = {
-              activeWeekId: val.activeWeekId || appState.activeWeekId,
-              participants: val.participants,
-              weeks: val.weeks,
-              prepStatus: val.prepStatus || {},
-              points: val.points || []
-            };
+            appState = { ...appState, ...val, points: val.points || [], prepStatus: val.prepStatus || {}, customAyahTexts: val.customAyahTexts || {} };
             saveState(true);
+            syncMasterFormFromState();
+            onDayChange(false);
             renderAll();
             isRemoteUpdating = false;
           } else {
