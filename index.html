@@ -3,14 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>تفسير ഗവേഷണ സദസ്സ് | 2-Year Tafsir Research Study Circle</title>
-  
-  <!-- Google Fonts: Amiri & Noto Naskh Arabic for Arabic, Noto Sans Malayalam for Malayalam -->
+  <title>تفسير ഗവേഷണ സദസ്സ് | Ayah Research Pages & Passkey</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Firebase Compat SDKs (Realtime Database) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
@@ -23,6 +21,9 @@
       --gold: #b45309;
       --gold-light: #fef3c7;
       --gold-border: #f59e0b;
+      --counter: #be123c;
+      --counter-soft: #ffe4e6;
+      --counter-border: #fb7185;
       --bg: #f8faf9;
       --surface: #ffffff;
       --surface-alt: #f1f5f3;
@@ -44,6 +45,9 @@
       --gold: #fbbf24;
       --gold-light: #451a03;
       --gold-border: #d97706;
+      --counter: #fb7185;
+      --counter-soft: #4c0519;
+      --counter-border: #e11d48;
       --bg: #0b1310;
       --surface: #13201b;
       --surface-alt: #192a24;
@@ -80,11 +84,10 @@
       line-height: 1.85;
     }
 
-    /* Header */
     .app-header {
       background: linear-gradient(135deg, #064e3b 0%, #065f46 65%, #047857 100%);
       color: #ffffff;
-      padding: 1rem 1rem 1.1rem;
+      padding: 0.9rem 1rem 1rem;
       position: sticky;
       top: 0;
       z-index: 90;
@@ -98,37 +101,33 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
-    }
-
-    .brand-title {
-      display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
     }
 
     .brand-title h1 {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 0.45rem;
-      flex-wrap: wrap;
+      gap: 0.4rem;
     }
 
     .brand-title .ar-main {
       font-family: 'Amiri', serif;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       color: #fde68a;
     }
 
     .brand-sub {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       opacity: 0.9;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.4rem;
+      flex-wrap: wrap;
     }
 
     .icon-btn {
@@ -136,8 +135,9 @@
       border: 1px solid rgba(255, 255, 255, 0.25);
       color: #ffffff;
       border-radius: 10px;
-      padding: 0.45rem 0.65rem;
-      font-size: 0.85rem;
+      padding: 0.4rem 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -145,8 +145,10 @@
       font-family: inherit;
     }
 
-    .icon-btn:active {
-      transform: scale(0.96);
+    .icon-btn.unlocked {
+      background: #fef3c7;
+      color: #78350f;
+      border-color: #f59e0b;
     }
 
     .sync-dot {
@@ -158,11 +160,10 @@
     }
     .sync-dot.online { background: #34d399; }
 
-    /* Desktop Top Nav */
     .desktop-nav {
       display: none;
       max-width: 1100px;
-      margin: 0.85rem auto 0;
+      margin: 0.8rem auto 0;
       gap: 0.5rem;
     }
 
@@ -187,7 +188,6 @@
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s;
     }
 
     .nav-tab.active {
@@ -196,7 +196,6 @@
       border-color: #ffffff;
     }
 
-    /* Mobile Bottom Nav */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -230,7 +229,6 @@
     .b-tab .b-icon { font-size: 1.2rem; }
     .b-tab.active { color: var(--primary); }
 
-    /* Container & Views */
     .container {
       max-width: 1100px;
       margin: 0 auto;
@@ -245,7 +243,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Cards & Common Components */
     .card {
       background: var(--surface);
       border: 1px solid var(--border-neutral);
@@ -274,10 +271,9 @@
     }
 
     .hero-title {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
-      color: var(--text);
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.25rem;
     }
 
     .passage-box {
@@ -309,9 +305,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
+      flex-wrap: wrap;
     }
 
-    /* 3-Day Split Grid */
     .days-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -324,18 +320,15 @@
       border-radius: 11px;
       padding: 0.85rem;
       cursor: pointer;
-      transition: border-color 0.2s, transform 0.15s;
+      transition: border-color 0.2s;
     }
 
-    .day-card:hover {
-      border-color: var(--primary);
-    }
+    .day-card:hover { border-color: var(--primary); }
 
     .day-card-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--gold);
       margin-bottom: 0.25rem;
@@ -345,25 +338,6 @@
       font-family: 'Amiri', serif;
       font-size: 1.25rem;
       font-weight: 700;
-      color: var(--text);
-    }
-
-    .day-card-sub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    /* Progress Bar */
-    .progress-wrap {
-      margin-bottom: 0.9rem;
-    }
-
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 0.35rem;
     }
 
     .progress-track {
@@ -373,6 +347,7 @@
       border-radius: 999px;
       overflow: hidden;
       border: 1px solid var(--border-neutral);
+      margin-bottom: 0.85rem;
     }
 
     .progress-fill {
@@ -381,7 +356,6 @@
       transition: width 0.3s ease;
     }
 
-    /* Checklist & Participant Lists */
     .prep-list {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -398,7 +372,6 @@
       border: 1px solid var(--border-neutral);
       background: var(--surface-alt);
       cursor: pointer;
-      transition: all 0.2s;
     }
 
     .prep-item.ready {
@@ -406,30 +379,24 @@
       border-color: var(--primary);
     }
 
-    .prep-info {
-      min-width: 0;
-      flex: 1;
-    }
-
     .prep-name {
       font-family: 'Amiri', serif;
       font-size: 1.2rem;
       font-weight: 700;
-      color: var(--text);
       line-height: 1.4;
     }
 
     .prep-tafsir {
       font-family: 'Amiri', serif;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: var(--text-muted);
       line-height: 1.4;
     }
 
     .ready-pill {
-      padding: 0.3rem 0.65rem;
+      padding: 0.28rem 0.65rem;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       white-space: nowrap;
       border: 1px solid var(--border-neutral);
@@ -443,10 +410,38 @@
       border-color: var(--primary);
     }
 
-    /* Form Controls */
+    /* Ayah Dedicated Page Banner */
+    .ayah-page-banner {
+      background: linear-gradient(135deg, var(--surface), var(--primary-soft));
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .ayah-page-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .ayah-page-title {
+      font-family: 'Amiri', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .ayah-nav-btns {
+      display: flex;
+      gap: 0.4rem;
+    }
+
     .controls-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 0.65rem;
       margin-bottom: 0.85rem;
     }
@@ -459,7 +454,7 @@
       margin-bottom: 0.25rem;
     }
 
-    select, input[type="text"], textarea {
+    select, input[type="text"], input[type="password"], textarea {
       width: 100%;
       padding: 0.62rem 0.75rem;
       border-radius: 10px;
@@ -471,72 +466,119 @@
       outline: none;
     }
 
-    select:focus, input[type="text"]:focus, textarea:focus {
+    select:focus, input:focus, textarea:focus {
       border-color: var(--primary);
     }
 
     textarea {
       resize: vertical;
-      min-height: 76px;
+      min-height: 85px;
     }
 
-    /* Filter Chips */
-    .chips-scroll {
+    /* Active Writer Bar */
+    .writer-bar {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 1rem;
+      gap: 0.6rem;
+      background: var(--gold-light);
+      border: 1px solid var(--gold-border);
+      padding: 0.75rem 0.95rem;
+      border-radius: 12px;
+      margin-bottom: 0.9rem;
     }
 
-    .chip {
-      padding: 0.42rem 0.85rem;
-      border-radius: 999px;
-      border: 1px solid var(--border-neutral);
-      background: var(--surface);
+    .writer-info {
+      font-size: 0.88rem;
       color: var(--text);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
     }
 
-    .chip.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
+    .writer-name-ar {
+      font-family: 'Amiri', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold);
     }
 
-    /* Participant Discussion Cards */
-    .researcher-card {
+    /* Entry / Point Cards */
+    .entry-card {
       background: var(--surface);
       border: 1px solid var(--border-neutral);
+      border-left: 4px solid var(--primary);
       border-radius: 12px;
       padding: 0.95rem;
       margin-bottom: 0.85rem;
       box-shadow: var(--shadow);
     }
 
-    .r-header {
+    .entry-card.is-counter {
+      border-left-color: var(--counter);
+      background: linear-gradient(to left, var(--surface), var(--counter-soft) 300%);
+    }
+
+    .entry-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 0.5rem;
-      margin-bottom: 0.5rem;
       flex-wrap: wrap;
+      margin-bottom: 0.35rem;
     }
 
-    .r-name {
+    .entry-author {
       font-family: 'Amiri', serif;
-      font-size: 1.32rem;
+      font-size: 1.3rem;
       font-weight: 700;
       color: var(--text);
     }
 
+    .entry-tafsir {
+      font-family: 'Amiri', serif;
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 0.3rem 0.65rem;
+      border-radius: 8px;
+      margin-bottom: 0.55rem;
+      direction: rtl;
+      text-align: right;
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .cat-badge {
+      display: inline-block;
+      background: var(--gold-light);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.16rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .counter-badge {
+      display: inline-block;
+      background: var(--counter-soft);
+      color: var(--counter);
+      border: 1px solid var(--counter-border);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.16rem 0.65rem;
+      border-radius: 999px;
+    }
+
     .role-badge {
       font-family: 'Amiri', serif;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      padding: 0.15rem 0.65rem;
+      padding: 0.12rem 0.6rem;
       border-radius: 999px;
     }
 
@@ -545,97 +587,47 @@
     .role-faculty { background: #ede9fe; color: #5b21b6; border: 1px solid #c4b5fd; }
     body.dark .role-faculty { background: #2e1065; color: #ddd6fe; border-color: #6d28d9; }
 
-    .r-tafsir-box {
-      background: var(--surface-alt);
-      border-right: 3px solid var(--gold-border);
-      padding: 0.45rem 0.75rem;
-      border-radius: 8px;
-      margin-bottom: 0.65rem;
-      font-family: 'Amiri', serif;
-      font-size: 1.12rem;
-      color: var(--text);
-      direction: rtl;
-      text-align: right;
+    .entry-body {
+      font-size: 0.96rem;
+      white-space: pre-wrap;
+      margin: 0.4rem 0;
     }
 
-    .note-actions {
+    .entry-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 0.45rem;
-      gap: 0.5rem;
-    }
-
-    .saved-hint {
+      flex-wrap: wrap;
+      gap: 0.4rem;
       font-size: 0.75rem;
-      color: var(--primary);
-      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 0.55rem;
+      padding-top: 0.45rem;
+      border-top: 1px dashed var(--border-neutral);
     }
 
-    /* Buttons */
     .btn {
-      padding: 0.55rem 1rem;
+      padding: 0.55rem 0.95rem;
       border-radius: 10px;
       border: 1px solid transparent;
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.35rem;
-      transition: opacity 0.2s, transform 0.1s;
     }
 
     .btn:active { transform: scale(0.97); }
     .btn-primary { background: var(--primary); color: #ffffff; }
     .btn-gold { background: var(--gold); color: #ffffff; }
+    .btn-counter { background: var(--counter); color: #ffffff; }
     .btn-outline { background: var(--surface); color: var(--text); border-color: var(--border-neutral); }
     .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
-    .btn-sm { padding: 0.38rem 0.75rem; font-size: 0.8rem; }
+    .btn-sm { padding: 0.35rem 0.7rem; font-size: 0.78rem; }
 
-    /* Takeaways / Special Points */
-    .takeaway-item {
-      border: 1px solid var(--border-neutral);
-      background: var(--surface-alt);
-      border-radius: 11px;
-      padding: 0.85rem;
-      margin-bottom: 0.65rem;
-    }
-
-    .tag-pill {
-      display: inline-block;
-      background: var(--gold-light);
-      color: var(--gold);
-      border: 1px solid var(--gold-border);
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 0.18rem 0.6rem;
-      border-radius: 999px;
-      margin-bottom: 0.35rem;
-    }
-
-    .takeaway-text {
-      font-size: 0.95rem;
-      margin: 0.35rem 0;
-      white-space: pre-wrap;
-    }
-
-    .takeaway-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-top: 0.45rem;
-      padding-top: 0.4rem;
-      border-top: 1px dashed var(--border-neutral);
-    }
-
-    /* Modals */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -654,7 +646,7 @@
       color: var(--text);
       border: 1px solid var(--border-neutral);
       border-radius: 16px;
-      max-width: 540px;
+      max-width: 520px;
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
@@ -673,7 +665,6 @@
 
     .modal-head h3 { font-size: 1.05rem; color: var(--primary); }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 5.5rem;
@@ -702,40 +693,17 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* A4 Print Styles */
+    .print-header { display: none; }
+
     @media print {
-      body {
-        background: #ffffff !important;
-        color: #000000 !important;
-        padding: 0 !important;
-        font-size: 11pt;
-      }
-      .app-header, .bottom-nav, .no-print, .toast, .modal-backdrop {
-        display: none !important;
-      }
-      .container {
-        max-width: 100% !important;
-        padding: 0 !important;
-      }
+      body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; font-size: 11pt; }
+      .app-header, .bottom-nav, .no-print, .toast, .modal-backdrop { display: none !important; }
+      .container { max-width: 100% !important; padding: 0 !important; }
       .view { display: none !important; }
       #view-revision { display: block !important; }
-      .card, .takeaway-item {
-        box-shadow: none !important;
-        border: 1px solid #cccccc !important;
-        background: #ffffff !important;
-        color: #000000 !important;
-        break-inside: avoid;
-      }
-      .print-header {
-        display: block !important;
-        text-align: center;
-        border-bottom: 2px solid #065f46;
-        padding-bottom: 8px;
-        margin-bottom: 14px;
-      }
+      .card, .entry-card { box-shadow: none !important; border: 1px solid #cccccc !important; background: #ffffff !important; color: #000000 !important; break-inside: avoid; }
+      .print-header { display: block !important; text-align: center; border-bottom: 2px solid #065f46; padding-bottom: 8px; margin-bottom: 14px; }
     }
-
-    .print-header { display: none; }
   </style>
 </head>
 <body>
@@ -744,177 +712,207 @@
   <header class="app-header">
     <div class="header-top">
       <div class="brand-title">
-        <h1>
-          <span class="ar-main">تفسير ഗവേഷണ സദസ്സ്</span>
-        </h1>
-        <span class="brand-sub">2-Year Tafsir Research Study Circle</span>
+        <h1><span class="ar-main">تفسير ഗവേഷണ സദസ്സ്</span></h1>
+        <span class="brand-sub">Ayah Research Pages • Passkey Protected</span>
       </div>
       <div class="header-actions">
-        <button class="icon-btn" onclick="openFirebaseModal()" title="Firebase Sync Status">
+        <button class="icon-btn" id="passkeyHeaderBtn" onclick="openPasskeyModal()">
+          🔑 <span id="passkeyStatusLabel">Passkey Lock</span>
+        </button>
+        <button class="icon-btn" onclick="openFirebaseModal()">
           <span class="sync-dot" id="syncDot"></span>
           <span id="syncText">Offline</span>
         </button>
-        <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Dark / Light Mode">🌙</button>
+        <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
       </div>
     </div>
 
-    <!-- Desktop Navigation -->
     <nav class="desktop-nav">
       <button class="nav-tab active" data-view="dashboard" onclick="switchView('dashboard')">📊 ഈ ആഴ്ച / അവലോകനം</button>
-      <button class="nav-tab" data-view="discussion" onclick="switchView('discussion')">📖 ആയത്ത് വിശകലനം</button>
-      <button class="nav-tab" data-view="revision" onclick="switchView('revision')">⭐ പ്രത്യേക പോയിന്റ്സ്</button>
+      <button class="nav-tab" data-view="discussion" onclick="switchView('discussion')">📖 ആയത്ത് പേജ്</button>
+      <button class="nav-tab" data-view="revision" onclick="switchView('revision')">⭐ പോയിന്റ്സ് & കൗണ്ടർ</button>
       <button class="nav-tab" data-view="settings" onclick="switchView('settings')">⚙️ ക്രമീകരണങ്ങൾ & ബാക്കപ്പ്</button>
     </nav>
   </header>
 
   <main class="container">
 
-    <!-- ==================== 1. DASHBOARD VIEW ==================== -->
+    <!-- ==================== 1. DASHBOARD ==================== -->
     <section id="view-dashboard" class="view active">
       <div class="card hero-banner">
         <span class="session-badge" id="dashDatesBadge">Dates: 22, 23</span>
         <h2 class="hero-title" id="dashSessionTitle">2nd Year Inauguration & Research Orientation Class</h2>
-        <p style="font-size: 0.86rem; color: var(--text-muted);" id="dashSessionSub">ആഴ്ച 1 • പ്രാരംഭ പഠന സെഷൻ</p>
         <div class="passage-box">
           <div>
-            <div style="font-size: 0.76rem; color: var(--text-muted); font-weight: 600;">പഠന ഭാഗം (Current Passage)</div>
+            <div style="font-size: 0.76rem; color: var(--text-muted); font-weight: 600;">പഠന ഭാഗം</div>
             <div style="font-size: 0.95rem; font-weight: 700;" id="dashPassageMl">സൂറത്തുൽ ബഖറ : 1 - 3</div>
           </div>
           <div class="passage-ar" id="dashPassageAr">سورة البقرة : ١ - ٣</div>
         </div>
       </div>
 
-      <!-- 3-Day Breakdown -->
       <div class="card">
         <div class="section-heading">
-          <span>🗓️ 3-ദിവസത്തെ ചർച്ചാ വിഭജനം (3-Day Breakdown)</span>
-          <span style="font-size: 0.76rem; color: var(--text-muted); font-weight: 500;">തുറക്കാൻ ക്ലിക്ക് ചെയ്യുക</span>
+          <span>🗓️ 3-ദിവസത്തെ ചർച്ചാ വിഭജനം</span>
+          <span style="font-size: 0.76rem; color: var(--text-muted);">ആയത്ത് പേജിലേക്ക് പോകാൻ ക്ലിക്ക് ചെയ്യുക</span>
         </div>
         <div class="days-grid" id="dashDaysGrid"></div>
       </div>
 
-      <!-- Prep Checklist (8 Researchers) -->
       <div class="card">
         <div class="section-heading">
           <span>✅ തയ്യാറെടുപ്പ് ചെക്ക്‌ലിസ്റ്റ് (طلاب ماجستير)</span>
           <span style="font-size: 0.8rem; color: var(--primary);" id="prepCountLabel">0 / 8 Ready</span>
         </div>
-        <div class="progress-wrap">
-          <div class="progress-track">
-            <div class="progress-fill" id="prepProgressBar" style="width: 0%;"></div>
-          </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="prepProgressBar" style="width: 0%;"></div>
         </div>
         <div class="prep-list" id="studentPrepList"></div>
       </div>
 
-      <!-- Guest & Faculty Quick Overview -->
       <div class="card">
         <div class="section-heading">
-          <span>🎓 ضيف & أساتذة (അതിഥിയും ഉസ്താദുമാരും)</span>
-          <span style="font-size: 0.78rem; color: var(--text-muted);">5 പേർ</span>
+          <span>🎓 ضيف & أساتذة (5 പേർ)</span>
         </div>
         <div class="prep-list" id="mentorQuickList"></div>
       </div>
     </section>
 
-    <!-- ==================== 2. AYAH DISCUSSION VIEW ==================== -->
+    <!-- ==================== 2. DEDICATED AYAH PAGE ==================== -->
     <section id="view-discussion" class="view">
+      <!-- Week, Day & Ayah Selector -->
       <div class="card">
-        <div class="section-heading">
-          <span>📖 ആയത്ത് തിരഞ്ഞെടുക്കുക & തഫ്സീർ താരതമ്യം</span>
-        </div>
         <div class="controls-row">
           <div>
-            <label class="field-label">ആഴ്ച / സെഷൻ (Week)</label>
+            <label class="field-label">ആഴ്ച / സെഷൻ</label>
             <select id="discWeekSelect" onchange="onWeekChange()"></select>
           </div>
           <div>
             <label class="field-label">ദിവസം (Day)</label>
             <select id="discDaySelect" onchange="onDayChange()">
-              <option value="1">Day 1 (ഒന്നാം ദിവസം)</option>
-              <option value="2">Day 2 (രണ്ടാം ദിവസം)</option>
-              <option value="3">Day 3 (മൂന്നാം ദിവസം)</option>
+              <option value="1">Day 1</option>
+              <option value="2">Day 2</option>
+              <option value="3">Day 3</option>
             </select>
           </div>
           <div>
-            <label class="field-label">ആയത്ത് (Ayah)</label>
-            <select id="discAyahSelect" onchange="renderDiscussion()"></select>
+            <label class="field-label">ആയത്ത് പേജ് തിരഞ്ഞെടുക്കുക (Ayah)</label>
+            <select id="discAyahSelect" onchange="renderAyahPage()"></select>
           </div>
-        </div>
-
-        <!-- Role Filter -->
-        <label class="field-label">വിഭാഗം അനുസരിച്ച് ഫിൽട്ടർ ചെയ്യുക (Role Filter)</label>
-        <div class="chips-scroll" id="roleFilterChips">
-          <button class="chip active" data-role="all" onclick="setRoleFilter('all')">الكل (13)</button>
-          <button class="chip" data-role="student" onclick="setRoleFilter('student')">طلاب ماجستير (8)</button>
-          <button class="chip" data-role="guest" onclick="setRoleFilter('guest')">ضيف (1)</button>
-          <button class="chip" data-role="faculty" onclick="setRoleFilter('faculty')">أساتذة (4)</button>
         </div>
       </div>
 
-      <!-- 13 Participants Tafsir Cards -->
-      <div id="participantsDiscussionList"></div>
+      <!-- Dedicated Ayah Page Header -->
+      <div class="ayah-page-banner">
+        <div class="ayah-page-top">
+          <div>
+            <div style="font-size: 0.76rem; font-weight: 700; color: var(--gold);">DEDICATED AYAH RESEARCH PAGE</div>
+            <div class="ayah-page-title" id="ayahPageHeading">البقرة : ١</div>
+          </div>
+          <div class="ayah-nav-btns">
+            <button class="btn btn-outline btn-sm" onclick="stepAyah(-1)">← മുൻ ആയത്ത്</button>
+            <button class="btn btn-outline btn-sm" onclick="stepAyah(1)">അടുത്ത ആയത്ത് →</button>
+          </div>
+        </div>
+      </div>
 
-      <!-- Joint Special Points / Takeaways -->
-      <div class="card" style="border-top: 4px solid var(--gold-border);">
+      <!-- Passkey / Writer Status Bar -->
+      <div class="writer-bar" id="writerStatusBar"></div>
+
+      <!-- Add Point / Tafsir Note Form (Only enabled when Passkey is unlocked) -->
+      <div class="card" id="addPointCard" style="border-top: 4px solid var(--primary);">
         <div class="section-heading">
-          <span>💡 സംയുക്ത ചർച്ചാ പോയിന്റുകൾ (Special Points & Takeaways)</span>
+          <span>✍️ പുതിയ പോയിന്റ് / തഫ്സീർ വിശകലനം ചേർക്കുക</span>
         </div>
-        <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.75rem;">
-          ഈ ആയത്തുമായി ബന്ധപ്പെട്ട പ്രധാന കണ്ടെത്തലുകൾ, مناسبة, ഭാഷാ-കർമ്മശാസ്ത്ര കുറിപ്പുകൾ എന്നിവ ഇവിടെ ചേർക്കുക:
-        </p>
 
-        <div class="controls-row">
-          <div>
-            <label class="field-label">വിഭാഗം ടാഗ് (Category Tag) *</label>
-            <select id="takeawayTagSelect">
-              <option value="مناسبة (മുമ്പുള്ള ആയത്തുകളുമായുള്ള ബന്ധം)">مناسبة (മുമ്പുള്ള ആയത്തുകളുമായുള്ള ബന്ധം)</option>
-              <option value="പദാർത്ഥം / ഭാഷ (Linguistic)">പദാർത്ഥം / ഭാഷ (Linguistic)</option>
-              <option value="അഹ്കാം / കർമ്മശാസ്ത്രം (Fiqh)">അഹ്കാം / കർമ്മശാസ്ത്രം (Fiqh)</option>
-              <option value="ചരിത്രപശ്ചാത്തലം (Asbab al-Nuzul)">ചരിത്രപശ്ചാത്തലം (Asbab al-Nuzul)</option>
-              <option value="തസ്കിയ / ആത്മീയം (Spiritual)">തസ്കിയ / ആത്മീയം (Spiritual)</option>
-              <option value="തഫ്സീറുകൾ തമ്മിലുള്ള വ്യത്യാസം (Comparison)">തഫ്സീറുകൾ തമ്മിലുള്ള വ്യത്യാസം (Comparison)</option>
-            </select>
+        <div id="lockedNotice" style="display: none; background: var(--danger-soft); color: var(--danger); padding: 0.8rem; border-radius: 10px; margin-bottom: 0.8rem; font-size: 0.88rem; font-weight: 600;">
+          🔒 മറ്റ് ആളുകളുടെ കോളത്തിൽ മാറി എഴുതാതിരിക്കാൻ ആദ്യം നിങ്ങളുടെ **Passkey** നൽകി അൺലോക്ക് ചെയ്യുക.
+          <button class="btn btn-primary btn-sm" style="margin-left: 0.5rem;" onclick="openPasskeyModal()">🔑 Passkey നൽകുക</button>
+        </div>
+
+        <div id="writerFormFields">
+          <div class="controls-row">
+            <div>
+              <label class="field-label">എഴുതുന്നയാൾ (Locked to your Passkey)</label>
+              <input type="text" id="formAuthorDisplay" readonly style="font-family: 'Amiri', serif; font-size: 1.1rem; font-weight: 700; background: var(--surface-alt);" />
+            </div>
+            <div>
+              <label class="field-label">ഏല്പിക്കപ്പെട്ട തഫ്സീർ</label>
+              <input type="text" id="formTafsirDisplay" readonly style="font-family: 'Amiri', serif; font-size: 1rem; background: var(--surface-alt);" />
+            </div>
           </div>
-          <div>
-            <label class="field-label">അവതരിപ്പിച്ചത് / പണ്ഡിതൻ (Participant)</label>
-            <select id="takeawayAuthorSelect"></select>
+
+          <div class="controls-row">
+            <div>
+              <label class="field-label">കാറ്റഗറി (Category Tag) *</label>
+              <select id="formCategorySelect" onchange="toggleCounterTarget()">
+                <option value="مناسبة (മുമ്പുള്ള ആയത്തുകളുമായുള്ള ബന്ധം)">مناسبة (മുമ്പുള്ള ആയത്തുകളുമായുള്ള ബന്ധം)</option>
+                <option value="പദാർത്ഥം / ഭാഷ (Linguistic)">പദാർത്ഥം / ഭാഷ (Linguistic)</option>
+                <option value="അഹ്കാം / കർമ്മശാസ്ത്രം (Fiqh)">അഹ്കാം / കർമ്മശാസ്ത്രം (Fiqh)</option>
+                <option value="ചരിത്രപശ്ചാത്തലം (Asbab al-Nuzul)">ചരിത്രപശ്ചാത്തലം (Asbab al-Nuzul)</option>
+                <option value="തസ്കിയ / ആത്മീയം (Spiritual)">തസ്കിയ / ആത്മീയം (Spiritual)</option>
+                <option value="തഫ്സീറുകൾ തമ്മിലുള്ള വ്യത്യാസം (Comparison)">തഫ്സീറുകൾ തമ്മിലുള്ള വ്യത്യാസം (Comparison)</option>
+                <option value="കൗണ്ടർ (Counter / തിരുത്തൽ)">കൗണ്ടർ (Counter / തിരുത്തൽ)</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label">തഫ്സീർ തിരുത്തലാണോ? (Counter / رد Flag)</label>
+              <select id="formCounterFlag" onchange="toggleCounterTarget()">
+                <option value="no">സാധാരണ പോയിന്റ് (Normal)</option>
+                <option value="yes">⚔️ കൗണ്ടർ / തിരുത്തൽ (Counter Tafsir)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="counterTargetWrap" style="display: none; margin-bottom: 0.75rem; background: var(--counter-soft); border: 1px solid var(--counter-border); padding: 0.7rem; border-radius: 10px;">
+            <label class="field-label" style="color: var(--counter);">ഏത് തഫ്സീറിനെയോ പോയിന്റിനെയോ ആണ് തിരുത്തുന്നത്? (Counter Target)</label>
+            <select id="formCounterTargetSelect"></select>
+          </div>
+
+          <div style="margin-bottom: 0.75rem;">
+            <label class="field-label">വിശദാംശങ്ങൾ / പോയിന്റ് (അറബിയിലോ മലയാളത്തിലോ എഴുതുക)</label>
+            <textarea id="formPointText" dir="auto" placeholder="ഈ ആയത്തിലെ പ്രധാന പോയിന്റ്, തഫ്സീർ നിരീക്ഷണം, അല്ലെങ്കിൽ മറുപടി/തിരുത്തൽ ഇവിടെ എഴുതുക..."></textarea>
+          </div>
+
+          <button class="btn btn-primary" onclick="submitAyahPoint()">💾 പോയിന്റ് സേവ് ചെയ്യുക</button>
+        </div>
+      </div>
+
+      <!-- Filter Points in this Ayah Page -->
+      <div class="card">
+        <div class="section-heading">
+          <span>📜 ഈ ആയത്തിലെ പോയിന്റുകൾ (<span id="ayahPointsCount">0</span>)</span>
+          <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
+            <button class="chip active" id="filterAllPoints" onclick="setAyahPointFilter('all')">എല്ലാം</button>
+            <button class="chip" id="filterCounterPoints" onclick="setAyahPointFilter('counter')">⚔️ കൗണ്ടർ മാത്രം</button>
           </div>
         </div>
-
-        <div style="margin-bottom: 0.65rem;">
-          <label class="field-label">പ്രധാന പോയിന്റ് (അറബിയിലോ മലയാളത്തിലോ എഴുതുക)</label>
-          <textarea id="takeawayInput" dir="auto" placeholder="ഉദാ: സൂറത്തുൽ ഫാത്തിഹയിലെ 'اهدنا الصراط المستقيم' എന്ന പ്രാർത്ഥനയ്ക്കുള്ള ഉത്തരമാണ് 'الم ذلك الكتاب لا ريب فيه' എന്ന ആയത്ത് (مناسبة)..."></textarea>
-        </div>
-
-        <button class="btn btn-gold" onclick="addTakeaway()">➕ പോയിന്റ് ചേർക്കുക</button>
-
-        <div style="margin-top: 1.1rem;" id="ayahTakeawaysList"></div>
+        <div id="ayahPointsContainer"></div>
       </div>
     </section>
 
-    <!-- ==================== 3. KEY POINTS & REVISION BANK ==================== -->
+    <!-- ==================== 3. REVISION & COUNTER BANK ==================== -->
     <section id="view-revision" class="view">
       <div class="print-header">
-        <h2 style="font-family: 'Amiri', serif; font-size: 18pt; color: #065f46;">تفسير ഗവേഷണ സദസ്സ് — Weekly Revision Notes</h2>
-        <p style="font-size: 10pt; color: #444;">2-Year Tafsir Research Study Circle • Key Takeaways & Munasabah Bank</p>
+        <h2 style="font-family: 'Amiri', serif; font-size: 18pt; color: #065f46;">تفسير ഗവേഷണ സദസ്സ് — Revision & Counter Points</h2>
       </div>
 
       <div class="card no-print">
         <div class="section-heading">
-          <span>⭐ പ്രത്യേക പോയിന്റ്സ് & റിവിഷൻ ബാങ്ക്</span>
-          <button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Print / Save PDF</button>
+          <span>⭐ പോയിന്റ്സ് & കൗണ്ടർ ബാങ്ക്</span>
+          <button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ Print / PDF</button>
         </div>
 
         <div class="controls-row">
           <div>
-            <label class="field-label">തിരയുക (Search Text / Surah / Ayah)</label>
-            <input type="text" id="revSearchInput" dir="auto" placeholder="വാക്കുകൾ, ആയത്ത്, അല്ലെങ്കിൽ തഫ്സീർ തിരയുക..." oninput="renderRevisionBank()" />
+            <label class="field-label">തിരയുക</label>
+            <input type="text" id="revSearchInput" dir="auto" placeholder="വാക്കുകൾ, ആയത്ത്, തഫ്സീർ തിരയുക..." oninput="renderRevisionBank()" />
           </div>
           <div>
-            <label class="field-label">ടാഗ് ഫിൽട്ടർ (Category Tag)</label>
+            <label class="field-label">കാറ്റഗറി / കൗണ്ടർ ഫിൽട്ടർ</label>
             <select id="revTagFilter" onchange="renderRevisionBank()">
-              <option value="all">എല്ലാ ടാഗുകളും (All Tags)</option>
+              <option value="all">എല്ലാം (All)</option>
+              <option value="COUNTER_ONLY">⚔️ കൗണ്ടർ പോയിന്റുകൾ മാത്രം</option>
               <option value="مناسبة (മുമ്പുള്ള ആയത്തുകളുമായുള്ള ബന്ധം)">مناسبة (മുമ്പുള്ള ആയത്തുകളുമായുള്ള ബന്ധം)</option>
               <option value="പദാർത്ഥം / ഭാഷ (Linguistic)">പദാർത്ഥം / ഭാഷ (Linguistic)</option>
               <option value="അഹ്കാം / കർമ്മശാസ്ത്രം (Fiqh)">അഹ്കാം / കർമ്മശാസ്ത്രം (Fiqh)</option>
@@ -924,7 +922,7 @@
             </select>
           </div>
           <div>
-            <label class="field-label">പങ്കാളി (Participant)</label>
+            <label class="field-label">പണ്ഡിതൻ</label>
             <select id="revAuthorFilter" onchange="renderRevisionBank()">
               <option value="all">എല്ലാവരും (All 13)</option>
             </select>
@@ -935,20 +933,19 @@
       <div id="revisionBankResults"></div>
     </section>
 
-    <!-- ==================== 4. SETTINGS & 2-YEAR BACKUP ==================== -->
+    <!-- ==================== 4. SETTINGS & BACKUP ==================== -->
     <section id="view-settings" class="view">
-      <!-- Add New Weekly Portion -->
       <div class="card">
         <div class="section-heading">
-          <span>📅 പുതിയ ആഴ്ചയിലെ ഖുർആൻ ഭാഗം ചേർക്കുക (Weekly 10-Page Portion)</span>
+          <span>📅 പുതിയ ആഴ്ചയിലെ ഖുർആൻ ഭാഗം ചേർക്കുക</span>
         </div>
         <div class="controls-row">
           <div>
-            <label class="field-label">സെഷൻ / ആഴ്ചയുടെ പേര് (Title)</label>
+            <label class="field-label">സെഷൻ / ആഴ്ചയുടെ പേര്</label>
             <input type="text" id="newWeekTitle" placeholder="ഉദാ: Week 2 - പേജ് 1 മുതൽ 10 വരെ" />
           </div>
           <div>
-            <label class="field-label">തീയതികൾ (Dates)</label>
+            <label class="field-label">തീയതികൾ</label>
             <input type="text" id="newWeekDates" placeholder="ഉദാ: 29, 30, 31" />
           </div>
         </div>
@@ -965,109 +962,101 @@
         <div class="controls-row">
           <div>
             <label class="field-label">Day 1 ആയത്തുകൾ (കോമ ഇട്ട് നൽകുക)</label>
-            <input type="text" id="newWeekDay1" dir="auto" placeholder="البقرة : ٤, البقرة : ٥, البقرة : ٦" />
+            <input type="text" id="newWeekDay1" dir="auto" placeholder="البقرة : ٤, البقرة : ٥" />
           </div>
           <div>
             <label class="field-label">Day 2 ആയത്തുകൾ</label>
-            <input type="text" id="newWeekDay2" dir="auto" placeholder="البقرة : ٧, البقرة : ٨" />
+            <input type="text" id="newWeekDay2" dir="auto" placeholder="البقرة : ٦, البقرة : ٧" />
           </div>
           <div>
             <label class="field-label">Day 3 ആയത്തുകൾ</label>
-            <input type="text" id="newWeekDay3" dir="auto" placeholder="البقرة : ٩, البقرة : ١٠" />
+            <input type="text" id="newWeekDay3" dir="auto" placeholder="البقرة : ٨, البقرة : ٩" />
           </div>
         </div>
         <button class="btn btn-primary" onclick="addNewWeek()">➕ പുതിയ ആഴ്ച ചേർക്കുക</button>
       </div>
 
-      <!-- Manage 13 Participants & Tafsirs -->
       <div class="card">
         <div class="section-heading">
-          <span>👥 13 പണ്ഡിതന്മാരും തഫ്സീറുകളും എഡിറ്റ് ചെയ്യുക</span>
+          <span>🔑 13 പണ്ഡിതന്മാർ, തഫ്സീറുകൾ & Passkeys</span>
         </div>
         <div id="settingsParticipantsList"></div>
       </div>
 
-      <!-- Database & 2-Year Backup -->
       <div class="card">
         <div class="section-heading">
-          <span>☁️ Firebase Realtime Database & 2-Year JSON Backup</span>
+          <span>☁️ Firebase Realtime Database & JSON Backup</span>
         </div>
-        <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 0.85rem;">
-          എല്ലാ വിവരങ്ങളും നിങ്ങളുടെ ഫോണിൽ (Offline Storage) സുരക്ഷിതമായി സേവ് ആകുന്നുണ്ട്. ഒന്നിലധികം പേർക്ക് ഒരേസമയം ഉപയോഗിക്കാൻ Firebase Config നൽകുക.
-        </p>
         <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
-          <button class="btn btn-primary" onclick="openFirebaseModal()">🔥 Firebase Config സജ്ജമാക്കുക</button>
-          <button class="btn btn-gold" onclick="exportBackupJSON()">⬇️ Export JSON ബാക്കപ്പ്</button>
+          <button class="btn btn-primary" onclick="openFirebaseModal()">🔥 Firebase Config</button>
+          <button class="btn btn-gold" onclick="exportBackupJSON()">⬇️ Export JSON</button>
           <label class="btn btn-outline" style="cursor: pointer;">
-            ⬆️ Import JSON ബാക്കപ്പ്
+            ⬆️ Import JSON
             <input type="file" accept=".json" style="display: none;" onchange="importBackupJSON(event)" />
           </label>
-          <button class="btn btn-danger" onclick="confirmResetAll()">🗑️ ഡാറ്റ റീസെറ്റ് ചെയ്യുക</button>
+          <button class="btn btn-danger" onclick="confirmResetAll()">🗑️ Reset Data</button>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Mobile Bottom Navigation -->
   <nav class="bottom-nav">
     <button class="b-tab active" data-view="dashboard" onclick="switchView('dashboard')">
-      <span class="b-icon">📊</span>
-      <span>ഈ ആഴ്ച</span>
+      <span class="b-icon">📊</span><span>ഈ ആഴ്ച</span>
     </button>
     <button class="b-tab" data-view="discussion" onclick="switchView('discussion')">
-      <span class="b-icon">📖</span>
-      <span>വിശകലനം</span>
+      <span class="b-icon">📖</span><span>ആയത്ത് പേജ്</span>
     </button>
     <button class="b-tab" data-view="revision" onclick="switchView('revision')">
-      <span class="b-icon">⭐</span>
-      <span>പോയിന്റ്സ്</span>
+      <span class="b-icon">⭐</span><span>പോയിന്റ്സ്</span>
     </button>
     <button class="b-tab" data-view="settings" onclick="switchView('settings')">
-      <span class="b-icon">⚙️</span>
-      <span>ക്രമീകരണം</span>
+      <span class="b-icon">⚙️</span><span>ക്രമീകരണം</span>
     </button>
   </nav>
 
-  <!-- Firebase Config Modal -->
-  <div class="modal-backdrop" id="firebaseModal">
+  <!-- Passkey Unlock Modal -->
+  <div class="modal-backdrop" id="passkeyModal">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>🔥 Firebase Realtime Database Config</h3>
+        <h3>🔑 Passkey Login / Switch User</h3>
         <button class="btn btn-outline btn-sm" onclick="closeAllModals()">✕</button>
       </div>
-      <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.6rem;">
-        നിങ്ങളുടെ Firebase പ്രൊജക്റ്റിലെ <code>firebaseConfig</code> ഒബ്ജക്റ്റ് (JSON അല്ലെങ്കിൽ JS format-ൽ) താഴെ പേസ്റ്റ് ചെയ്യുക (`asia-southeast1` databaseURL പിന്തുണയ്ക്കുന്നു):
+      <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+        നിങ്ങളുടെ പേര് തിരഞ്ഞെടുത്ത് Passkey നൽകുക (ഡിഫോൾട്ട് Passkey: <code>101</code> മുതൽ <code>113</code> വരെ; സെറ്റിംഗ്സിൽ മാറ്റാം).
       </p>
-      <textarea id="firebaseConfigInput" style="font-family: monospace; font-size: 0.8rem; min-height: 150px;" placeholder='{
-  "apiKey": "AIzaSy...",
-  "authDomain": "your-app.firebaseapp.com",
-  "databaseURL": "https://your-app-default-rtdb.asia-southeast1.firebasedatabase.app",
-  "projectId": "your-app",
-  "storageBucket": "your-app.appspot.com",
-  "messagingSenderId": "123456789",
-  "appId": "1:123456789:web:abcdef"
-}'></textarea>
-      <div style="display: flex; gap: 0.5rem; margin-top: 0.8rem; justify-content: flex-end;">
-        <button class="btn btn-danger btn-sm" onclick="clearFirebaseConfig()">Disconnect</button>
-        <button class="btn btn-primary" onclick="saveFirebaseConfig()">Save & Connect</button>
+      <div style="margin-bottom: 0.7rem;">
+        <label class="field-label">പണ്ഡിതൻ / അംഗം</label>
+        <select id="passkeyUserSelect"></select>
+      </div>
+      <div style="margin-bottom: 0.85rem;">
+        <label class="field-label">Passkey</label>
+        <input type="password" id="passkeyCodeInput" placeholder="Passkey നൽകുക..." onkeydown="if(event.key==='Enter') verifyPasskey()" />
+      </div>
+      <div style="display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
+        <button class="btn btn-danger btn-sm" onclick="lockPasskey()">🔒 Lock</button>
+        <div style="display: flex; gap: 0.45rem;">
+          <button class="btn btn-outline btn-sm" onclick="closeAllModals()">റദ്ദാക്കുക</button>
+          <button class="btn btn-primary btn-sm" onclick="verifyPasskey()">🔓 Unlock</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Edit Participant Modal -->
+  <!-- Edit Participant & Passkey Modal -->
   <div class="modal-backdrop" id="editParticipantModal">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>✏️ പണ്ഡിതന്റെ വിവരങ്ങൾ തിരുത്തുക</h3>
+        <h3>✏️ വിവരങ്ങളും Passkey-യും തിരുത്തുക</h3>
         <button class="btn btn-outline btn-sm" onclick="closeAllModals()">✕</button>
       </div>
       <input type="hidden" id="editPId" />
-      <div style="margin-bottom: 0.7rem;">
-        <label class="field-label">പേര് (Arabic / Malayalam)</label>
+      <div style="margin-bottom: 0.65rem;">
+        <label class="field-label">പേര്</label>
         <input type="text" id="editPName" dir="auto" />
       </div>
-      <div style="margin-bottom: 0.7rem;">
+      <div style="margin-bottom: 0.65rem;">
         <label class="field-label">വിഭാഗം (Role)</label>
         <select id="editPRole">
           <option value="student">طلاب ماجستير</option>
@@ -1075,9 +1064,13 @@
           <option value="faculty">أساتذة</option>
         </select>
       </div>
-      <div style="margin-bottom: 0.85rem;">
-        <label class="field-label">ഏല്പിക്കപ്പെട്ട തഫ്സീറുകൾ (Assigned Tafsirs)</label>
+      <div style="margin-bottom: 0.65rem;">
+        <label class="field-label">ഏല്പിക്കപ്പെട്ട തഫ്സീറുകൾ</label>
         <textarea id="editPTafsir" dir="auto"></textarea>
+      </div>
+      <div style="margin-bottom: 0.85rem;">
+        <label class="field-label">Passkey</label>
+        <input type="text" id="editPPasskey" />
       </div>
       <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
         <button class="btn btn-outline" onclick="closeAllModals()">റദ്ദാക്കുക</button>
@@ -1086,45 +1079,53 @@
     </div>
   </div>
 
-  <!-- Confirmation Modal -->
+  <!-- Firebase Modal -->
+  <div class="modal-backdrop" id="firebaseModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>🔥 Firebase Realtime Database Config</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeAllModals()">✕</button>
+      </div>
+      <textarea id="firebaseConfigInput" style="font-family: monospace; font-size: 0.8rem; min-height: 150px;" placeholder='{"apiKey": "...", "databaseURL": "https://...asia-southeast1.firebasedatabase.app", ...}'></textarea>
+      <div style="display: flex; gap: 0.5rem; margin-top: 0.8rem; justify-content: flex-end;">
+        <button class="btn btn-danger btn-sm" onclick="clearFirebaseConfig()">Disconnect</button>
+        <button class="btn btn-primary" onclick="saveFirebaseConfig()">Save & Connect</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
   <div class="modal-backdrop" id="confirmModal">
     <div class="modal-box" style="max-width: 400px;">
       <div class="modal-head">
-        <h3>⚠️ ഉറപ്പുവരുത്തുക (Confirm)</h3>
+        <h3>⚠️ ഉറപ്പുവരുത്തുക</h3>
         <button class="btn btn-outline btn-sm" onclick="closeAllModals()">✕</button>
       </div>
       <p id="confirmMessage" style="font-size: 0.92rem; margin-bottom: 1rem;"></p>
       <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
-        <button class="btn btn-outline" onclick="closeAllModals()">വേണ്ട (Cancel)</button>
+        <button class="btn btn-outline" onclick="closeAllModals()">വേണ്ട</button>
         <button class="btn btn-danger" id="confirmYesBtn">അതെ, തുടരുക</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div class="toast" id="toast">സേവ് ചെയ്തു!</div>
 
   <script>
-    // ==================== DEFAULT PRE-LOADED DATA ====================
     const DEFAULT_PARTICIPANTS = [
-      // Group 1: طلاب ماجستير (8 Researchers)
-      { id: "p1", name: "نواس أزهري", role: "student", tafsir: "في ظلال القرآن, تفسير المنير، أهم أجزاء من تفهيم القرآن" },
-      { id: "p2", name: "محمد شكير", role: "student", tafsir: "تفسير القرآن العظيم" },
-      { id: "p3", name: "سواد", role: "student", tafsir: "صفوة التفاسير ، تفهيم القرآن" },
-      { id: "p4", name: "شياس", role: "student", tafsir: "روح المعاني، بودنم" },
-      { id: "p5", name: "فدان", role: "student", tafsir: "التفسير الكبير" },
-      { id: "p6", name: "نشاط", role: "student", tafsir: "أضواء البيان" },
-      { id: "p7", name: "توفيق", role: "student", tafsir: "تفسير بغوي" },
-      { id: "p8", name: "عبد الله", role: "student", tafsir: "محاسن التأويل" },
-
-      // Group 2: ضيف (Guest)
-      { id: "p9", name: "منيب صاحب", role: "guest", tafsir: "تفسير المنار" },
-
-      // Group 3: أساتذة (Faculty / Mentors)
-      { id: "p10", name: "أستاذ عبد البارئ", role: "faculty", tafsir: "تفسير الطبري" },
-      { id: "p11", name: "أستاذ حبيب مسعود", role: "faculty", tafsir: "تفسير القرطبي، تفسير الخازن" },
-      { id: "p12", name: "أستاذ عبد النصير", role: "faculty", tafsir: "تفسير القرطبي" },
-      { id: "p13", name: "أستاذ عبد الرحمٰن بوتمل", role: "faculty", tafsir: "التحرير والتنوير" }
+      { id: "p1", name: "نواس أزهري", role: "student", tafsir: "في ظلال القرآن, تفسير المنير، أهم أجزاء من تفهيم القرآن", passkey: "101" },
+      { id: "p2", name: "محمد شكير", role: "student", tafsir: "تفسير القرآن العظيم", passkey: "102" },
+      { id: "p3", name: "سواد", role: "student", tafsir: "صفوة التفاسير ، تفهيم القرآن", passkey: "103" },
+      { id: "p4", name: "شياس", role: "student", tafsir: "روح المعاني، بودنم", passkey: "104" },
+      { id: "p5", name: "فدان", role: "student", tafsir: "التفسير الكبير", passkey: "105" },
+      { id: "p6", name: "نشاط", role: "student", tafsir: "أضواء البيان", passkey: "106" },
+      { id: "p7", name: "توفيق", role: "student", tafsir: "تفسير بغوي", passkey: "107" },
+      { id: "p8", name: "عبد الله", role: "student", tafsir: "محاسن التأويل", passkey: "108" },
+      { id: "p9", name: "منيب صاحب", role: "guest", tafsir: "تفسير المنار", passkey: "109" },
+      { id: "p10", name: "أستاذ عبد البارئ", role: "faculty", tafsir: "تفسير الطبري", passkey: "110" },
+      { id: "p11", name: "أستاذ حبيب مسعود", role: "faculty", tafsir: "تفسير القرطبي، تفسير الخازن", passkey: "111" },
+      { id: "p12", name: "أستاذ عبد النصير", role: "faculty", tafsir: "تفسير القرطبي", passkey: "112" },
+      { id: "p13", name: "أستاذ عبد الرحمٰن بوتمل", role: "faculty", tafsir: "التحرير والتنوير", passkey: "113" }
     ];
 
     const DEFAULT_WEEKS = [
@@ -1135,57 +1136,54 @@
         passageAr: "سورة البقرة : ١ - ٣",
         passageMl: "സൂറത്തുൽ ബഖറ : 1 - 3",
         days: {
-          "1": { label: "Day 1 • ആമുഖം & ആയത്ത് 1", ayahs: ["البقرة : ١"] },
+          "1": { label: "Day 1 • ആയത്ത് 1", ayahs: ["البقرة : ١"] },
           "2": { label: "Day 2 • ആയത്ത് 2", ayahs: ["البقرة : ٢"] },
           "3": { label: "Day 3 • ആയത്ത് 3", ayahs: ["البقرة : ٣"] }
         }
       }
     ];
 
-    const STORAGE_KEY = "tafsir_study_circle_v1";
+    const STORAGE_KEY = "tafsir_ayah_pages_v2";
     const FB_CONFIG_KEY = "tafsir_study_circle_fb_config";
 
     let appState = {
       activeWeekId: "w1",
       participants: JSON.parse(JSON.stringify(DEFAULT_PARTICIPANTS)),
       weeks: JSON.parse(JSON.stringify(DEFAULT_WEEKS)),
-      prepStatus: {},     // { "w1_p1": true }
-      notes: {},          // { "w1_البقرة : ١_p1": "text" }
-      takeaways: []       // [{ id, weekId, day, ayah, tag, authorId, text, timestamp }]
+      prepStatus: {},
+      points: [] // { id, weekId, day, ayah, authorId, authorName, authorRole, authorTafsir, category, isCounter, counterTargetId, text, createdAt }
     };
 
-    let currentRoleFilter = "all";
+    let unlockedUserId = null;
+    let ayahPointFilter = "all";
     let dbRef = null;
     let isRemoteUpdating = false;
 
-    // ==================== INITIALIZATION ====================
     function initApp() {
-      // Theme
       if (localStorage.getItem("tafsir_dark_mode") === "1") {
         document.body.classList.add("dark");
         document.getElementById("themeBtn").textContent = "☀️";
       }
 
-      // Load local state
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
           appState = { ...appState, ...parsed };
-        } catch (e) {
-          console.error("Local storage parse error", e);
-        }
+          // Ensure passkeys exist even on older data
+          appState.participants.forEach((p, idx) => {
+            if (!p.passkey) p.passkey = String(101 + idx);
+          });
+        } catch (e) { console.error(e); }
       }
 
-      // Android Back Button Modal Support
       window.addEventListener("popstate", () => {
         const openModal = document.querySelector(".modal-backdrop.open");
-        if (openModal) {
-          openModal.classList.remove("open");
-        }
+        if (openModal) openModal.classList.remove("open");
       });
 
       populateSelectors();
+      updatePasskeyUI();
       renderAll();
       initFirebaseFromStorage();
     }
@@ -1193,7 +1191,7 @@
     function saveState(skipCloud = false) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       if (!skipCloud && dbRef && !isRemoteUpdating) {
-        dbRef.set(appState).catch(err => console.error("Firebase sync error:", err));
+        dbRef.set(appState).catch(err => console.error(err));
       }
     }
 
@@ -1204,7 +1202,6 @@
       setTimeout(() => t.classList.remove("show"), 2200);
     }
 
-    // ==================== THEME & NAVIGATION ====================
     function toggleTheme() {
       const isDark = document.body.classList.toggle("dark");
       localStorage.setItem("tafsir_dark_mode", isDark ? "1" : "0");
@@ -1214,17 +1211,14 @@
     function switchView(viewName) {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.getElementById("view-" + viewName).classList.add("active");
-
       document.querySelectorAll(".nav-tab, .b-tab").forEach(btn => {
         btn.classList.toggle("active", btn.getAttribute("data-view") === viewName);
       });
-
       if (viewName === "revision") renderRevisionBank();
       if (viewName === "settings") renderSettingsParticipants();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // ==================== SELECTORS & HELPERS ====================
     function getRoleLabel(role) {
       if (role === "student") return "طلاب ماجستير";
       if (role === "guest") return "ضيف";
@@ -1237,6 +1231,81 @@
       return "role-faculty";
     }
 
+    // ==================== PASSKEY SYSTEM ====================
+    function openPasskeyModal() {
+      const sel = document.getElementById("passkeyUserSelect");
+      sel.innerHTML = appState.participants.map(p =>
+        `<option value="${p.id}">${p.name} (${getRoleLabel(p.role)})</option>`
+      ).join("");
+      if (unlockedUserId) sel.value = unlockedUserId;
+      document.getElementById("passkeyCodeInput").value = "";
+      openModal("passkeyModal");
+      setTimeout(() => document.getElementById("passkeyCodeInput").focus(), 100);
+    }
+
+    function verifyPasskey() {
+      const userId = document.getElementById("passkeyUserSelect").value;
+      const code = document.getElementById("passkeyCodeInput").value.trim();
+      const user = appState.participants.find(p => p.id === userId);
+      if (!user) return;
+
+      if (code === String(user.passkey)) {
+        unlockedUserId = user.id;
+        closeAllModals();
+        updatePasskeyUI();
+        renderAyahPage();
+        showToast(`🔓 ${user.name} അൺലോക്ക് ചെയ്തു!`);
+      } else {
+        showToast("❌ തെറ്റായ Passkey!");
+      }
+    }
+
+    function lockPasskey() {
+      unlockedUserId = null;
+      closeAllModals();
+      updatePasskeyUI();
+      renderAyahPage();
+      showToast("🔒 Passkey ലോക്ക് ചെയ്തു");
+    }
+
+    function updatePasskeyUI() {
+      const btn = document.getElementById("passkeyHeaderBtn");
+      const label = document.getElementById("passkeyStatusLabel");
+      const bar = document.getElementById("writerStatusBar");
+      const lockedNotice = document.getElementById("lockedNotice");
+      const formFields = document.getElementById("writerFormFields");
+
+      const user = appState.participants.find(p => p.id === unlockedUserId);
+
+      if (user) {
+        btn.classList.add("unlocked");
+        label.textContent = user.name;
+        bar.innerHTML = `
+          <div class="writer-info">
+            🔓 സജീവമായി എഴുതുന്നത്: <span class="writer-name-ar">${escapeHtml(user.name)}</span>
+            <span class="role-badge ${getRoleClass(user.role)}" style="margin-left: 0.35rem;">${getRoleLabel(user.role)}</span>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="openPasskeyModal()">🔄 മാറ്റുക / Lock</button>
+        `;
+        lockedNotice.style.display = "none";
+        formFields.style.display = "block";
+        document.getElementById("formAuthorDisplay").value = user.name;
+        document.getElementById("formTafsirDisplay").value = user.tafsir;
+      } else {
+        btn.classList.remove("unlocked");
+        label.textContent = "Passkey Lock";
+        bar.innerHTML = `
+          <div class="writer-info">
+            🔒 നിലവിൽ <strong>Read-Only</strong> മോഡിലാണ്. പോയിന്റ് ചേർക്കാൻ നിങ്ങളുടെ Passkey നൽകുക.
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="openPasskeyModal()">🔑 Passkey നൽകുക</button>
+        `;
+        lockedNotice.style.display = "block";
+        formFields.style.display = "none";
+      }
+    }
+
+    // ==================== SELECTORS & NAVIGATION ====================
     function populateSelectors() {
       const weekSel = document.getElementById("discWeekSelect");
       weekSel.innerHTML = appState.weeks.map(w =>
@@ -1244,36 +1313,28 @@
       ).join("");
       weekSel.value = appState.activeWeekId || appState.weeks[0].id;
 
-      const authorSel = document.getElementById("takeawayAuthorSelect");
       const revAuthorSel = document.getElementById("revAuthorFilter");
-      const optionsHtml = appState.participants.map(p =>
-        `<option value="${p.id}">${p.name} (${getRoleLabel(p.role)})</option>`
-      ).join("");
-
-      authorSel.innerHTML = `<option value="joint">സംയുക്ത ചർച്ച (Joint Discussion)</option>` + optionsHtml;
-      revAuthorSel.innerHTML = `<option value="all">എല്ലാവരും (All 13)</option><option value="joint">സംയുക്ത ചർച്ച (Joint)</option>` + optionsHtml;
+      revAuthorSel.innerHTML = `<option value="all">എല്ലാവരും (All 13)</option>` +
+        appState.participants.map(p => `<option value="${p.id}">${p.name}</option>`).join("");
 
       onWeekChange(false);
     }
 
     function onWeekChange(shouldRender = true) {
-      const weekId = document.getElementById("discWeekSelect").value;
-      appState.activeWeekId = weekId;
+      appState.activeWeekId = document.getElementById("discWeekSelect").value;
       saveState();
       onDayChange(shouldRender);
       renderDashboard();
     }
 
     function onDayChange(shouldRender = true) {
-      const weekId = document.getElementById("discWeekSelect").value;
+      const week = appState.weeks.find(w => w.id === appState.activeWeekId) || appState.weeks[0];
       const day = document.getElementById("discDaySelect").value;
-      const week = appState.weeks.find(w => w.id === weekId) || appState.weeks[0];
       const ayahs = (week.days[day] && week.days[day].ayahs) || ["البقرة : ١"];
 
       const ayahSel = document.getElementById("discAyahSelect");
-      ayahSel.innerHTML = ayahs.map(a => `<option value="${a}">${a}</option>`).join("");
-
-      if (shouldRender) renderDiscussion();
+      ayahSel.innerHTML = ayahs.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join("");
+      if (shouldRender) renderAyahPage();
     }
 
     function jumpToDay(dayNum) {
@@ -1282,7 +1343,18 @@
       onDayChange(true);
     }
 
-    // ==================== 1. DASHBOARD RENDER ====================
+    function stepAyah(delta) {
+      const ayahSel = document.getElementById("discAyahSelect");
+      const nextIdx = ayahSel.selectedIndex + delta;
+      if (nextIdx >= 0 && nextIdx < ayahSel.options.length) {
+        ayahSel.selectedIndex = nextIdx;
+        renderAyahPage();
+      } else {
+        showToast("ഈ ദിവസത്തെ ആയത്ത് ലിസ്റ്റിന്റെ അവസാനമാണിത്");
+      }
+    }
+
+    // ==================== DASHBOARD ====================
     function renderDashboard() {
       const week = appState.weeks.find(w => w.id === appState.activeWeekId) || appState.weeks[0];
       document.getElementById("dashDatesBadge").textContent = `Dates: ${week.dates}`;
@@ -1290,51 +1362,41 @@
       document.getElementById("dashPassageAr").textContent = week.passageAr;
       document.getElementById("dashPassageMl").textContent = week.passageMl;
 
-      // 3-Day Grid
-      const daysGrid = document.getElementById("dashDaysGrid");
-      daysGrid.innerHTML = ["1", "2", "3"].map(d => {
+      document.getElementById("dashDaysGrid").innerHTML = ["1", "2", "3"].map(d => {
         const dayObj = week.days[d] || { label: `Day ${d}`, ayahs: [] };
         return `
           <div class="day-card" onclick="jumpToDay(${d})">
-            <div class="day-card-top">
-              <span>DAY ${d}</span>
-              <span>തുറക്കുക →</span>
-            </div>
-            <div class="day-card-ar">${dayObj.ayahs.join(" ، ") || "-"}</div>
-            <div class="day-card-sub">${dayObj.label}</div>
+            <div class="day-card-top"><span>DAY ${d}</span><span>തുറക്കുക →</span></div>
+            <div class="day-card-ar">${dayObj.ayahs.join(" ، ")}</div>
+            <div style="font-size: 0.78rem; color: var(--text-muted);">${dayObj.label}</div>
           </div>
         `;
       }).join("");
 
-      // Students Prep Checklist
       const students = appState.participants.filter(p => p.role === "student");
       let readyCount = 0;
-
-      const prepHtml = students.map(s => {
+      document.getElementById("studentPrepList").innerHTML = students.map(s => {
         const key = `${week.id}_${s.id}`;
-        const isReady = !!appState.prepStatus[key];
-        if (isReady) readyCount++;
+        const ready = !!appState.prepStatus[key];
+        if (ready) readyCount++;
         return `
-          <div class="prep-item ${isReady ? "ready" : ""}" onclick="togglePrep('${week.id}', '${s.id}')">
-            <div class="prep-info">
+          <div class="prep-item ${ready ? "ready" : ""}" onclick="togglePrep('${week.id}', '${s.id}')">
+            <div>
               <div class="prep-name">${s.name}</div>
               <div class="prep-tafsir">${s.tafsir}</div>
             </div>
-            <span class="ready-pill">${isReady ? "✓ തയ്യാറായി" : "تجهيز"}</span>
+            <span class="ready-pill">${ready ? "✓ തയ്യാറായി" : "تجهيز"}</span>
           </div>
         `;
       }).join("");
 
-      document.getElementById("studentPrepList").innerHTML = prepHtml;
       document.getElementById("prepCountLabel").textContent = `${readyCount} / ${students.length} Ready`;
-      const pct = students.length ? Math.round((readyCount / students.length) * 100) : 0;
-      document.getElementById("prepProgressBar").style.width = pct + "%";
+      document.getElementById("prepProgressBar").style.width = (students.length ? Math.round((readyCount / students.length) * 100) : 0) + "%";
 
-      // Guest & Faculty Quick List
       const mentors = appState.participants.filter(p => p.role !== "student");
       document.getElementById("mentorQuickList").innerHTML = mentors.map(m => `
         <div class="prep-item" style="cursor: default;">
-          <div class="prep-info">
+          <div>
             <div class="prep-name">${m.name}</div>
             <div class="prep-tafsir">${m.tafsir}</div>
           </div>
@@ -1343,183 +1405,195 @@
       `).join("");
     }
 
-    function togglePrep(weekId, participantId) {
-      const key = `${weekId}_${participantId}`;
+    function togglePrep(weekId, pId) {
+      const key = `${weekId}_${pId}`;
       appState.prepStatus[key] = !appState.prepStatus[key];
       saveState();
       renderDashboard();
-      showToast(appState.prepStatus[key] ? "തയ്യാറായി എന്ന് രേഖപ്പെടുത്തി ✓" : "സ്റ്റാറ്റസ് മാറ്റി");
     }
 
-    // ==================== 2. AYAH DISCUSSION RENDER ====================
-    function setRoleFilter(role) {
-      currentRoleFilter = role;
-      document.querySelectorAll("#roleFilterChips .chip").forEach(c => {
-        c.classList.toggle("active", c.getAttribute("data-role") === role);
-      });
-      renderDiscussion();
+    // ==================== DEDICATED AYAH PAGE & COUNTER ====================
+    function toggleCounterTarget() {
+      const catVal = document.getElementById("formCategorySelect").value;
+      const flagVal = document.getElementById("formCounterFlag").value;
+      if (catVal.startsWith("കൗണ്ടർ")) {
+        document.getElementById("formCounterFlag").value = "yes";
+      }
+      const isCounter = flagVal === "yes" || catVal.startsWith("കൗണ്ടർ");
+      document.getElementById("counterTargetWrap").style.display = isCounter ? "block" : "none";
+      populateCounterTargets();
     }
 
-    function renderDiscussion() {
+    function populateCounterTargets() {
       const weekId = document.getElementById("discWeekSelect").value;
       const ayah = document.getElementById("discAyahSelect").value;
-      const container = document.getElementById("participantsDiscussionList");
-
-      const filtered = appState.participants.filter(p =>
-        currentRoleFilter === "all" || p.role === currentRoleFilter
-      );
-
-      container.innerHTML = filtered.map((p, idx) => {
-        const noteKey = `${weekId}_${ayah}_${p.id}`;
-        const val = appState.notes[noteKey] || "";
-        return `
-          <div class="researcher-card">
-            <div class="r-header">
-              <div class="r-name">${p.name}</div>
-              <span class="role-badge ${getRoleClass(p.role)}">${getRoleLabel(p.role)}</span>
-            </div>
-            <div class="r-tafsir-box">📚 ${p.tafsir}</div>
-            <textarea id="note_${p.id}" dir="auto" placeholder="${p.name} — ഈ ആയത്തിലെ തഫ്സീർ വിശകലനം ഇവിടെ രേഖപ്പെടുത്തുക..." oninput="autoSaveNote('${weekId}', '${ayah}', '${p.id}')">${escapeHtml(val)}</textarea>
-            <div class="note-actions">
-              <span class="saved-hint" id="hint_${p.id}">${val ? "✓ സേവ് ചെയ്തിട്ടുണ്ട്" : ""}</span>
-              <button class="btn btn-primary btn-sm" onclick="manualSaveNote('${weekId}', '${ayah}', '${p.id}')">💾 സേവ്</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      renderAyahTakeaways();
+      const existing = appState.points.filter(pt => pt.weekId === weekId && pt.ayah === ayah);
+      const sel = document.getElementById("formCounterTargetSelect");
+      if (!existing.length) {
+        sel.innerHTML = `<option value="">ഈ ആയത്തിലെ പൊതുവായ തഫ്സീർ അഭിപ്രായത്തിനെതിരെ</option>`;
+      } else {
+        sel.innerHTML = `<option value="">പൊതുവായ തഫ്സീർ അഭിപ്രായത്തിനെതിരെ</option>` +
+          existing.map(pt => `<option value="${pt.id}">${escapeHtml(pt.authorName)} — ${escapeHtml(pt.text.slice(0, 45))}...</option>`).join("");
+      }
     }
 
-    let saveTimers = {};
-    function autoSaveNote(weekId, ayah, pId) {
-      clearTimeout(saveTimers[pId]);
-      const hint = document.getElementById("hint_" + pId);
-      if (hint) hint.textContent = "സേവ് ചെയ്യുന്നു...";
-      saveTimers[pId] = setTimeout(() => {
-        manualSaveNote(weekId, ayah, pId, false);
-      }, 600);
-    }
-
-    function manualSaveNote(weekId, ayah, pId, notify = true) {
-      const el = document.getElementById("note_" + pId);
-      if (!el) return;
-      const key = `${weekId}_${ayah}_${pId}`;
-      appState.notes[key] = el.value;
-      saveState();
-      const hint = document.getElementById("hint_" + pId);
-      if (hint) hint.textContent = el.value.trim() ? "✓ സേവ് ചെയ്തിട്ടുണ്ട്" : "";
-      if (notify) showToast("വിശകലനം സേവ് ചെയ്തു!");
-    }
-
-    function addTakeaway() {
-      const weekId = document.getElementById("discWeekSelect").value;
-      const day = document.getElementById("discDaySelect").value;
-      const ayah = document.getElementById("discAyahSelect").value;
-      const tag = document.getElementById("takeawayTagSelect").value;
-      const authorId = document.getElementById("takeawayAuthorSelect").value;
-      const text = document.getElementById("takeawayInput").value.trim();
-
-      if (!text) {
-        showToast("ദയവായി പോയിന്റ് എഴുതുക!");
+    function submitAyahPoint() {
+      const user = appState.participants.find(p => p.id === unlockedUserId);
+      if (!user) {
+        showToast("ആദ്യം നിങ്ങളുടെ Passkey നൽകി അൺലോക്ക് ചെയ്യുക!");
+        openPasskeyModal();
         return;
       }
 
-      appState.takeaways.unshift({
-        id: "tk_" + Date.now(),
+      const text = document.getElementById("formPointText").value.trim();
+      if (!text) {
+        showToast("ദയവായി പോയിന്റ് / വിശകലനം എഴുതുക!");
+        return;
+      }
+
+      const weekId = document.getElementById("discWeekSelect").value;
+      const day = document.getElementById("discDaySelect").value;
+      const ayah = document.getElementById("discAyahSelect").value;
+      const category = document.getElementById("formCategorySelect").value;
+      const isCounter = document.getElementById("formCounterFlag").value === "yes" || category.startsWith("കൗണ്ടർ");
+      const counterTargetId = isCounter ? document.getElementById("formCounterTargetSelect").value : "";
+
+      appState.points.unshift({
+        id: "pt_" + Date.now(),
         weekId,
         day,
         ayah,
-        tag,
-        authorId,
+        authorId: user.id,
+        authorName: user.name,
+        authorRole: user.role,
+        authorTafsir: user.tafsir,
+        category,
+        isCounter,
+        counterTargetId,
         text,
         createdAt: new Date().toLocaleDateString("ml-IN")
       });
 
-      document.getElementById("takeawayInput").value = "";
+      document.getElementById("formPointText").value = "";
+      document.getElementById("formCounterFlag").value = "no";
+      toggleCounterTarget();
       saveState();
-      renderAyahTakeaways();
-      showToast("പ്രത്യേക പോയിന്റ് ചേർത്തു! ⭐");
+      renderAyahPage();
+      showToast(isCounter ? "⚔️ കൗണ്ടർ പോയിന്റ് ചേർത്തു!" : "✓ പോയിന്റ് സേവ് ചെയ്തു!");
     }
 
-    function deleteTakeaway(id) {
-      openConfirm("ഈ പോയിന്റ് ഡിലീറ്റ് ചെയ്യണമെന്ന് ഉറപ്പാണോ?", () => {
-        appState.takeaways = appState.takeaways.filter(t => t.id !== id);
-        saveState();
-        renderAyahTakeaways();
-        renderRevisionBank();
-        showToast("പോയിന്റ് നീക്കം ചെയ്തു");
-      });
+    function setAyahPointFilter(mode) {
+      ayahPointFilter = mode;
+      document.getElementById("filterAllPoints").classList.toggle("active", mode === "all");
+      document.getElementById("filterCounterPoints").classList.toggle("active", mode === "counter");
+      renderAyahPage();
     }
 
-    function renderAyahTakeaways() {
+    function renderAyahPage() {
       const weekId = document.getElementById("discWeekSelect").value;
       const ayah = document.getElementById("discAyahSelect").value;
-      const list = appState.takeaways.filter(t => t.weekId === weekId && t.ayah === ayah);
-      const box = document.getElementById("ayahTakeawaysList");
+      document.getElementById("ayahPageHeading").textContent = ayah;
+      populateCounterTargets();
+
+      let list = appState.points.filter(pt => pt.weekId === weekId && pt.ayah === ayah);
+      if (ayahPointFilter === "counter") {
+        list = list.filter(pt => pt.isCounter);
+      }
+
+      document.getElementById("ayahPointsCount").textContent = list.length;
+      const container = document.getElementById("ayahPointsContainer");
 
       if (!list.length) {
-        box.innerHTML = `<p style="font-size: 0.84rem; color: var(--text-muted); text-align: center; padding: 0.6rem;">ഈ ആയത്തിൽ ഇതുവരെ പ്രത്യേക പോയിന്റുകൾ ചേർത്തിട്ടില്ല.</p>`;
+        container.innerHTML = `<p style="text-align: center; color: var(--text-muted); padding: 1rem; font-size: 0.88rem;">ഈ ആയത്ത് പേജിൽ ഇതുവരെ പോയിന്റുകൾ ചേർത്തിട്ടില്ല.</p>`;
         return;
       }
 
-      box.innerHTML = list.map(t => renderTakeawayCard(t, true)).join("");
+      container.innerHTML = list.map(pt => renderPointCard(pt)).join("");
     }
 
-    function renderTakeawayCard(t, showDelete = false) {
-      const author = t.authorId === "joint"
-        ? "സംയുക്ത ചർച്ച (Joint)"
-        : (appState.participants.find(p => p.id === t.authorId)?.name || "പണ്ഡിതൻ");
-      const week = appState.weeks.find(w => w.id === t.weekId);
+    function renderPointCard(pt) {
+      // Refresh author name/tafsir if edited in settings
+      const liveAuthor = appState.participants.find(p => p.id === pt.authorId);
+      const authorName = liveAuthor ? liveAuthor.name : pt.authorName;
+      const authorTafsir = liveAuthor ? liveAuthor.tafsir : pt.authorTafsir;
+      const authorRole = liveAuthor ? liveAuthor.role : pt.authorRole;
+
+      let counterRefHtml = "";
+      if (pt.isCounter) {
+        const target = appState.points.find(x => x.id === pt.counterTargetId);
+        counterRefHtml = `
+          <div style="font-size: 0.78rem; color: var(--counter); font-weight: 600; margin-bottom: 0.35rem;">
+            ↩️ കൗണ്ടർ / തിരുത്തൽ: ${target ? `<strong>${escapeHtml(target.authorName)}</strong>-ന്റെ പോയിന്റിനെതിരെ ("${escapeHtml(target.text.slice(0, 50))}...")` : "മുൻ തഫ്സീർ അഭിപ്രായത്തിനെതിരെ"}
+          </div>
+        `;
+      }
+
+      const canDelete = unlockedUserId && unlockedUserId === pt.authorId;
 
       return `
-        <div class="takeaway-item">
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.3rem;">
-            <span class="tag-pill">${escapeHtml(t.tag)}</span>
-            <span class="ar" style="font-weight: 700; color: var(--primary); font-size: 1.05rem;">${escapeHtml(t.ayah)}</span>
+        <div class="entry-card ${pt.isCounter ? "is-counter" : ""}">
+          <div class="entry-top">
+            <div class="entry-author">${escapeHtml(authorName)}</div>
+            <span class="role-badge ${getRoleClass(authorRole)}">${getRoleLabel(authorRole)}</span>
           </div>
-          <div class="takeaway-text" dir="auto">${escapeHtml(t.text)}</div>
-          <div class="takeaway-meta">
-            <span>👤 <strong class="ar">${escapeHtml(author)}</strong> • ${week ? escapeHtml(week.title) : ""} (Day ${t.day})</span>
-            ${showDelete ? `<button class="btn btn-danger btn-sm no-print" onclick="deleteTakeaway('${t.id}')">🗑️</button>` : ""}
+          <div class="entry-tafsir">📚 ${escapeHtml(authorTafsir)}</div>
+          <div class="badges-row">
+            <span class="cat-badge">${escapeHtml(pt.category)}</span>
+            ${pt.isCounter ? `<span class="counter-badge">⚔️ കൗണ്ടർ (Counter)</span>` : ""}
+          </div>
+          ${counterRefHtml}
+          <div class="entry-body" dir="auto">${escapeHtml(pt.text)}</div>
+          <div class="entry-footer">
+            <span>📖 <strong class="ar">${escapeHtml(pt.ayah)}</strong> • Day ${pt.day} • ${escapeHtml(pt.createdAt)}</span>
+            ${canDelete ? `<button class="btn btn-danger btn-sm no-print" onclick="deletePoint('${pt.id}')">🗑️ ഡിലീറ്റ്</button>` : ""}
           </div>
         </div>
       `;
     }
 
-    // ==================== 3. REVISION BANK ====================
+    function deletePoint(id) {
+      openConfirm("ഈ പോയിന്റ് ഡിലീറ്റ് ചെയ്യണമെന്ന് ഉറപ്പാണോ?", () => {
+        appState.points = appState.points.filter(p => p.id !== id);
+        saveState();
+        renderAyahPage();
+        renderRevisionBank();
+        showToast("പോയിന്റ് നീക്കം ചെയ്തു");
+      });
+    }
+
+    // ==================== REVISION BANK ====================
     function renderRevisionBank() {
       const q = document.getElementById("revSearchInput").value.toLowerCase().trim();
       const tagFilter = document.getElementById("revTagFilter").value;
       const authorFilter = document.getElementById("revAuthorFilter").value;
 
-      const filtered = appState.takeaways.filter(t => {
-        const matchTag = tagFilter === "all" || t.tag === tagFilter;
-        const matchAuthor = authorFilter === "all" || t.authorId === authorFilter;
-        const matchQuery = !q ||
-          t.text.toLowerCase().includes(q) ||
-          t.ayah.toLowerCase().includes(q) ||
-          t.tag.toLowerCase().includes(q);
-        return matchTag && matchAuthor && matchQuery;
+      const filtered = appState.points.filter(pt => {
+        if (tagFilter === "COUNTER_ONLY" && !pt.isCounter) return false;
+        if (tagFilter !== "all" && tagFilter !== "COUNTER_ONLY" && pt.category !== tagFilter) return false;
+        if (authorFilter !== "all" && pt.authorId !== authorFilter) return false;
+        if (q) {
+          const hay = `${pt.text} ${pt.ayah} ${pt.authorName} ${pt.category}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
       });
 
-      const container = document.getElementById("revisionBankResults");
+      const box = document.getElementById("revisionBankResults");
       if (!filtered.length) {
-        container.innerHTML = `<div class="card" style="text-align: center; color: var(--text-muted);">തിരഞ്ഞെടുത്ത ഫിൽട്ടറിന് അനുയോജ്യമായ പോയിന്റുകൾ കണ്ടെത്തിയില്ല.</div>`;
+        box.innerHTML = `<div class="card" style="text-align: center; color: var(--text-muted);">ഫിൽട്ടറിന് അനുയോജ്യമായ പോയിന്റുകൾ കണ്ടെത്തിയില്ല.</div>`;
         return;
       }
-
-      container.innerHTML = filtered.map(t => renderTakeawayCard(t, true)).join("");
+      box.innerHTML = filtered.map(pt => renderPointCard(pt)).join("");
     }
 
-    // ==================== 4. SETTINGS & BACKUP ====================
+    // ==================== SETTINGS & BACKUP ====================
     function renderSettingsParticipants() {
-      const box = document.getElementById("settingsParticipantsList");
-      box.innerHTML = appState.participants.map(p => `
+      document.getElementById("settingsParticipantsList").innerHTML = appState.participants.map(p => `
         <div class="prep-item" style="margin-bottom: 0.55rem; cursor: default;">
-          <div class="prep-info">
-            <div class="prep-name">${p.name} <span class="role-badge ${getRoleClass(p.role)}" style="font-size: 0.78rem;">${getRoleLabel(p.role)}</span></div>
+          <div>
+            <div class="prep-name">${p.name} <span class="role-badge ${getRoleClass(p.role)}">${getRoleLabel(p.role)}</span></div>
             <div class="prep-tafsir">${p.tafsir}</div>
+            <div style="font-size: 0.75rem; color: var(--gold); font-weight: 700;">🔑 Passkey: ${escapeHtml(p.passkey)}</div>
           </div>
           <button class="btn btn-outline btn-sm" onclick="openEditParticipant('${p.id}')">✏️ Edit</button>
         </div>
@@ -1533,6 +1607,7 @@
       document.getElementById("editPName").value = p.name;
       document.getElementById("editPRole").value = p.role;
       document.getElementById("editPTafsir").value = p.tafsir;
+      document.getElementById("editPPasskey").value = p.passkey;
       openModal("editParticipantModal");
     }
 
@@ -1543,58 +1618,54 @@
       p.name = document.getElementById("editPName").value.trim() || p.name;
       p.role = document.getElementById("editPRole").value;
       p.tafsir = document.getElementById("editPTafsir").value.trim() || p.tafsir;
+      p.passkey = document.getElementById("editPPasskey").value.trim() || p.passkey;
 
       saveState();
       populateSelectors();
+      updatePasskeyUI();
       renderAll();
       renderSettingsParticipants();
       closeAllModals();
-      showToast("പണ്ഡിതന്റെ വിവരങ്ങൾ അപ്ഡേറ്റ് ചെയ്തു!");
+      showToast("വിവരങ്ങൾ സേവ് ചെയ്തു!");
     }
 
     function addNewWeek() {
       const title = document.getElementById("newWeekTitle").value.trim();
-      const dates = document.getElementById("newWeekDates").value.trim() || "New Session";
+      const dates = document.getElementById("newWeekDates").value.trim() || "Session";
       const passageAr = document.getElementById("newWeekPassageAr").value.trim();
       const passageMl = document.getElementById("newWeekPassageMl").value.trim() || passageAr;
-
-      const parseAyahs = (str, fallback) => {
-        const arr = str.split(",").map(s => s.trim()).filter(Boolean);
-        return arr.length ? arr : [fallback];
-      };
-
       if (!title || !passageAr) {
         showToast("സെഷൻ പേരും അറബി ആയത്ത് ഭാഗവും നൽകുക!");
         return;
       }
 
-      const d1 = parseAyahs(document.getElementById("newWeekDay1").value, passageAr);
-      const d2 = parseAyahs(document.getElementById("newWeekDay2").value, passageAr);
-      const d3 = parseAyahs(document.getElementById("newWeekDay3").value, passageAr);
+      const splitAyahs = (str) => {
+        const arr = str.split(",").map(s => s.trim()).filter(Boolean);
+        return arr.length ? arr : [passageAr];
+      };
 
-      const newWeek = {
+      const nw = {
         id: "w_" + Date.now(),
         title,
         dates,
         passageAr,
         passageMl,
         days: {
-          "1": { label: "Day 1", ayahs: d1 },
-          "2": { label: "Day 2", ayahs: d2 },
-          "3": { label: "Day 3", ayahs: d3 }
+          "1": { label: "Day 1", ayahs: splitAyahs(document.getElementById("newWeekDay1").value) },
+          "2": { label: "Day 2", ayahs: splitAyahs(document.getElementById("newWeekDay2").value) },
+          "3": { label: "Day 3", ayahs: splitAyahs(document.getElementById("newWeekDay3").value) }
         }
       };
 
-      appState.weeks.unshift(newWeek);
-      appState.activeWeekId = newWeek.id;
+      appState.weeks.unshift(nw);
+      appState.activeWeekId = nw.id;
       saveState();
       populateSelectors();
       renderAll();
-
       ["newWeekTitle", "newWeekDates", "newWeekPassageAr", "newWeekPassageMl", "newWeekDay1", "newWeekDay2", "newWeekDay3"].forEach(id => {
         document.getElementById(id).value = "";
       });
-      showToast("പുതിയ ആഴ്ച വിജയകരമായി ചേർത്തു!");
+      showToast("പുതിയ ആഴ്ച ചേർത്തു!");
     }
 
     function exportBackupJSON() {
@@ -1602,7 +1673,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `tafsir-research-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `tafsir-ayah-pages-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast("JSON ബാക്കപ്പ് ഡൗൺലോഡ് ചെയ്തു!");
@@ -1614,46 +1685,42 @@
       const reader = new FileReader();
       reader.onload = (e) => {
         try {
-          const imported = JSON.parse(e.target.result);
-          if (imported.participants && imported.weeks) {
-            appState = imported;
+          const imp = JSON.parse(e.target.result);
+          if (imp.participants && imp.weeks) {
+            appState = imp;
             saveState();
             populateSelectors();
             renderAll();
-            showToast("ബാക്കപ്പ് വിജയകരമായി റീസ്റ്റോർ ചെയ്തു!");
-          } else {
-            showToast("അസാധുവായ ബാക്കപ്പ് ഫയൽ!");
+            showToast("ബാക്കപ്പ് റീസ്റ്റോർ ചെയ്തു!");
           }
-        } catch (err) {
-          showToast("ഫയൽ വായിക്കുന്നതിൽ പിശക്!");
-        }
+        } catch (err) { showToast("ഫയൽ പിശക്!"); }
       };
       reader.readAsText(file);
     }
 
     function confirmResetAll() {
-      openConfirm("എല്ലാ കുറിപ്പുകളും മാറ്റി ആദ്യത്തെ ഡിഫോൾട്ട് അവസ്ഥയിലേക്ക് റീസെറ്റ് ചെയ്യണോ?", () => {
+      openConfirm("എല്ലാ പോയിന്റുകളും മാറ്റി ഡിഫോൾട്ട് ഡാറ്റയിലേക്ക് റീസെറ്റ് ചെയ്യണോ?", () => {
         localStorage.removeItem(STORAGE_KEY);
         appState = {
           activeWeekId: "w1",
           participants: JSON.parse(JSON.stringify(DEFAULT_PARTICIPANTS)),
           weeks: JSON.parse(JSON.stringify(DEFAULT_WEEKS)),
           prepStatus: {},
-          notes: {},
-          takeaways: []
+          points: []
         };
+        unlockedUserId = null;
         saveState();
         populateSelectors();
+        updatePasskeyUI();
         renderAll();
         renderSettingsParticipants();
         showToast("ഡാറ്റ റീസെറ്റ് ചെയ്തു");
       });
     }
 
-    // ==================== FIREBASE INTEGRATION ====================
+    // ==================== FIREBASE ====================
     function openFirebaseModal() {
-      const savedCfg = localStorage.getItem(FB_CONFIG_KEY) || "";
-      document.getElementById("firebaseConfigInput").value = savedCfg;
+      document.getElementById("firebaseConfigInput").value = localStorage.getItem(FB_CONFIG_KEY) || "";
       openModal("firebaseModal");
     }
 
@@ -1661,30 +1728,21 @@
       let cleaned = raw.trim();
       const firstBrace = cleaned.indexOf("{");
       const lastBrace = cleaned.lastIndexOf("}");
-      if (firstBrace !== -1 && lastBrace !== -1) {
-        cleaned = cleaned.slice(firstBrace, lastBrace + 1);
-      }
-      // Convert JS object keys without quotes to valid JSON if needed
+      if (firstBrace !== -1 && lastBrace !== -1) cleaned = cleaned.slice(firstBrace, lastBrace + 1);
       cleaned = cleaned.replace(/(['"])?([a-zA-Z0-9_]+)(['"])?\s*:/g, '"$2":');
       cleaned = cleaned.replace(/'/g, '"').replace(/,\s*}/g, "}");
       return JSON.parse(cleaned);
     }
 
     function saveFirebaseConfig() {
-      const raw = document.getElementById("firebaseConfigInput").value;
       try {
-        const cfg = parseFirebaseConfigInput(raw);
-        if (!cfg.databaseURL) {
-          showToast("databaseURL നിർബന്ധമാണ്!");
-          return;
-        }
+        const cfg = parseFirebaseConfigInput(document.getElementById("firebaseConfigInput").value);
+        if (!cfg.databaseURL) { showToast("databaseURL ആവശ്യമാണ്!"); return; }
         localStorage.setItem(FB_CONFIG_KEY, JSON.stringify(cfg, null, 2));
         connectFirebase(cfg);
         closeAllModals();
-        showToast("Firebase കണക്റ്റ് ചെയ്തു! 🔥");
-      } catch (e) {
-        showToast("Config ഫോർമാറ്റ് ശരിയല്ല!");
-      }
+        showToast("Firebase കണക്റ്റ് ചെയ്തു!");
+      } catch (e) { showToast("Config ഫോർമാറ്റ് ശരിയല്ല!"); }
     }
 
     function clearFirebaseConfig() {
@@ -1698,24 +1756,16 @@
     function initFirebaseFromStorage() {
       const raw = localStorage.getItem(FB_CONFIG_KEY);
       if (!raw) return;
-      try {
-        connectFirebase(JSON.parse(raw));
-      } catch (e) {
-        console.error(e);
-      }
+      try { connectFirebase(JSON.parse(raw)); } catch (e) { console.error(e); }
     }
 
     function connectFirebase(cfg) {
       try {
-        if (!firebase.apps.length) {
-          firebase.initializeApp(cfg);
-        }
-        const db = firebase.database();
-        dbRef = db.ref("tafsir_study_circle_data");
+        if (!firebase.apps.length) firebase.initializeApp(cfg);
+        dbRef = firebase.database().ref("tafsir_ayah_pages_v2");
         updateSyncUI(true);
-
-        dbRef.on("value", (snapshot) => {
-          const val = snapshot.val();
+        dbRef.on("value", (snap) => {
+          const val = snap.val();
           if (val && val.participants && val.weeks) {
             isRemoteUpdating = true;
             appState = {
@@ -1723,28 +1773,24 @@
               participants: val.participants,
               weeks: val.weeks,
               prepStatus: val.prepStatus || {},
-              notes: val.notes || {},
-              takeaways: val.takeaways || []
+              points: val.points || []
             };
             saveState(true);
             renderAll();
             isRemoteUpdating = false;
           } else {
-            // Seed initial state to Firebase if empty
             dbRef.set(appState);
           }
         });
       } catch (err) {
-        console.error("Firebase init failed:", err);
+        console.error(err);
         updateSyncUI(false);
       }
     }
 
     function updateSyncUI(online) {
-      const dot = document.getElementById("syncDot");
-      const text = document.getElementById("syncText");
-      dot.classList.toggle("online", online);
-      text.textContent = online ? "Cloud Sync" : "Offline";
+      document.getElementById("syncDot").classList.toggle("online", online);
+      document.getElementById("syncText").textContent = online ? "Cloud Sync" : "Offline";
     }
 
     // ==================== MODALS & UTILS ====================
@@ -1759,26 +1805,18 @@
 
     function openConfirm(msg, onYes) {
       document.getElementById("confirmMessage").textContent = msg;
-      const yesBtn = document.getElementById("confirmYesBtn");
-      yesBtn.onclick = () => {
-        closeAllModals();
-        onYes();
-      };
+      document.getElementById("confirmYesBtn").onclick = () => { closeAllModals(); onYes(); };
       openModal("confirmModal");
     }
 
     function escapeHtml(str) {
       if (!str) return "";
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     function renderAll() {
       renderDashboard();
-      renderDiscussion();
+      renderAyahPage();
       renderRevisionBank();
     }
 
