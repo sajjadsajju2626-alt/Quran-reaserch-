@@ -470,11 +470,18 @@
       padding: 0.95rem;
       margin-bottom: 0.85rem;
       box-shadow: var(--shadow);
+      transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
     }
 
     .entry-card.is-counter {
       border-left-color: var(--counter);
       background: linear-gradient(to left, var(--surface), var(--counter-soft) 300%);
+    }
+
+    .entry-card.jump-highlight {
+      outline: 3px solid var(--gold-border);
+      box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.25);
+      transform: scale(1.01);
     }
 
     .entry-top {
@@ -494,7 +501,7 @@
 
     .entry-tafsir {
       font-family: 'Amiri', serif;
-      font-size: 1.02rem;
+      font-size: 1.05rem;
       color: var(--text-muted);
       background: var(--surface-alt);
       padding: 0.3rem 0.65rem;
@@ -502,6 +509,26 @@
       margin-bottom: 0.55rem;
       direction: rtl;
       text-align: right;
+    }
+
+    .counter-link-box {
+      font-size: 0.8rem;
+      color: var(--counter);
+      font-weight: 600;
+      background: var(--counter-soft);
+      border: 1px dashed var(--counter-border);
+      padding: 0.4rem 0.65rem;
+      border-radius: 8px;
+      margin-bottom: 0.45rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .counter-link-box:hover {
+      filter: brightness(0.97);
     }
 
     .badges-row {
@@ -757,7 +784,7 @@
       <div class="card">
         <div class="controls-row">
           <div>
-            <label class="field-label" id="discSurahContextLabel">ഈ ആഴ്ചത്തെ സൂറത്ത്</label>
+            <label class="field-label">ഈ ആഴ്ചത്തെ സൂറത്ത്</label>
             <input type="text" id="discSurahReadonly" readonly style="font-weight: 700; background: var(--surface-alt);" />
           </div>
           <div>
@@ -813,8 +840,8 @@
               <input type="text" id="formAuthorDisplay" readonly style="font-family: 'Amiri', serif; font-size: 1.1rem; font-weight: 700; background: var(--surface-alt);" />
             </div>
             <div>
-              <label class="field-label">ഏല്പിക്കപ്പെട്ട തഫ്സീർ</label>
-              <input type="text" id="formTafsirDisplay" readonly style="font-family: 'Amiri', serif; font-size: 1rem; background: var(--surface-alt);" />
+              <label class="field-label">തഫ്സീർ തിരഞ്ഞെടുക്കുക (Select Tafsir)</label>
+              <select id="formTafsirSelect" class="ar" style="font-family: 'Amiri', serif; font-size: 1.05rem; direction: rtl;"></select>
             </div>
           </div>
 
@@ -1079,7 +1106,7 @@
         </select>
       </div>
       <div style="margin-bottom: 0.65rem;">
-        <label class="field-label">ഏല്പിക്കപ്പെട്ട തഫ്സീറുകൾ</label>
+        <label class="field-label">ഏല്പിക്കപ്പെട്ട തഫ്സീറുകൾ (കോമ / ، കൊണ്ട് വേർതിരിക്കുക)</label>
         <textarea id="editPTafsir" dir="auto"></textarea>
       </div>
       <div style="margin-bottom: 0.85rem;">
@@ -1185,15 +1212,11 @@
       { id: "p13", name: "أستاذ عبد الرحمٰن بوتمل", role: "faculty", tafsir: "التحرير والتنوير", passkey: "113" }
     ];
 
-    const STORAGE_KEY = "tafsir_study_v4";
+    const STORAGE_KEY = "tafsir_study_v5";
     const FB_CONFIG_KEY = "tafsir_study_circle_fb_config";
 
     let appState = {
-      currentWeek: {
-        surahNum: 2,
-        fromAyah: 1,
-        toAyah: 3
-      },
+      currentWeek: { surahNum: 2, fromAyah: 1, toAyah: 3 },
       participants: JSON.parse(JSON.stringify(DEFAULT_PARTICIPANTS)),
       prepStatus: {},
       points: [],
@@ -1269,6 +1292,22 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function splitTafsirOptions(tafsirStr) {
+      if (!tafsirStr) return [];
+      return tafsirStr.split(/[,،]/).map(s => s.trim()).filter(Boolean);
+    }
+
+    function populateTafsirDropdownForUser(user) {
+      const sel = document.getElementById("formTafsirSelect");
+      if (!user) {
+        sel.innerHTML = "";
+        return;
+      }
+      const list = splitTafsirOptions(user.tafsir);
+      const items = list.length ? list : [user.tafsir];
+      sel.innerHTML = items.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
+    }
+
     // ==================== MASTER ADMIN GATE (5758) ====================
     function handleAdminNavClick() {
       if (masterAdminUnlocked) {
@@ -1281,8 +1320,7 @@
     }
 
     function verifyMasterAdminCode() {
-      const code = document.getElementById("masterAdminCodeInput").value.trim();
-      if (code === MASTER_ADMIN_CODE) {
+      if (document.getElementById("masterAdminCodeInput").value.trim() === MASTER_ADMIN_CODE) {
         masterAdminUnlocked = true;
         closeAllModals();
         switchView("settings");
@@ -1543,7 +1581,7 @@
         lockedNotice.style.display = "none";
         formFields.style.display = "block";
         document.getElementById("formAuthorDisplay").value = user.name;
-        document.getElementById("formTafsirDisplay").value = user.tafsir;
+        populateTafsirDropdownForUser(user);
       } else {
         btn.classList.remove("unlocked");
         label.textContent = "Passkey Lock";
@@ -1556,7 +1594,7 @@
       }
     }
 
-    // ==================== POINTS & COUNTER ====================
+    // ==================== POINTS & COUNTER JUMP ====================
     function toggleCounterTarget() {
       const catVal = document.getElementById("formCategorySelect").value;
       const flagVal = document.getElementById("formCounterFlag").value;
@@ -1572,7 +1610,7 @@
       const existing = appState.points.filter(pt => pt.surahNum === surahNum && String(pt.ayahNum) === String(ayahNum));
       const sel = document.getElementById("formCounterTargetSelect");
       sel.innerHTML = `<option value="">പൊതുവായ തഫ്സീർ അഭിപ്രായത്തിനെതിരെ</option>` +
-        existing.map(pt => `<option value="${pt.id}">${escapeHtml(pt.authorName)} — ${escapeHtml(pt.text.slice(0, 45))}...</option>`).join("");
+        existing.map(pt => `<option value="${pt.id}">${escapeHtml(pt.authorName)} (${escapeHtml(pt.selectedTafsir || pt.authorTafsir)}) — ${escapeHtml(pt.text.slice(0, 40))}...</option>`).join("");
     }
 
     function submitAyahPoint() {
@@ -1590,6 +1628,7 @@
 
       const surah = getSurahObj(appState.currentWeek.surahNum);
       const ayahNum = document.getElementById("discAyahSelect").value;
+      const selectedTafsir = document.getElementById("formTafsirSelect").value || user.tafsir;
       const category = document.getElementById("formCategorySelect").value;
       const isCounter = document.getElementById("formCounterFlag").value === "yes" || category.startsWith("കൗണ്ടർ");
       const counterTargetId = isCounter ? document.getElementById("formCounterTargetSelect").value : "";
@@ -1604,6 +1643,7 @@
         authorName: user.name,
         authorRole: user.role,
         authorTafsir: user.tafsir,
+        selectedTafsir,
         category,
         isCounter,
         counterTargetId,
@@ -1645,18 +1685,61 @@
       container.innerHTML = list.map(pt => renderPointCard(pt)).join("");
     }
 
+    function jumpToCounterTarget(targetId) {
+      if (!targetId) {
+        showToast("പൊതുവായ തഫ്സീർ അഭിപ്രായത്തിനെതിരെയുള്ള കൗണ്ടർ ആണിത്");
+        return;
+      }
+      const targetPt = appState.points.find(p => p.id === targetId);
+      if (!targetPt) {
+        showToast("അടിസ്ഥാന പോയിന്റ് കണ്ടെത്തിയില്ല");
+        return;
+      }
+
+      const activeViewEl = document.querySelector(".view.active");
+      const currentViewId = activeViewEl ? activeViewEl.id : "";
+
+      if (currentViewId === "view-discussion") {
+        if (String(document.getElementById("discAyahSelect").value) !== String(targetPt.ayahNum)) {
+          const sel = document.getElementById("discAyahSelect");
+          if ([...sel.options].some(o => o.value === String(targetPt.ayahNum))) {
+            sel.value = String(targetPt.ayahNum);
+            onAyahSelected();
+          }
+        }
+        if (ayahPointFilter === "counter" && !targetPt.isCounter) {
+          setAyahPointFilter("all");
+        }
+      }
+
+      setTimeout(() => {
+        const cardEl = document.getElementById("point_card_" + targetId);
+        if (cardEl) {
+          cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          cardEl.classList.add("jump-highlight");
+          setTimeout(() => cardEl.classList.remove("jump-highlight"), 2000);
+        } else {
+          showToast("കൗണ്ടർ ചെയ്ത ബോക്സ് ഈ പേജിൽ ലഭ്യമല്ല");
+        }
+      }, 120);
+    }
+
     function renderPointCard(pt) {
       const liveAuthor = appState.participants.find(p => p.id === pt.authorId);
       const authorName = liveAuthor ? liveAuthor.name : pt.authorName;
-      const authorTafsir = liveAuthor ? liveAuthor.tafsir : pt.authorTafsir;
+      const shownTafsir = pt.selectedTafsir || (liveAuthor ? liveAuthor.tafsir : pt.authorTafsir);
       const authorRole = liveAuthor ? liveAuthor.role : pt.authorRole;
 
       let counterRefHtml = "";
       if (pt.isCounter) {
         const target = appState.points.find(x => x.id === pt.counterTargetId);
+        const targetSummary = target
+          ? `<strong>${escapeHtml(target.authorName)}</strong>-ന്റെ പോയിന്റിനെതിരെ ("${escapeHtml(target.text.slice(0, 45))}...")`
+          : "മുൻ തഫ്സീർ അഭിപ്രായത്തിനെതിരെ";
         counterRefHtml = `
-          <div style="font-size: 0.78rem; color: var(--counter); font-weight: 600; margin-bottom: 0.35rem;">
-            ↩️ കൗണ്ടർ / തിരുത്തൽ: ${target ? `<strong>${escapeHtml(target.authorName)}</strong>-ന്റെ പോയിന്റിനെതിരെ ("${escapeHtml(target.text.slice(0, 50))}...")` : "മുൻ തഫ്സീർ അഭിപ്രായത്തിനെതിരെ"}
+          <div class="counter-link-box" onclick="jumpToCounterTarget('${escapeHtml(pt.counterTargetId)}')" title="കൗണ്ടർ ചെയ്ത ബോക്സിലേക്ക് പോകാൻ ക്ലിക്ക് ചെയ്യുക">
+            <span>↩️ കൗണ്ടർ / തിരുത്തൽ: ${targetSummary}</span>
+            <span style="white-space: nowrap; font-weight: 700;">ബോക്സിലേക്ക് ↑</span>
           </div>
         `;
       }
@@ -1664,12 +1747,12 @@
       const canDelete = unlockedUserId && unlockedUserId === pt.authorId;
 
       return `
-        <div class="entry-card ${pt.isCounter ? "is-counter" : ""}">
+        <div id="point_card_${escapeHtml(pt.id)}" class="entry-card ${pt.isCounter ? "is-counter" : ""}">
           <div class="entry-top">
             <div class="entry-author">${escapeHtml(authorName)}</div>
             <span class="role-badge ${getRoleClass(authorRole)}">${getRoleLabel(authorRole)}</span>
           </div>
-          <div class="entry-tafsir">📚 ${escapeHtml(authorTafsir)}</div>
+          <div class="entry-tafsir">📚 ${escapeHtml(shownTafsir)}</div>
           <div class="badges-row">
             <span class="cat-badge">${escapeHtml(pt.category)}</span>
             ${pt.isCounter ? `<span class="counter-badge">⚔️ കൗണ്ടർ (Counter)</span>` : ""}
@@ -1711,7 +1794,7 @@
         if (tagFilter !== "all" && tagFilter !== "COUNTER_ONLY" && pt.category !== tagFilter) return false;
         if (authorFilter !== "all" && pt.authorId !== authorFilter) return false;
         if (q) {
-          const hay = `${pt.text} ${pt.surahMl} ${pt.surahAr} ${pt.ayahNum} ${pt.authorName} ${pt.category}`.toLowerCase();
+          const hay = `${pt.text} ${pt.surahMl} ${pt.surahAr} ${pt.ayahNum} ${pt.authorName} ${pt.category} ${pt.selectedTafsir || ""}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -1739,11 +1822,12 @@
       const cardsHtml = list.map((pt, idx) => {
         const formattedText = escapeHtml(pt.text).replace(/\n/g, "<br/>");
         const borderColor = pt.isCounter ? "#be123c" : "#065f46";
+        const tafsirLabel = pt.selectedTafsir || pt.authorTafsir;
         return `
           <table width="100%" cellpadding="10" cellspacing="0" style="border:1px solid #cbd5e1; border-left:5px solid ${borderColor}; margin-bottom:14px; background:#ffffff;">
             <tr>
               <td dir="rtl" style="text-align:right; font-family:'Amiri','Traditional Arabic',serif; font-size:15pt; font-weight:bold; color:#064e3b; border-bottom:1px solid #e2e8f0;">
-                ${idx + 1}. ${escapeHtml(pt.authorName)} &nbsp;|&nbsp; <span style="font-size:12pt; color:#78350f;">${escapeHtml(pt.authorTafsir)}</span>
+                ${idx + 1}. ${escapeHtml(pt.authorName)} &nbsp;|&nbsp; <span style="font-size:12pt; color:#78350f;">${escapeHtml(tafsirLabel)}</span>
               </td>
             </tr>
             <tr>
@@ -1901,7 +1985,7 @@
     function connectFirebase(cfg) {
       try {
         if (!firebase.apps.length) firebase.initializeApp(cfg);
-        dbRef = firebase.database().ref("tafsir_study_v4");
+        dbRef = firebase.database().ref("tafsir_study_v5");
         updateSyncUI(true);
         dbRef.on("value", (snap) => {
           const val = snap.val();
@@ -1911,6 +1995,7 @@
             saveState(true);
             syncMasterFormFromState();
             populateAyahDropdown(false);
+            updatePasskeyUI();
             renderAll();
             isRemoteUpdating = false;
           } else {
