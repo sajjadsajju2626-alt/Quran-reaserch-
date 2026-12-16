@@ -590,7 +590,6 @@
       border-top: 1px dashed var(--border-neutral);
     }
 
-    /* Comparison Table */
     .table-wrap {
       width: 100%;
       overflow-x: auto;
@@ -618,7 +617,6 @@
       font-weight: 700;
     }
 
-    /* Q&A Box */
     .qa-card {
       background: var(--surface-alt);
       border: 1px solid var(--border-neutral);
@@ -627,13 +625,8 @@
       margin-bottom: 0.7rem;
     }
 
-    .qa-card.resolved {
-      border-left: 4px solid var(--primary);
-    }
-
-    .qa-card.open-q {
-      border-left: 4px solid var(--gold-border);
-    }
+    .qa-card.resolved { border-left: 4px solid var(--primary); }
+    .qa-card.open-q { border-left: 4px solid var(--gold-border); }
 
     .qa-answer-box {
       margin-top: 0.55rem;
@@ -749,7 +742,6 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Full Week PDF Print View */
     .week-print-section { display: none; }
 
     @media print {
@@ -777,9 +769,9 @@
         <button class="icon-btn" id="passkeyHeaderBtn" onclick="openPasskeyModal()">
           🔑 <span id="passkeyStatusLabel">Passkey Lock</span>
         </button>
-        <button class="icon-btn" onclick="openFirebaseModal()">
+        <button class="icon-btn" title="Firebase Realtime Database Status">
           <span class="sync-dot" id="syncDot"></span>
-          <span id="syncText">Offline</span>
+          <span id="syncText">Connecting...</span>
         </button>
         <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
       </div>
@@ -815,7 +807,6 @@
         </div>
       </div>
 
-      <!-- History / Archive of Previous Weeks -->
       <div class="card">
         <div class="section-heading">
           <span>🗂️ പഴയ ആഴ്ചകളിലേക്കുള്ള ആർക്കൈവ് (History / Archive)</span>
@@ -861,7 +852,6 @@
         </div>
       </div>
 
-      <!-- Dedicated Ayah Page Header & Ayah Text -->
       <div class="ayah-page-banner">
         <div class="ayah-page-top">
           <div>
@@ -883,17 +873,15 @@
         </div>
       </div>
 
-      <!-- Passkey / Writer Bar -->
       <div class="writer-bar" id="writerStatusBar"></div>
 
-      <!-- Add Point / Tafsir Note Form -->
       <div class="card" style="border-top: 4px solid var(--primary);">
         <div class="section-heading">
           <span>✍️ പുതിയ പോയിന്റ് / തഫ്സീർ വിശകലനം ചേർക്കുക</span>
         </div>
 
         <div id="lockedNotice" style="display: none; background: var(--danger-soft); color: var(--danger); padding: 0.8rem; border-radius: 10px; margin-bottom: 0.8rem; font-size: 0.88rem; font-weight: 600;">
-          🔒 മറ്റ് ആളുകളുടെ കോളത്തിൽ മാറി എഴുതാതിരിക്കാൻ ആദ്യം നിങ്ങളുടെ **Passkey** നൽകി അൺലോക്ക് ചെയ്യുക.
+          🔒 മറ്റ് ആളുകളുടെ കോളത്തിൽ മാറി എഴുതാതിരിക്കാൻ ആദ്യം നിങ്ങളുടെ Passkey നൽകി അൺലോക്ക് ചെയ്യുക.
           <button class="btn btn-primary btn-sm" style="margin-left: 0.5rem;" onclick="openPasskeyModal()">🔑 Passkey നൽകുക</button>
         </div>
 
@@ -945,7 +933,6 @@
         </div>
       </div>
 
-      <!-- Mode Switcher for this Ayah: Cards / Comparison Table / Q&A -->
       <div class="card">
         <div class="section-heading">
           <span>📜 ഈ ആയത്തിലെ ചർച്ച (<span id="ayahPointsCount">0</span>)</span>
@@ -956,7 +943,6 @@
           </div>
         </div>
 
-        <!-- 1. Cards Mode -->
         <div id="ayahSubPanelCards">
           <div style="display: flex; gap: 0.35rem; margin-bottom: 0.75rem; flex-wrap: wrap;">
             <button class="chip active" id="filterAllPoints" onclick="setAyahPointFilter('all')">എല്ലാം</button>
@@ -965,7 +951,6 @@
           <div id="ayahPointsContainer"></div>
         </div>
 
-        <!-- 2. Side-by-Side Tafsir Comparison Table Mode -->
         <div id="ayahSubPanelTable" style="display: none;">
           <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.65rem;">
             ഈ ആയത്തിൽ വിവിധ തഫ്സീറുകളിൽ നിന്നായി രേഖപ്പെടുത്തിയ നിരീക്ഷണങ്ങളുടെ താരതമ്യ പട്ടിക:
@@ -973,7 +958,6 @@
           <div class="table-wrap" id="ayahComparisonTableWrap"></div>
         </div>
 
-        <!-- 3. Q&A / Doubt Resolution Box Mode -->
         <div id="ayahSubPanelQA" style="display: none;">
           <div style="background: var(--surface-alt); border: 1px solid var(--border-neutral); padding: 0.8rem; border-radius: 10px; margin-bottom: 0.85rem;">
             <label class="field-label">പുതിയ ഗവേഷണ ചോദ്യം / സംശയം ചേർക്കുക</label>
@@ -1066,18 +1050,17 @@
 
       <div class="card">
         <div class="section-heading">
-          <span>☁️ Firebase Realtime Database & Reset</span>
+          <span>☁️ ഡാറ്റാബേസ് & Reset</span>
         </div>
-        <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
-          <button class="btn btn-primary" onclick="openFirebaseModal()">🔥 Firebase Config</button>
-          <button class="btn btn-danger" onclick="confirmResetAll()">🗑️ Reset All Data</button>
-        </div>
+        <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.7rem;">
+          Project: <code>quran-reserch</code> (Singapore Realtime Database) കണക്റ്റ് ചെയ്തിട്ടുണ്ട്.
+        </p>
+        <button class="btn btn-danger" onclick="confirmResetAll()">🗑️ Reset All Data</button>
       </div>
     </section>
 
   </main>
 
-  <!-- Printable Section for ALL Ayahs in Current Week -->
   <section class="week-print-section" id="weekPrintSection"></section>
 
   <nav class="bottom-nav">
@@ -1209,21 +1192,6 @@
     </div>
   </div>
 
-  <!-- Firebase Modal -->
-  <div class="modal-backdrop" id="firebaseModal">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>🔥 Firebase Realtime Database Config</h3>
-        <button class="btn btn-outline btn-sm" onclick="closeAllModals()">✕</button>
-      </div>
-      <textarea id="firebaseConfigInput" style="font-family: monospace; font-size: 0.8rem; min-height: 150px;" placeholder='{"apiKey": "...", "databaseURL": "https://...asia-southeast1.firebasedatabase.app", ...}'></textarea>
-      <div style="display: flex; gap: 0.5rem; margin-top: 0.8rem; justify-content: flex-end;">
-        <button class="btn btn-danger btn-sm" onclick="clearFirebaseConfig()">Disconnect</button>
-        <button class="btn btn-primary" onclick="saveFirebaseConfig()">Save & Connect</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Confirm Modal -->
   <div class="modal-backdrop" id="confirmModal">
     <div class="modal-box" style="max-width: 400px;">
@@ -1242,6 +1210,18 @@
   <div class="toast" id="toast">സേവ് ചെയ്തു!</div>
 
   <script>
+    // ==================== FIREBASE CONFIG ====================
+    const firebaseConfig = {
+      apiKey: "AIzaSyABlciINXwVEtY_Jeue30bT6eDtrdm3N9s",
+      authDomain: "quran-reserch.firebaseapp.com",
+      databaseURL: "https://quran-reserch-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "quran-reserch",
+      storageBucket: "quran-reserch.firebasestorage.app",
+      messagingSenderId: "1070200725404",
+      appId: "1:1070200725404:web:fa3c098dcb485f050a7259",
+      measurementId: "G-ELY9BR33WY"
+    };
+
     const MASTER_ADMIN_CODE = "5758";
 
     const SURAHS_114 = [
@@ -1301,16 +1281,15 @@
       { id: "p13", name: "أستاذ عبد الرحمٰن بوتمل", role: "faculty", tafsir: "التحرير والتنوير", passkey: "113" }
     ];
 
-    const STORAGE_KEY = "tafsir_study_v6";
-    const FB_CONFIG_KEY = "tafsir_study_circle_fb_config";
+    const STORAGE_KEY = "tafsir_quran_reserch_v7";
 
     let appState = {
       currentWeek: { surahNum: 2, fromAyah: 1, toAyah: 3 },
-      weekHistory: [], // [{ id, surahNum, fromAyah, toAyah, archivedAt }]
+      weekHistory: [],
       participants: JSON.parse(JSON.stringify(DEFAULT_PARTICIPANTS)),
       prepStatus: {},
       points: [],
-      questions: [], // [{ id, surahNum, ayahNum, authorId, authorName, question, answer, answeredBy, resolved, createdAt }]
+      questions: [],
       customAyahTexts: {},
       fontScaleStep: 0
     };
@@ -1350,13 +1329,13 @@
       populateAyahDropdown(false);
       updatePasskeyUI();
       renderAll();
-      initFirebaseFromStorage();
+      connectFirebase();
     }
 
     function saveState(skipCloud = false) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       if (!skipCloud && dbRef && !isRemoteUpdating) {
-        dbRef.set(appState).catch(err => console.error(err));
+        dbRef.set(appState).catch(err => console.error("Firebase write error:", err));
       }
     }
 
@@ -1367,7 +1346,6 @@
       setTimeout(() => t.classList.remove("show"), 2200);
     }
 
-    // ==================== FONT SIZE CONTROLS (A- / A+) ====================
     function changeFontSize(delta) {
       appState.fontScaleStep = Math.max(-2, Math.min(5, (appState.fontScaleStep || 0) + delta));
       applyFontScale();
@@ -1487,7 +1465,6 @@
       const fromA = Math.max(1, Math.min(surah.ayahs, Number(document.getElementById("masterFromAyah").value) || 1));
       const toA = Math.max(fromA, Math.min(surah.ayahs, Number(document.getElementById("masterToAyah").value) || fromA));
 
-      // Archive previous portion if different
       const prev = appState.currentWeek;
       if (prev && !(prev.surahNum === surahNum && prev.fromAyah === fromA && prev.toAyah === toA)) {
         const exists = appState.weekHistory.some(h => h.surahNum === prev.surahNum && h.fromAyah === prev.fromAyah && h.toAyah === prev.toAyah);
@@ -1528,7 +1505,6 @@
       document.getElementById("dashRangeMl").textContent = `ആയത്ത് ${cw.fromAyah} മുതൽ ${cw.toAyah} വരെ`;
       document.getElementById("dashSurahAr").innerHTML = `سورة ${surah.ar}<br><span style="font-size: 1.25rem; color: var(--gold);">الآية ${cw.fromAyah} إلى ${cw.toAyah}</span>`;
 
-      // Archive List
       const hist = appState.weekHistory || [];
       document.getElementById("archiveCountLabel").textContent = `${hist.length} പഴയ ഭാഗങ്ങൾ`;
       const archBox = document.getElementById("weekArchiveList");
@@ -1859,7 +1835,7 @@
       box.innerHTML = list.map(q => `
         <div class="qa-card ${q.resolved ? "resolved" : "open-q"}">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-            <span class="badge" style="font-size: 0.75rem; font-weight: 700; color: ${q.resolved ? "var(--primary)" : "var(--gold)"};">
+            <span style="font-size: 0.75rem; font-weight: 700; color: ${q.resolved ? "var(--primary)" : "var(--gold)"};">
               ${q.resolved ? "✓ പരിഹരിച്ചത് (Resolved)" : "⏳ തീർപ്പാക്കാനുള്ളത് (Open)"}
             </span>
             <span style="font-size: 0.75rem; color: var(--text-muted);">ചോദിച്ചത്: <strong class="ar">${escapeHtml(q.authorName)}</strong> • ${escapeHtml(q.createdAt)}</span>
@@ -2272,52 +2248,15 @@
       });
     }
 
-    // ==================== FIREBASE ====================
-    function openFirebaseModal() {
-      document.getElementById("firebaseConfigInput").value = localStorage.getItem(FB_CONFIG_KEY) || "";
-      openModal("firebaseModal");
-    }
-
-    function parseFirebaseConfigInput(raw) {
-      let cleaned = raw.trim();
-      const fb = cleaned.indexOf("{");
-      const lb = cleaned.lastIndexOf("}");
-      if (fb !== -1 && lb !== -1) cleaned = cleaned.slice(fb, lb + 1);
-      cleaned = cleaned.replace(/(['"])?([a-zA-Z0-9_]+)(['"])?\s*:/g, '"$2":');
-      cleaned = cleaned.replace(/'/g, '"').replace(/,\s*}/g, "}");
-      return JSON.parse(cleaned);
-    }
-
-    function saveFirebaseConfig() {
+    // ==================== FIREBASE REALTIME SYNC ====================
+    function connectFirebase() {
       try {
-        const cfg = parseFirebaseConfigInput(document.getElementById("firebaseConfigInput").value);
-        if (!cfg.databaseURL) { showToast("databaseURL ആവശ്യമാണ്!"); return; }
-        localStorage.setItem(FB_CONFIG_KEY, JSON.stringify(cfg, null, 2));
-        connectFirebase(cfg);
-        closeAllModals();
-        showToast("Firebase കണക്റ്റ് ചെയ്തു!");
-      } catch (e) { showToast("Config ഫോർമാറ്റ് ശരിയല്ല!"); }
-    }
-
-    function clearFirebaseConfig() {
-      localStorage.removeItem(FB_CONFIG_KEY);
-      dbRef = null;
-      updateSyncUI(false);
-      closeAllModals();
-      showToast("Firebase വിച്ഛേദിച്ചു");
-    }
-
-    function initFirebaseFromStorage() {
-      const raw = localStorage.getItem(FB_CONFIG_KEY);
-      if (!raw) return;
-      try { connectFirebase(JSON.parse(raw)); } catch (e) { console.error(e); }
-    }
-
-    function connectFirebase(cfg) {
-      try {
-        if (!firebase.apps.length) firebase.initializeApp(cfg);
+        if (!firebase.apps.length) {
+          firebase.initializeApp(firebaseConfig);
+        }
         dbRef = firebase.database().ref("tafsir_study_v6");
         updateSyncUI(true);
+
         dbRef.on("value", (snap) => {
           const val = snap.val();
           if (val && val.participants && val.currentWeek) {
@@ -2332,7 +2271,7 @@
               customAyahTexts: val.customAyahTexts || {}
             };
             applyFontScale();
-            saveState(true);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
             syncMasterFormFromState();
             populateAyahDropdown(false);
             updatePasskeyUI();
@@ -2341,9 +2280,12 @@
           } else {
             dbRef.set(appState);
           }
+        }, (err) => {
+          console.error("Firebase listener error:", err);
+          updateSyncUI(false);
         });
       } catch (err) {
-        console.error(err);
+        console.error("Firebase init failed:", err);
         updateSyncUI(false);
       }
     }
